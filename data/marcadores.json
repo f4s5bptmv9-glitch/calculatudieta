@@ -1,5 +1,5 @@
 {
- "actualizado": "2026-11-28T22:16:10.471Z",
+ "actualizado": "2026-11-28T23:15:23.648Z",
  "ligas": {
   "nfl": {
    "nombre": "NFL",
@@ -333,39 +333,39 @@
      "id": "401910046",
      "fecha": "2026-11-28T22:00Z",
      "estado": "in",
-     "reloj": "8:30 · P1",
+     "reloj": "0.1 · P2",
      "local": {
       "nombre": "Wizards",
       "abrev": "WSH",
       "color": "e31837",
-      "puntos": "5",
+      "puntos": "38",
       "ganador": false
      },
      "visitante": {
       "nombre": "Magic",
       "abrev": "ORL",
       "color": "0150b5",
-      "puntos": "4",
+      "puntos": "68",
       "ganador": false
      }
     },
     {
      "id": "401910047",
      "fecha": "2026-11-28T23:00Z",
-     "estado": "pre",
-     "reloj": "",
+     "estado": "in",
+     "reloj": "8:36 · P1",
      "local": {
       "nombre": "Hornets",
       "abrev": "CHA",
       "color": "008ca8",
-      "puntos": "0",
+      "puntos": "7",
       "ganador": false
      },
      "visitante": {
       "nombre": "Nets",
       "abrev": "BKN",
       "color": "000000",
-      "puntos": "0",
+      "puntos": "11",
       "ganador": false
      }
     },
