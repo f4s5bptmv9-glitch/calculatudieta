@@ -1,0 +1,39 @@
+/* Shared style for the legal and info pages of DeporteEnRed */
+:root {
+  color-scheme: dark;
+  --night: #0A1033;
+  --panel: #121C4D;
+  --chalk: #FFFFFF;
+  --dim: #A9B4E8;
+  --soft: #DCE3FF;
+  --line: #2A3A85;
+  --led: #FFD400;
+  --red: #FF2D55;
+  --display: "Archivo", "Arial Black", Impact, sans-serif;
+  --body: "Source Serif 4", Georgia, "Times New Roman", serif;
+  --ui: "Archivo", "Arial Narrow", system-ui, sans-serif;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--night); color: var(--soft); font-family: var(--body); font-size: 17px; line-height: 1.65; }
+a { color: var(--led); }
+:focus-visible { outline: 3px solid var(--led); outline-offset: 3px; border-radius: 6px; }
+.wrap { max-width: 760px; margin-inline: auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+.top { border-bottom: 1px solid var(--line); padding-top: env(safe-area-inset-top, 0px); }
+.top .wrap { max-width: 1160px; display: flex; justify-content: space-between; align-items: center; gap: 12px; padding-block: 12px; }
+.brand { font-family: var(--display); font-style: italic; font-stretch: 112%; font-weight: 900; font-size: 18px; text-decoration: none; color: var(--night); background: var(--led); padding: 6px 12px; border-radius: 8px; }
+.brand span { color: var(--red); }
+.back { font-family: var(--ui); font-weight: 700; font-size: 14px; color: var(--chalk); text-decoration: none; }
+main { padding-block: 48px 32px; }
+h1, h2 { font-family: var(--display); font-style: italic; font-stretch: 112%; color: var(--chalk); text-transform: uppercase; line-height: 1; text-wrap: balance; }
+h1 { font-size: clamp(36px, 6vw, 56px); margin: 0 0 8px; }
+h2 { font-size: 24px; margin: 40px 0 8px; }
+.meta { font-family: var(--ui); font-size: 14px; color: var(--dim); margin: 0 0 24px; }
+.fill { background: rgba(255, 212, 0, .15); color: var(--led); padding: 0 4px; border-radius: 4px; font-family: var(--ui); font-weight: 700; }
+.card { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 18px 20px; }
+.copy { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+.copy code { font-family: var(--ui); font-size: 18px; color: var(--chalk); user-select: all; }
+.copy button { font: 700 14px var(--ui); border: 0; border-radius: 8px; padding: 8px 14px; background: var(--led); color: var(--night); cursor: pointer; }
+footer { border-top: 1px solid var(--line); }
+footer .wrap { max-width: 1160px; padding-block: 24px calc(32px + env(safe-area-inset-bottom, 0px)); display: flex; flex-wrap: wrap; gap: 8px 20px; font-family: var(--ui); font-size: 14px; }
+footer a { color: var(--chalk); text-decoration: none; }
+footer a:hover { color: var(--led); }
