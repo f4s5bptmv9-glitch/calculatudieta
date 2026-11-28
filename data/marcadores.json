@@ -1,5 +1,5 @@
 {
- "actualizado": "2026-11-28T20:20:07.026Z",
+ "actualizado": "2026-11-28T21:19:13.622Z",
  "ligas": {
   "nfl": {
    "nombre": "NFL",
@@ -623,7 +623,7 @@
      "id": "401882789",
      "fecha": "2026-11-28T20:00Z",
      "estado": "in",
-     "reloj": "19' · P1",
+     "reloj": "60' · P2",
      "local": {
       "nombre": "Real Madrid",
       "abrev": "RMA",
@@ -635,7 +635,7 @@
       "nombre": "Alavés",
       "abrev": "ALA",
       "color": "0000ff",
-      "puntos": "0",
+      "puntos": "1",
       "ganador": false
      }
     },
