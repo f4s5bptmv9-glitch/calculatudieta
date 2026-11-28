@@ -1,5 +1,5 @@
 {
- "actualizado": "2026-11-28T21:19:13.622Z",
+ "actualizado": "2026-11-28T22:16:10.471Z",
  "ligas": {
   "nfl": {
    "nombre": "NFL",
@@ -332,20 +332,20 @@
     {
      "id": "401910046",
      "fecha": "2026-11-28T22:00Z",
-     "estado": "pre",
-     "reloj": "",
+     "estado": "in",
+     "reloj": "8:30 · P1",
      "local": {
       "nombre": "Wizards",
       "abrev": "WSH",
       "color": "e31837",
-      "puntos": "0",
+      "puntos": "5",
       "ganador": false
      },
      "visitante": {
       "nombre": "Magic",
       "abrev": "ORL",
       "color": "0150b5",
-      "puntos": "0",
+      "puntos": "4",
       "ganador": false
      }
     },
@@ -620,26 +620,6 @@
    "nombre": "LaLiga",
    "partidos": [
     {
-     "id": "401882789",
-     "fecha": "2026-11-28T20:00Z",
-     "estado": "in",
-     "reloj": "60' · P2",
-     "local": {
-      "nombre": "Real Madrid",
-      "abrev": "RMA",
-      "color": "ffffff",
-      "puntos": "0",
-      "ganador": false
-     },
-     "visitante": {
-      "nombre": "Alavés",
-      "abrev": "ALA",
-      "color": "0000ff",
-      "puntos": "1",
-      "ganador": false
-     }
-    },
-    {
      "id": "401882796",
      "fecha": "2026-11-28T13:00Z",
      "estado": "post",
@@ -696,6 +676,26 @@
       "abrev": "ATM",
       "color": "ca3624",
       "puntos": "3",
+      "ganador": true
+     }
+    },
+    {
+     "id": "401882789",
+     "fecha": "2026-11-28T20:00Z",
+     "estado": "post",
+     "reloj": "",
+     "local": {
+      "nombre": "Real Madrid",
+      "abrev": "RMA",
+      "color": "ffffff",
+      "puntos": "1",
+      "ganador": false
+     },
+     "visitante": {
+      "nombre": "Alavés",
+      "abrev": "ALA",
+      "color": "0000ff",
+      "puntos": "2",
       "ganador": true
      }
     }
