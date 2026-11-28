@@ -1,5 +1,5 @@
 {
- "actualizado": "2026-11-28T19:16:40.244Z",
+ "actualizado": "2026-11-28T20:20:07.026Z",
  "ligas": {
   "nfl": {
    "nombre": "NFL",
@@ -620,30 +620,10 @@
    "nombre": "LaLiga",
    "partidos": [
     {
-     "id": "401882793",
-     "fecha": "2026-11-28T17:30Z",
-     "estado": "in",
-     "reloj": "86' · P2",
-     "local": {
-      "nombre": "Elche",
-      "abrev": "ELC",
-      "color": "288A00",
-      "puntos": "2",
-      "ganador": false
-     },
-     "visitante": {
-      "nombre": "Atlético",
-      "abrev": "ATM",
-      "color": "ca3624",
-      "puntos": "3",
-      "ganador": false
-     }
-    },
-    {
      "id": "401882789",
      "fecha": "2026-11-28T20:00Z",
-     "estado": "pre",
-     "reloj": "",
+     "estado": "in",
+     "reloj": "19' · P1",
      "local": {
       "nombre": "Real Madrid",
       "abrev": "RMA",
@@ -696,6 +676,26 @@
       "abrev": "ATH",
       "color": "C8142F",
       "puntos": "4",
+      "ganador": true
+     }
+    },
+    {
+     "id": "401882793",
+     "fecha": "2026-11-28T17:30Z",
+     "estado": "post",
+     "reloj": "",
+     "local": {
+      "nombre": "Elche",
+      "abrev": "ELC",
+      "color": "288A00",
+      "puntos": "2",
+      "ganador": false
+     },
+     "visitante": {
+      "nombre": "Atlético",
+      "abrev": "ATM",
+      "color": "ca3624",
+      "puntos": "3",
       "ganador": true
      }
     }
