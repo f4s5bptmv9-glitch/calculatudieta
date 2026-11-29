@@ -1,5 +1,5 @@
 {
- "actualizado": "2026-11-29T18:45:34.424Z",
+ "actualizado": "2026-11-29T19:50:38.259Z",
  "ligas": {
   "nfl": {
    "nombre": "NFL",
@@ -8,19 +8,19 @@
      "id": "401873087",
      "fecha": "2026-11-29T18:00Z",
      "estado": "in",
-     "reloj": "12:03 · P2",
+     "reloj": "7:06 · P3",
      "local": {
       "nombre": "Bengals",
       "abrev": "CIN",
       "color": "fb4f14",
-      "puntos": "6",
+      "puntos": "9",
       "ganador": false
      },
      "visitante": {
       "nombre": "Saints",
       "abrev": "NO",
       "color": "d3bc8d",
-      "puntos": "0",
+      "puntos": "3",
       "ganador": false
      }
     },
@@ -28,19 +28,19 @@
      "id": "401873088",
      "fecha": "2026-11-29T18:00Z",
      "estado": "in",
-     "reloj": "14:15 · P2",
+     "reloj": "13:22 · P3",
      "local": {
       "nombre": "Colts",
       "abrev": "IND",
       "color": "003b75",
-      "puntos": "7",
+      "puntos": "23",
       "ganador": false
      },
      "visitante": {
       "nombre": "Giants",
       "abrev": "NYG",
       "color": "003c7f",
-      "puntos": "13",
+      "puntos": "20",
       "ganador": false
      }
     },
@@ -48,19 +48,19 @@
      "id": "401873089",
      "fecha": "2026-11-29T18:00Z",
      "estado": "in",
-     "reloj": "3:43 · P1",
+     "reloj": "0:00 · P2",
      "local": {
       "nombre": "Dolphins",
       "abrev": "MIA",
       "color": "008e97",
-      "puntos": "0",
+      "puntos": "3",
       "ganador": false
      },
      "visitante": {
       "nombre": "Jets",
       "abrev": "NYJ",
       "color": "115740",
-      "puntos": "3",
+      "puntos": "17",
       "ganador": false
      }
     },
@@ -68,7 +68,7 @@
      "id": "401873084",
      "fecha": "2026-11-29T18:00Z",
      "estado": "in",
-     "reloj": "12:00 · P2",
+     "reloj": "10:22 · P3",
      "local": {
       "nombre": "Vikings",
       "abrev": "MIN",
@@ -80,7 +80,7 @@
       "nombre": "Falcons",
       "abrev": "ATL",
       "color": "a71930",
-      "puntos": "7",
+      "puntos": "14",
       "ganador": false
      }
     },
@@ -88,19 +88,19 @@
      "id": "401873090",
      "fecha": "2026-11-29T18:00Z",
      "estado": "in",
-     "reloj": "13:52 · P2",
+     "reloj": "13:45 · P3",
      "local": {
       "nombre": "Jaguars",
       "abrev": "JAX",
       "color": "007487",
-      "puntos": "14",
+      "puntos": "28",
       "ganador": false
      },
      "visitante": {
       "nombre": "Titans",
       "abrev": "TEN",
       "color": "4495d2",
-      "puntos": "7",
+      "puntos": "10",
       "ganador": false
      }
     },
@@ -108,19 +108,19 @@
      "id": "401873085",
      "fecha": "2026-11-29T18:00Z",
      "estado": "in",
-     "reloj": "0:00 · P1",
+     "reloj": "14:38 · P3",
      "local": {
       "nombre": "Texans",
       "abrev": "HOU",
       "color": "021018",
-      "puntos": "3",
+      "puntos": "6",
       "ganador": false
      },
      "visitante": {
       "nombre": "Ravens",
       "abrev": "BAL",
       "color": "29126f",
-      "puntos": "7",
+      "puntos": "20",
       "ganador": false
      }
     },
@@ -720,26 +720,6 @@
    "nombre": "LaLiga",
    "partidos": [
     {
-     "id": "401882795",
-     "fecha": "2026-11-29T17:30Z",
-     "estado": "in",
-     "reloj": "55' · P2",
-     "local": {
-      "nombre": "Celta Vigo",
-      "abrev": "CEL",
-      "color": "6cace4",
-      "puntos": "1",
-      "ganador": false
-     },
-     "visitante": {
-      "nombre": "Villarreal",
-      "abrev": "VIL",
-      "color": "ffff00",
-      "puntos": "2",
-      "ganador": false
-     }
-    },
-    {
      "id": "401882788",
      "fecha": "2026-11-29T20:00Z",
      "estado": "pre",
@@ -796,6 +776,26 @@
       "abrev": "BAR",
       "color": "990000",
       "puntos": "5",
+      "ganador": true
+     }
+    },
+    {
+     "id": "401882795",
+     "fecha": "2026-11-29T17:30Z",
+     "estado": "post",
+     "reloj": "",
+     "local": {
+      "nombre": "Celta Vigo",
+      "abrev": "CEL",
+      "color": "6cace4",
+      "puntos": "1",
+      "ganador": false
+     },
+     "visitante": {
+      "nombre": "Villarreal",
+      "abrev": "VIL",
+      "color": "ffff00",
+      "puntos": "2",
       "ganador": true
      }
     }
