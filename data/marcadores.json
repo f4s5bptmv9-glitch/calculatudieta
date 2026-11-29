@@ -1,139 +1,19 @@
 {
- "actualizado": "2026-11-29T20:45:26.919Z",
+ "actualizado": "2026-11-29T21:43:20.432Z",
  "ligas": {
   "nfl": {
    "nombre": "NFL",
    "partidos": [
     {
-     "id": "401873087",
-     "fecha": "2026-11-29T18:00Z",
-     "estado": "in",
-     "reloj": "4:14 · P4",
-     "local": {
-      "nombre": "Bengals",
-      "abrev": "CIN",
-      "color": "fb4f14",
-      "puntos": "19",
-      "ganador": false
-     },
-     "visitante": {
-      "nombre": "Saints",
-      "abrev": "NO",
-      "color": "d3bc8d",
-      "puntos": "3",
-      "ganador": false
-     }
-    },
-    {
-     "id": "401873088",
-     "fecha": "2026-11-29T18:00Z",
-     "estado": "in",
-     "reloj": "6:48 · P4",
-     "local": {
-      "nombre": "Colts",
-      "abrev": "IND",
-      "color": "003b75",
-      "puntos": "30",
-      "ganador": false
-     },
-     "visitante": {
-      "nombre": "Giants",
-      "abrev": "NYG",
-      "color": "003c7f",
-      "puntos": "34",
-      "ganador": false
-     }
-    },
-    {
-     "id": "401873089",
-     "fecha": "2026-11-29T18:00Z",
-     "estado": "in",
-     "reloj": "14:08 · P4",
-     "local": {
-      "nombre": "Dolphins",
-      "abrev": "MIA",
-      "color": "008e97",
-      "puntos": "6",
-      "ganador": false
-     },
-     "visitante": {
-      "nombre": "Jets",
-      "abrev": "NYJ",
-      "color": "115740",
-      "puntos": "20",
-      "ganador": false
-     }
-    },
-    {
-     "id": "401873084",
-     "fecha": "2026-11-29T18:00Z",
-     "estado": "in",
-     "reloj": "4:44 · P4",
-     "local": {
-      "nombre": "Vikings",
-      "abrev": "MIN",
-      "color": "4f2683",
-      "puntos": "28",
-      "ganador": false
-     },
-     "visitante": {
-      "nombre": "Falcons",
-      "abrev": "ATL",
-      "color": "a71930",
-      "puntos": "14",
-      "ganador": false
-     }
-    },
-    {
-     "id": "401873090",
-     "fecha": "2026-11-29T18:00Z",
-     "estado": "in",
-     "reloj": "6:17 · P4",
-     "local": {
-      "nombre": "Jaguars",
-      "abrev": "JAX",
-      "color": "007487",
-      "puntos": "34",
-      "ganador": false
-     },
-     "visitante": {
-      "nombre": "Titans",
-      "abrev": "TEN",
-      "color": "4495d2",
-      "puntos": "20",
-      "ganador": false
-     }
-    },
-    {
-     "id": "401873085",
-     "fecha": "2026-11-29T18:00Z",
-     "estado": "in",
-     "reloj": "3:55 · P4",
-     "local": {
-      "nombre": "Texans",
-      "abrev": "HOU",
-      "color": "021018",
-      "puntos": "16",
-      "ganador": false
-     },
-     "visitante": {
-      "nombre": "Ravens",
-      "abrev": "BAL",
-      "color": "29126f",
-      "puntos": "23",
-      "ganador": false
-     }
-    },
-    {
      "id": "401873093",
      "fecha": "2026-11-29T21:05Z",
-     "estado": "pre",
-     "reloj": "",
+     "estado": "in",
+     "reloj": "0:51 · P1",
      "local": {
       "nombre": "Chargers",
       "abrev": "LAC",
       "color": "0080c6",
-      "puntos": "0",
+      "puntos": "7",
       "ganador": false
      },
      "visitante": {
@@ -147,8 +27,8 @@
     {
      "id": "401873092",
      "fecha": "2026-11-29T21:25Z",
-     "estado": "pre",
-     "reloj": "",
+     "estado": "in",
+     "reloj": "6:05 · P1",
      "local": {
       "nombre": "Cardinals",
       "abrev": "ARI",
@@ -167,13 +47,13 @@
     {
      "id": "401873091",
      "fecha": "2026-11-29T21:25Z",
-     "estado": "pre",
-     "reloj": "",
+     "estado": "in",
+     "reloj": "7:44 · P1",
      "local": {
       "nombre": "49ers",
       "abrev": "SF",
       "color": "aa0000",
-      "puntos": "0",
+      "puntos": "3",
       "ganador": false
      },
      "visitante": {
@@ -323,6 +203,126 @@
       "puntos": "5",
       "ganador": false
      }
+    },
+    {
+     "id": "401873087",
+     "fecha": "2026-11-29T18:00Z",
+     "estado": "post",
+     "reloj": "",
+     "local": {
+      "nombre": "Bengals",
+      "abrev": "CIN",
+      "color": "fb4f14",
+      "puntos": "19",
+      "ganador": true
+     },
+     "visitante": {
+      "nombre": "Saints",
+      "abrev": "NO",
+      "color": "d3bc8d",
+      "puntos": "9",
+      "ganador": false
+     }
+    },
+    {
+     "id": "401873088",
+     "fecha": "2026-11-29T18:00Z",
+     "estado": "post",
+     "reloj": "",
+     "local": {
+      "nombre": "Colts",
+      "abrev": "IND",
+      "color": "003b75",
+      "puntos": "30",
+      "ganador": false
+     },
+     "visitante": {
+      "nombre": "Giants",
+      "abrev": "NYG",
+      "color": "003c7f",
+      "puntos": "34",
+      "ganador": true
+     }
+    },
+    {
+     "id": "401873089",
+     "fecha": "2026-11-29T18:00Z",
+     "estado": "post",
+     "reloj": "",
+     "local": {
+      "nombre": "Dolphins",
+      "abrev": "MIA",
+      "color": "008e97",
+      "puntos": "12",
+      "ganador": false
+     },
+     "visitante": {
+      "nombre": "Jets",
+      "abrev": "NYJ",
+      "color": "115740",
+      "puntos": "23",
+      "ganador": true
+     }
+    },
+    {
+     "id": "401873084",
+     "fecha": "2026-11-29T18:00Z",
+     "estado": "post",
+     "reloj": "",
+     "local": {
+      "nombre": "Vikings",
+      "abrev": "MIN",
+      "color": "4f2683",
+      "puntos": "28",
+      "ganador": true
+     },
+     "visitante": {
+      "nombre": "Falcons",
+      "abrev": "ATL",
+      "color": "a71930",
+      "puntos": "14",
+      "ganador": false
+     }
+    },
+    {
+     "id": "401873090",
+     "fecha": "2026-11-29T18:00Z",
+     "estado": "post",
+     "reloj": "",
+     "local": {
+      "nombre": "Jaguars",
+      "abrev": "JAX",
+      "color": "007487",
+      "puntos": "37",
+      "ganador": true
+     },
+     "visitante": {
+      "nombre": "Titans",
+      "abrev": "TEN",
+      "color": "4495d2",
+      "puntos": "20",
+      "ganador": false
+     }
+    },
+    {
+     "id": "401873085",
+     "fecha": "2026-11-29T18:00Z",
+     "estado": "post",
+     "reloj": "",
+     "local": {
+      "nombre": "Texans",
+      "abrev": "HOU",
+      "color": "021018",
+      "puntos": "26",
+      "ganador": true
+     },
+     "visitante": {
+      "nombre": "Ravens",
+      "abrev": "BAL",
+      "color": "29126f",
+      "puntos": "23",
+      "ganador": false
+     }
     }
    ]
   },
@@ -333,59 +333,59 @@
      "id": "401910054",
      "fecha": "2026-11-29T20:30Z",
      "estado": "in",
-     "reloj": "9:59 · P1",
+     "reloj": "0.0 · P2",
      "local": {
       "nombre": "Cavaliers",
       "abrev": "CLE",
       "color": "860038",
-      "puntos": "4",
+      "puntos": "58",
       "ganador": false
      },
      "visitante": {
       "nombre": "Heat",
       "abrev": "MIA",
       "color": "98002e",
-      "puntos": "9",
+      "puntos": "56",
       "ganador": false
      }
     },
     {
      "id": "401910051",
      "fecha": "2026-11-29T21:00Z",
-     "estado": "pre",
-     "reloj": "",
+     "estado": "in",
+     "reloj": "9:01 · P2",
      "local": {
       "nombre": "Grizzlies",
       "abrev": "MEM",
       "color": "5d76a9",
-      "puntos": "0",
+      "puntos": "24",
       "ganador": false
      },
      "visitante": {
       "nombre": "Lakers",
       "abrev": "LAL",
       "color": "552583",
-      "puntos": "0",
+      "puntos": "42",
       "ganador": false
      }
     },
     {
      "id": "401910052",
      "fecha": "2026-11-29T21:00Z",
-     "estado": "pre",
-     "reloj": "",
+     "estado": "in",
+     "reloj": "10:55 · P2",
      "local": {
       "nombre": "Spurs",
       "abrev": "SA",
       "color": "000000",
-      "puntos": "0",
+      "puntos": "25",
       "ganador": false
      },
      "visitante": {
       "nombre": "Celtics",
       "abrev": "BOS",
       "color": "008348",
-      "puntos": "0",
+      "puntos": "31",
       "ganador": false
      }
     },
@@ -723,12 +723,12 @@
      "id": "401882788",
      "fecha": "2026-11-29T20:00Z",
      "estado": "in",
-     "reloj": "41' · P1",
+     "reloj": "81' · P2",
      "local": {
       "nombre": "Real Sociedad",
       "abrev": "RSO",
       "color": "3366CC",
-      "puntos": "0",
+      "puntos": "1",
       "ganador": false
      },
      "visitante": {
