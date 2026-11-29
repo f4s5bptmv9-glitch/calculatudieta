@@ -1,5 +1,5 @@
 {
- "actualizado": "2026-11-29T21:43:20.432Z",
+ "actualizado": "2026-11-29T22:43:08.198Z",
  "ligas": {
   "nfl": {
    "nombre": "NFL",
@@ -8,7 +8,7 @@
      "id": "401873093",
      "fecha": "2026-11-29T21:05Z",
      "estado": "in",
-     "reloj": "0:51 · P1",
+     "reloj": "0:00 · P2",
      "local": {
       "nombre": "Chargers",
       "abrev": "LAC",
@@ -20,7 +20,7 @@
       "nombre": "Patriots",
       "abrev": "NE",
       "color": "002a5c",
-      "puntos": "0",
+      "puntos": "21",
       "ganador": false
      }
     },
@@ -28,19 +28,19 @@
      "id": "401873092",
      "fecha": "2026-11-29T21:25Z",
      "estado": "in",
-     "reloj": "6:05 · P1",
+     "reloj": "0:00 · P2",
      "local": {
       "nombre": "Cardinals",
       "abrev": "ARI",
       "color": "a40227",
-      "puntos": "0",
+      "puntos": "7",
       "ganador": false
      },
      "visitante": {
       "nombre": "Commanders",
       "abrev": "WSH",
       "color": "5a1414",
-      "puntos": "0",
+      "puntos": "7",
       "ganador": false
      }
     },
@@ -48,7 +48,7 @@
      "id": "401873091",
      "fecha": "2026-11-29T21:25Z",
      "estado": "in",
-     "reloj": "7:44 · P1",
+     "reloj": "2:00 · P2",
      "local": {
       "nombre": "49ers",
       "abrev": "SF",
@@ -60,7 +60,7 @@
       "nombre": "Seahawks",
       "abrev": "SEA",
       "color": "002a5c",
-      "puntos": "0",
+      "puntos": "14",
       "ganador": false
      }
     },
@@ -333,19 +333,19 @@
      "id": "401910054",
      "fecha": "2026-11-29T20:30Z",
      "estado": "in",
-     "reloj": "0.0 · P2",
+     "reloj": "6:29 · P4",
      "local": {
       "nombre": "Cavaliers",
       "abrev": "CLE",
       "color": "860038",
-      "puntos": "58",
+      "puntos": "103",
       "ganador": false
      },
      "visitante": {
       "nombre": "Heat",
       "abrev": "MIA",
       "color": "98002e",
-      "puntos": "56",
+      "puntos": "101",
       "ganador": false
      }
     },
@@ -353,19 +353,19 @@
      "id": "401910051",
      "fecha": "2026-11-29T21:00Z",
      "estado": "in",
-     "reloj": "9:01 · P2",
+     "reloj": "2:47 · P3",
      "local": {
       "nombre": "Grizzlies",
       "abrev": "MEM",
       "color": "5d76a9",
-      "puntos": "24",
+      "puntos": "54",
       "ganador": false
      },
      "visitante": {
       "nombre": "Lakers",
       "abrev": "LAL",
       "color": "552583",
-      "puntos": "42",
+      "puntos": "74",
       "ganador": false
      }
     },
@@ -373,39 +373,39 @@
      "id": "401910052",
      "fecha": "2026-11-29T21:00Z",
      "estado": "in",
-     "reloj": "10:55 · P2",
+     "reloj": "4:48 · P3",
      "local": {
       "nombre": "Spurs",
       "abrev": "SA",
       "color": "000000",
-      "puntos": "25",
+      "puntos": "80",
       "ganador": false
      },
      "visitante": {
       "nombre": "Celtics",
       "abrev": "BOS",
       "color": "008348",
-      "puntos": "31",
+      "puntos": "73",
       "ganador": false
      }
     },
     {
      "id": "401910053",
      "fecha": "2026-11-29T22:00Z",
-     "estado": "pre",
-     "reloj": "",
+     "estado": "in",
+     "reloj": "9:10 · P2",
      "local": {
       "nombre": "Jazz",
       "abrev": "UTAH",
       "color": "4e008e",
-      "puntos": "0",
+      "puntos": "35",
       "ganador": false
      },
      "visitante": {
       "nombre": "Suns",
       "abrev": "PHX",
       "color": "29127a",
-      "puntos": "0",
+      "puntos": "40",
       "ganador": false
      }
     },
@@ -720,26 +720,6 @@
    "nombre": "LaLiga",
    "partidos": [
     {
-     "id": "401882788",
-     "fecha": "2026-11-29T20:00Z",
-     "estado": "in",
-     "reloj": "81' · P2",
-     "local": {
-      "nombre": "Real Sociedad",
-      "abrev": "RSO",
-      "color": "3366CC",
-      "puntos": "1",
-      "ganador": false
-     },
-     "visitante": {
-      "nombre": "Sevilla",
-      "abrev": "SEV",
-      "color": "ffffff",
-      "puntos": "2",
-      "ganador": false
-     }
-    },
-    {
      "id": "401882787",
      "fecha": "2026-11-29T13:00Z",
      "estado": "post",
@@ -796,6 +776,26 @@
       "abrev": "VIL",
       "color": "ffff00",
       "puntos": "2",
+      "ganador": true
+     }
+    },
+    {
+     "id": "401882788",
+     "fecha": "2026-11-29T20:00Z",
+     "estado": "post",
+     "reloj": "",
+     "local": {
+      "nombre": "Real Sociedad",
+      "abrev": "RSO",
+      "color": "3366CC",
+      "puntos": "2",
+      "ganador": false
+     },
+     "visitante": {
+      "nombre": "Sevilla",
+      "abrev": "SEV",
+      "color": "ffffff",
+      "puntos": "4",
       "ganador": true
      }
     }
