@@ -1,5 +1,5 @@
 {
- "actualizado": "2026-11-29T07:48:38.019Z",
+ "actualizado": "2026-11-29T08:47:20.172Z",
  "ligas": {
   "nfl": {
    "nombre": "NFL",
@@ -620,83 +620,83 @@
    "nombre": "LaLiga",
    "partidos": [
     {
-     "id": "401882796",
-     "fecha": "2026-11-28T13:00Z",
-     "estado": "post",
+     "id": "401882787",
+     "fecha": "2026-11-29T13:00Z",
+     "estado": "pre",
      "reloj": "",
      "local": {
-      "nombre": "Betis",
-      "abrev": "BET",
-      "color": "288A00",
+      "nombre": "Valencia",
+      "abrev": "VAL",
+      "color": "ffffff",
       "puntos": "0",
       "ganador": false
      },
      "visitante": {
-      "nombre": "Rayo",
-      "abrev": "RAY",
+      "nombre": "Osasuna",
+      "abrev": "OSA",
+      "color": "cd0000",
+      "puntos": "0",
+      "ganador": false
+     }
+    },
+    {
+     "id": "401882794",
+     "fecha": "2026-11-29T15:15Z",
+     "estado": "pre",
+     "reloj": "",
+     "local": {
+      "nombre": "Deportivo",
+      "abrev": "DEP",
+      "color": "3366CC",
+      "puntos": "0",
+      "ganador": false
+     },
+     "visitante": {
+      "nombre": "Barcelona",
+      "abrev": "BAR",
+      "color": "990000",
+      "puntos": "0",
+      "ganador": false
+     }
+    },
+    {
+     "id": "401882795",
+     "fecha": "2026-11-29T17:30Z",
+     "estado": "pre",
+     "reloj": "",
+     "local": {
+      "nombre": "Celta Vigo",
+      "abrev": "CEL",
+      "color": "6cace4",
+      "puntos": "0",
+      "ganador": false
+     },
+     "visitante": {
+      "nombre": "Villarreal",
+      "abrev": "VIL",
+      "color": "ffff00",
+      "puntos": "0",
+      "ganador": false
+     }
+    },
+    {
+     "id": "401882788",
+     "fecha": "2026-11-29T20:00Z",
+     "estado": "pre",
+     "reloj": "",
+     "local": {
+      "nombre": "Real Sociedad",
+      "abrev": "RSO",
+      "color": "3366CC",
+      "puntos": "0",
+      "ganador": false
+     },
+     "visitante": {
+      "nombre": "Sevilla",
+      "abrev": "SEV",
       "color": "ffffff",
-      "puntos": "1",
-      "ganador": true
-     }
-    },
-    {
-     "id": "401882790",
-     "fecha": "2026-11-28T15:15Z",
-     "estado": "post",
-     "reloj": "",
-     "local": {
-      "nombre": "Málaga",
-      "abrev": "MCF",
-      "color": "b9e8f0",
-      "puntos": "3",
+      "puntos": "0",
       "ganador": false
-     },
-     "visitante": {
-      "nombre": "Athletic",
-      "abrev": "ATH",
-      "color": "C8142F",
-      "puntos": "4",
-      "ganador": true
-     }
-    },
-    {
-     "id": "401882793",
-     "fecha": "2026-11-28T17:30Z",
-     "estado": "post",
-     "reloj": "",
-     "local": {
-      "nombre": "Elche",
-      "abrev": "ELC",
-      "color": "288A00",
-      "puntos": "2",
-      "ganador": false
-     },
-     "visitante": {
-      "nombre": "Atlético",
-      "abrev": "ATM",
-      "color": "ca3624",
-      "puntos": "3",
-      "ganador": true
-     }
-    },
-    {
-     "id": "401882789",
-     "fecha": "2026-11-28T20:00Z",
-     "estado": "post",
-     "reloj": "",
-     "local": {
-      "nombre": "Real Madrid",
-      "abrev": "RMA",
-      "color": "ffffff",
-      "puntos": "1",
-      "ganador": false
-     },
-     "visitante": {
-      "nombre": "Alavés",
-      "abrev": "ALA",
-      "color": "0000ff",
-      "puntos": "2",
-      "ganador": true
      }
     }
    ]
