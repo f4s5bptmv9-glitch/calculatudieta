@@ -1,5 +1,5 @@
 {
- "actualizado": "2026-11-29T19:50:38.259Z",
+ "actualizado": "2026-11-29T20:45:26.919Z",
  "ligas": {
   "nfl": {
    "nombre": "NFL",
@@ -8,12 +8,12 @@
      "id": "401873087",
      "fecha": "2026-11-29T18:00Z",
      "estado": "in",
-     "reloj": "7:06 · P3",
+     "reloj": "4:14 · P4",
      "local": {
       "nombre": "Bengals",
       "abrev": "CIN",
       "color": "fb4f14",
-      "puntos": "9",
+      "puntos": "19",
       "ganador": false
      },
      "visitante": {
@@ -28,19 +28,19 @@
      "id": "401873088",
      "fecha": "2026-11-29T18:00Z",
      "estado": "in",
-     "reloj": "13:22 · P3",
+     "reloj": "6:48 · P4",
      "local": {
       "nombre": "Colts",
       "abrev": "IND",
       "color": "003b75",
-      "puntos": "23",
+      "puntos": "30",
       "ganador": false
      },
      "visitante": {
       "nombre": "Giants",
       "abrev": "NYG",
       "color": "003c7f",
-      "puntos": "20",
+      "puntos": "34",
       "ganador": false
      }
     },
@@ -48,19 +48,19 @@
      "id": "401873089",
      "fecha": "2026-11-29T18:00Z",
      "estado": "in",
-     "reloj": "0:00 · P2",
+     "reloj": "14:08 · P4",
      "local": {
       "nombre": "Dolphins",
       "abrev": "MIA",
       "color": "008e97",
-      "puntos": "3",
+      "puntos": "6",
       "ganador": false
      },
      "visitante": {
       "nombre": "Jets",
       "abrev": "NYJ",
       "color": "115740",
-      "puntos": "17",
+      "puntos": "20",
       "ganador": false
      }
     },
@@ -68,12 +68,12 @@
      "id": "401873084",
      "fecha": "2026-11-29T18:00Z",
      "estado": "in",
-     "reloj": "10:22 · P3",
+     "reloj": "4:44 · P4",
      "local": {
       "nombre": "Vikings",
       "abrev": "MIN",
       "color": "4f2683",
-      "puntos": "14",
+      "puntos": "28",
       "ganador": false
      },
      "visitante": {
@@ -88,19 +88,19 @@
      "id": "401873090",
      "fecha": "2026-11-29T18:00Z",
      "estado": "in",
-     "reloj": "13:45 · P3",
+     "reloj": "6:17 · P4",
      "local": {
       "nombre": "Jaguars",
       "abrev": "JAX",
       "color": "007487",
-      "puntos": "28",
+      "puntos": "34",
       "ganador": false
      },
      "visitante": {
       "nombre": "Titans",
       "abrev": "TEN",
       "color": "4495d2",
-      "puntos": "10",
+      "puntos": "20",
       "ganador": false
      }
     },
@@ -108,19 +108,19 @@
      "id": "401873085",
      "fecha": "2026-11-29T18:00Z",
      "estado": "in",
-     "reloj": "14:38 · P3",
+     "reloj": "3:55 · P4",
      "local": {
       "nombre": "Texans",
       "abrev": "HOU",
       "color": "021018",
-      "puntos": "6",
+      "puntos": "16",
       "ganador": false
      },
      "visitante": {
       "nombre": "Ravens",
       "abrev": "BAL",
       "color": "29126f",
-      "puntos": "20",
+      "puntos": "23",
       "ganador": false
      }
     },
@@ -332,20 +332,20 @@
     {
      "id": "401910054",
      "fecha": "2026-11-29T20:30Z",
-     "estado": "pre",
-     "reloj": "",
+     "estado": "in",
+     "reloj": "9:59 · P1",
      "local": {
       "nombre": "Cavaliers",
       "abrev": "CLE",
       "color": "860038",
-      "puntos": "0",
+      "puntos": "4",
       "ganador": false
      },
      "visitante": {
       "nombre": "Heat",
       "abrev": "MIA",
       "color": "98002e",
-      "puntos": "0",
+      "puntos": "9",
       "ganador": false
      }
     },
@@ -722,8 +722,8 @@
     {
      "id": "401882788",
      "fecha": "2026-11-29T20:00Z",
-     "estado": "pre",
-     "reloj": "",
+     "estado": "in",
+     "reloj": "41' · P1",
      "local": {
       "nombre": "Real Sociedad",
       "abrev": "RSO",
@@ -735,7 +735,7 @@
       "nombre": "Sevilla",
       "abrev": "SEV",
       "color": "ffffff",
-      "puntos": "0",
+      "puntos": "2",
       "ganador": false
      }
     },
