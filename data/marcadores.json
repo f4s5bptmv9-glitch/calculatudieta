@@ -1,5 +1,5 @@
 {
- "actualizado": "2026-11-29T12:53:40.567Z",
+ "actualizado": "2026-11-29T13:59:58.714Z",
  "ligas": {
   "nfl": {
    "nombre": "NFL",
@@ -622,8 +622,8 @@
     {
      "id": "401882787",
      "fecha": "2026-11-29T13:00Z",
-     "estado": "pre",
-     "reloj": "",
+     "estado": "in",
+     "reloj": "45'+2' · P1",
      "local": {
       "nombre": "Valencia",
       "abrev": "VAL",
