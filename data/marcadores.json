@@ -1,5 +1,5 @@
 {
- "actualizado": "2026-11-29T01:50:26.435Z",
+ "actualizado": "2026-11-29T02:52:09.238Z",
  "ligas": {
   "nfl": {
    "nombre": "NFL",
@@ -333,19 +333,19 @@
      "id": "401910048",
      "fecha": "2026-11-29T01:00Z",
      "estado": "in",
-     "reloj": "5:03 · P2",
+     "reloj": "10:49 · P4",
      "local": {
       "nombre": "Bulls",
       "abrev": "CHI",
       "color": "ce1141",
-      "puntos": "35",
+      "puntos": "80",
       "ganador": false
      },
      "visitante": {
       "nombre": "Pacers",
       "abrev": "IND",
       "color": "0c2340",
-      "puntos": "51",
+      "puntos": "88",
       "ganador": false
      }
     },
@@ -353,19 +353,19 @@
      "id": "401910049",
      "fecha": "2026-11-29T01:00Z",
      "estado": "in",
-     "reloj": "3:52 · P2",
+     "reloj": "9:22 · P4",
      "local": {
       "nombre": "Bucks",
       "abrev": "MIL",
       "color": "00471b",
-      "puntos": "44",
+      "puntos": "93",
       "ganador": false
      },
      "visitante": {
       "nombre": "Thunder",
       "abrev": "OKC",
       "color": "007ac1",
-      "puntos": "51",
+      "puntos": "90",
       "ganador": false
      }
     },
@@ -373,19 +373,19 @@
      "id": "401910050",
      "fecha": "2026-11-29T01:30Z",
      "estado": "in",
-     "reloj": "6:42 · P1",
+     "reloj": "9:29 · P3",
      "local": {
       "nombre": "Rockets",
       "abrev": "HOU",
       "color": "ce0e2d",
-      "puntos": "11",
+      "puntos": "66",
       "ganador": false
      },
      "visitante": {
       "nombre": "76ers",
       "abrev": "PHI",
       "color": "1d428a",
-      "puntos": "16",
+      "puntos": "56",
       "ganador": false
      }
     },
