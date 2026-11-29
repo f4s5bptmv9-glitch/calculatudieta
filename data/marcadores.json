@@ -1,5 +1,5 @@
 {
- "actualizado": "2026-11-29T14:51:29.152Z",
+ "actualizado": "2026-11-29T15:40:49.047Z",
  "ligas": {
   "nfl": {
    "nombre": "NFL",
@@ -620,42 +620,22 @@
    "nombre": "LaLiga",
    "partidos": [
     {
-     "id": "401882787",
-     "fecha": "2026-11-29T13:00Z",
-     "estado": "in",
-     "reloj": "90'+4' · P2",
-     "local": {
-      "nombre": "Valencia",
-      "abrev": "VAL",
-      "color": "ffffff",
-      "puntos": "1",
-      "ganador": false
-     },
-     "visitante": {
-      "nombre": "Osasuna",
-      "abrev": "OSA",
-      "color": "cd0000",
-      "puntos": "1",
-      "ganador": false
-     }
-    },
-    {
      "id": "401882794",
      "fecha": "2026-11-29T15:15Z",
-     "estado": "pre",
-     "reloj": "",
+     "estado": "in",
+     "reloj": "24' · P1",
      "local": {
       "nombre": "Deportivo",
       "abrev": "DEP",
       "color": "3366CC",
-      "puntos": "0",
+      "puntos": "1",
       "ganador": false
      },
      "visitante": {
       "nombre": "Barcelona",
       "abrev": "BAR",
       "color": "990000",
-      "puntos": "0",
+      "puntos": "2",
       "ganador": false
      }
     },
@@ -696,6 +676,26 @@
       "abrev": "SEV",
       "color": "ffffff",
       "puntos": "0",
+      "ganador": false
+     }
+    },
+    {
+     "id": "401882787",
+     "fecha": "2026-11-29T13:00Z",
+     "estado": "post",
+     "reloj": "",
+     "local": {
+      "nombre": "Valencia",
+      "abrev": "VAL",
+      "color": "ffffff",
+      "puntos": "1",
+      "ganador": false
+     },
+     "visitante": {
+      "nombre": "Osasuna",
+      "abrev": "OSA",
+      "color": "cd0000",
+      "puntos": "1",
       "ganador": false
      }
     }
