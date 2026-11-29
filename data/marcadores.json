@@ -1,5 +1,5 @@
 {
- "actualizado": "2026-11-29T16:42:40.904Z",
+ "actualizado": "2026-11-29T17:42:04.753Z",
  "ligas": {
   "nfl": {
    "nombre": "NFL",
@@ -720,30 +720,10 @@
    "nombre": "LaLiga",
    "partidos": [
     {
-     "id": "401882794",
-     "fecha": "2026-11-29T15:15Z",
-     "estado": "in",
-     "reloj": "65' · P2",
-     "local": {
-      "nombre": "Deportivo",
-      "abrev": "DEP",
-      "color": "3366CC",
-      "puntos": "1",
-      "ganador": false
-     },
-     "visitante": {
-      "nombre": "Barcelona",
-      "abrev": "BAR",
-      "color": "990000",
-      "puntos": "3",
-      "ganador": false
-     }
-    },
-    {
      "id": "401882795",
      "fecha": "2026-11-29T17:30Z",
-     "estado": "pre",
-     "reloj": "",
+     "estado": "in",
+     "reloj": "10' · P1",
      "local": {
       "nombre": "Celta Vigo",
       "abrev": "CEL",
@@ -755,7 +735,7 @@
       "nombre": "Villarreal",
       "abrev": "VIL",
       "color": "ffff00",
-      "puntos": "0",
+      "puntos": "1",
       "ganador": false
      }
     },
@@ -797,6 +777,26 @@
       "color": "cd0000",
       "puntos": "1",
       "ganador": false
+     }
+    },
+    {
+     "id": "401882794",
+     "fecha": "2026-11-29T15:15Z",
+     "estado": "post",
+     "reloj": "",
+     "local": {
+      "nombre": "Deportivo",
+      "abrev": "DEP",
+      "color": "3366CC",
+      "puntos": "1",
+      "ganador": false
+     },
+     "visitante": {
+      "nombre": "Barcelona",
+      "abrev": "BAR",
+      "color": "990000",
+      "puntos": "5",
+      "ganador": true
      }
     }
    ]
