@@ -1,5 +1,5 @@
 {
- "actualizado": "2026-11-29T13:59:58.714Z",
+ "actualizado": "2026-11-29T14:51:29.152Z",
  "ligas": {
   "nfl": {
    "nombre": "NFL",
@@ -623,19 +623,19 @@
      "id": "401882787",
      "fecha": "2026-11-29T13:00Z",
      "estado": "in",
-     "reloj": "45'+2' · P1",
+     "reloj": "90'+4' · P2",
      "local": {
       "nombre": "Valencia",
       "abrev": "VAL",
       "color": "ffffff",
-      "puntos": "0",
+      "puntos": "1",
       "ganador": false
      },
      "visitante": {
       "nombre": "Osasuna",
       "abrev": "OSA",
       "color": "cd0000",
-      "puntos": "0",
+      "puntos": "1",
       "ganador": false
      }
     },
