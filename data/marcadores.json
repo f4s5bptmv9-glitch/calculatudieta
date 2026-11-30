@@ -1,5 +1,5 @@
 {
- "actualizado": "2026-11-30T07:26:34.992Z",
+ "actualizado": "2026-11-30T09:05:41.971Z",
  "ligas": {
   "nfl": {
    "nombre": "NFL",
@@ -720,83 +720,23 @@
    "nombre": "LaLiga",
    "partidos": [
     {
-     "id": "401882787",
-     "fecha": "2026-11-29T13:00Z",
-     "estado": "post",
+     "id": "401882792",
+     "fecha": "2026-11-30T20:00Z",
+     "estado": "pre",
      "reloj": "",
      "local": {
-      "nombre": "Valencia",
-      "abrev": "VAL",
-      "color": "ffffff",
-      "puntos": "1",
-      "ganador": false
-     },
-     "visitante": {
-      "nombre": "Osasuna",
-      "abrev": "OSA",
-      "color": "cd0000",
-      "puntos": "1",
-      "ganador": false
-     }
-    },
-    {
-     "id": "401882794",
-     "fecha": "2026-11-29T15:15Z",
-     "estado": "post",
-     "reloj": "",
-     "local": {
-      "nombre": "Deportivo",
-      "abrev": "DEP",
+      "nombre": "Espanyol",
+      "abrev": "ESP",
       "color": "3366CC",
-      "puntos": "1",
+      "puntos": "0",
       "ganador": false
      },
      "visitante": {
-      "nombre": "Barcelona",
-      "abrev": "BAR",
-      "color": "990000",
-      "puntos": "5",
-      "ganador": true
-     }
-    },
-    {
-     "id": "401882795",
-     "fecha": "2026-11-29T17:30Z",
-     "estado": "post",
-     "reloj": "",
-     "local": {
-      "nombre": "Celta Vigo",
-      "abrev": "CEL",
-      "color": "6cace4",
-      "puntos": "1",
+      "nombre": "Getafe",
+      "abrev": "GET",
+      "color": "0000ff",
+      "puntos": "0",
       "ganador": false
-     },
-     "visitante": {
-      "nombre": "Villarreal",
-      "abrev": "VIL",
-      "color": "ffff00",
-      "puntos": "2",
-      "ganador": true
-     }
-    },
-    {
-     "id": "401882788",
-     "fecha": "2026-11-29T20:00Z",
-     "estado": "post",
-     "reloj": "",
-     "local": {
-      "nombre": "Real Sociedad",
-      "abrev": "RSO",
-      "color": "3366CC",
-      "puntos": "2",
-      "ganador": false
-     },
-     "visitante": {
-      "nombre": "Sevilla",
-      "abrev": "SEV",
-      "color": "ffffff",
-      "puntos": "4",
-      "ganador": true
      }
     }
    ]
