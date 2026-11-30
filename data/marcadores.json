@@ -1,5 +1,5 @@
 {
- "actualizado": "2026-11-30T19:39:05.184Z",
+ "actualizado": "2026-11-30T20:44:24.698Z",
  "ligas": {
   "nfl": {
    "nombre": "NFL",
@@ -662,8 +662,8 @@
     {
      "id": "401882792",
      "fecha": "2026-11-30T20:00Z",
-     "estado": "pre",
-     "reloj": "",
+     "estado": "in",
+     "reloj": "43' · P1",
      "local": {
       "nombre": "Espanyol",
       "abrev": "ESP",
