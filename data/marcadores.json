@@ -1,5 +1,5 @@
 {
- "actualizado": "2026-12-01T00:22:26.264Z",
+ "actualizado": "2026-12-01T02:35:38.199Z",
  "ligas": {
   "nfl": {
    "nombre": "NFL",
@@ -7,8 +7,8 @@
     {
      "id": "401873094",
      "fecha": "2026-12-01T01:15Z",
-     "estado": "pre",
-     "reloj": "",
+     "estado": "in",
+     "reloj": "0:53 · P2",
      "local": {
       "nombre": "Buccaneers",
       "abrev": "TB",
@@ -20,7 +20,7 @@
       "nombre": "Panthers",
       "abrev": "CAR",
       "color": "0085ca",
-      "puntos": "0",
+      "puntos": "17",
       "ganador": false
      }
     },
@@ -330,122 +330,82 @@
    "nombre": "NBA",
    "partidos": [
     {
-     "id": "401910061",
-     "fecha": "2026-12-01T00:00Z",
-     "estado": "in",
-     "reloj": "5:37 · P1",
-     "local": {
-      "nombre": "Hornets",
-      "abrev": "CHA",
-      "color": "008ca8",
-      "puntos": "16",
-      "ganador": false
-     },
-     "visitante": {
-      "nombre": "Wizards",
-      "abrev": "WSH",
-      "color": "e31837",
-      "puntos": "15",
-      "ganador": false
-     }
-    },
-    {
-     "id": "401910062",
-     "fecha": "2026-12-01T00:00Z",
-     "estado": "in",
-     "reloj": "6:35 · P1",
-     "local": {
-      "nombre": "Pistons",
-      "abrev": "DET",
-      "color": "1d428a",
-      "puntos": "10",
-      "ganador": false
-     },
-     "visitante": {
-      "nombre": "Nuggets",
-      "abrev": "DEN",
-      "color": "0e2240",
-      "puntos": "10",
-      "ganador": false
-     }
-    },
-    {
      "id": "401910063",
      "fecha": "2026-12-01T00:30Z",
-     "estado": "pre",
-     "reloj": "",
+     "estado": "in",
+     "reloj": "4:28 · P4",
      "local": {
       "nombre": "Nets",
       "abrev": "BKN",
       "color": "000000",
-      "puntos": "0",
+      "puntos": "97",
       "ganador": false
      },
      "visitante": {
       "nombre": "Thunder",
       "abrev": "OKC",
       "color": "007ac1",
-      "puntos": "0",
+      "puntos": "100",
       "ganador": false
      }
     },
     {
      "id": "401910064",
      "fecha": "2026-12-01T00:30Z",
-     "estado": "pre",
-     "reloj": "",
+     "estado": "in",
+     "reloj": "8:44 · P4",
      "local": {
       "nombre": "Rockets",
       "abrev": "HOU",
       "color": "ce0e2d",
-      "puntos": "0",
+      "puntos": "88",
       "ganador": false
      },
      "visitante": {
       "nombre": "Lakers",
       "abrev": "LAL",
       "color": "552583",
-      "puntos": "0",
+      "puntos": "81",
       "ganador": false
      }
     },
     {
      "id": "401910065",
      "fecha": "2026-12-01T01:00Z",
-     "estado": "pre",
-     "reloj": "",
+     "estado": "in",
+     "reloj": "8:56 · P3",
      "local": {
       "nombre": "Mavericks",
       "abrev": "DAL",
       "color": "0064b1",
-      "puntos": "0",
+      "puntos": "51",
       "ganador": false
      },
      "visitante": {
       "nombre": "Celtics",
       "abrev": "BOS",
       "color": "008348",
-      "puntos": "0",
+      "puntos": "70",
       "ganador": false
      }
     },
     {
      "id": "401910066",
      "fecha": "2026-12-01T01:00Z",
-     "estado": "pre",
-     "reloj": "",
+     "estado": "in",
+     "reloj": "2:26 · P3",
      "local": {
       "nombre": "Bucks",
       "abrev": "MIL",
       "color": "00471b",
-      "puntos": "0",
+      "puntos": "98",
       "ganador": false
      },
      "visitante": {
       "nombre": "Spurs",
       "abrev": "SA",
       "color": "000000",
-      "puntos": "0",
+      "puntos": "74",
       "ganador": false
      }
     },
@@ -466,6 +426,46 @@
       "abrev": "NO",
       "color": "0a2240",
       "puntos": "0",
+      "ganador": false
+     }
+    },
+    {
+     "id": "401910061",
+     "fecha": "2026-12-01T00:00Z",
+     "estado": "post",
+     "reloj": "",
+     "local": {
+      "nombre": "Hornets",
+      "abrev": "CHA",
+      "color": "008ca8",
+      "puntos": "115",
+      "ganador": true
+     },
+     "visitante": {
+      "nombre": "Wizards",
+      "abrev": "WSH",
+      "color": "e31837",
+      "puntos": "103",
+      "ganador": false
+     }
+    },
+    {
+     "id": "401910062",
+     "fecha": "2026-12-01T00:00Z",
+     "estado": "post",
+     "reloj": "",
+     "local": {
+      "nombre": "Pistons",
+      "abrev": "DET",
+      "color": "1d428a",
+      "puntos": "112",
+      "ganador": true
+     },
+     "visitante": {
+      "nombre": "Nuggets",
+      "abrev": "DEN",
+      "color": "0e2240",
+      "puntos": "99",
       "ganador": false
      }
     }
