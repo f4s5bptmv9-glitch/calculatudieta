@@ -1,5 +1,5 @@
 {
- "actualizado": "2026-12-01T04:57:25.813Z",
+ "actualizado": "2026-12-01T07:17:28.311Z",
  "ligas": {
   "nfl": {
    "nombre": "NFL",
@@ -330,26 +330,6 @@
    "nombre": "NBA",
    "partidos": [
     {
-     "id": "401910067",
-     "fecha": "2026-12-01T03:00Z",
-     "estado": "in",
-     "reloj": "10:16 · P4",
-     "local": {
-      "nombre": "Kings",
-      "abrev": "SAC",
-      "color": "5a2d81",
-      "puntos": "80",
-      "ganador": false
-     },
-     "visitante": {
-      "nombre": "Pelicans",
-      "abrev": "NO",
-      "color": "0a2240",
-      "puntos": "85",
-      "ganador": false
-     }
-    },
-    {
      "id": "401910061",
      "fecha": "2026-12-01T00:00Z",
      "estado": "post",
@@ -467,6 +447,26 @@
       "color": "000000",
       "puntos": "125",
       "ganador": false
+     }
+    },
+    {
+     "id": "401910067",
+     "fecha": "2026-12-01T03:00Z",
+     "estado": "post",
+     "reloj": "",
+     "local": {
+      "nombre": "Kings",
+      "abrev": "SAC",
+      "color": "5a2d81",
+      "puntos": "105",
+      "ganador": false
+     },
+     "visitante": {
+      "nombre": "Pelicans",
+      "abrev": "NO",
+      "color": "0a2240",
+      "puntos": "113",
+      "ganador": true
      }
     }
    ]
@@ -660,21 +660,41 @@
    "nombre": "LaLiga",
    "partidos": [
     {
-     "id": "401882792",
-     "fecha": "2026-11-30T20:00Z",
-     "estado": "post",
+     "id": "401882698",
+     "fecha": "2026-12-02T18:00Z",
+     "estado": "pre",
      "reloj": "",
      "local": {
-      "nombre": "Espanyol",
-      "abrev": "ESP",
+      "nombre": "Real Sociedad",
+      "abrev": "RSO",
       "color": "3366CC",
       "puntos": "0",
       "ganador": false
      },
      "visitante": {
-      "nombre": "Getafe",
-      "abrev": "GET",
-      "color": "0000ff",
+      "nombre": "Real Madrid",
+      "abrev": "RMA",
+      "color": "ffffff",
+      "puntos": "0",
+      "ganador": false
+     }
+    },
+    {
+     "id": "401882700",
+     "fecha": "2026-12-02T20:30Z",
+     "estado": "pre",
+     "reloj": "",
+     "local": {
+      "nombre": "Barcelona",
+      "abrev": "BAR",
+      "color": "990000",
+      "puntos": "0",
+      "ganador": false
+     },
+     "visitante": {
+      "nombre": "Atlético",
+      "abrev": "ATM",
+      "color": "ca3624",
       "puntos": "0",
       "ganador": false
      }
