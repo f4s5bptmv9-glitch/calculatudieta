@@ -1,5 +1,5 @@
 {
- "actualizado": "2026-12-02T06:03:06.043Z",
+ "actualizado": "2026-12-02T09:02:31.961Z",
  "ligas": {
   "nfl": {
    "nombre": "NFL",
@@ -290,26 +290,6 @@
    "nombre": "NBA",
    "partidos": [
     {
-     "id": "401910074",
-     "fecha": "2026-12-02T04:00Z",
-     "estado": "in",
-     "reloj": "10:58 · P4",
-     "local": {
-      "nombre": "Trail Blazers",
-      "abrev": "POR",
-      "color": "e03a3e",
-      "puntos": "86",
-      "ganador": false
-     },
-     "visitante": {
-      "nombre": "Timberwolves",
-      "abrev": "MIN",
-      "color": "266092",
-      "puntos": "90",
-      "ganador": false
-     }
-    },
-    {
      "id": "401910068",
      "fecha": "2026-12-02T00:00Z",
      "estado": "post",
@@ -446,6 +426,26 @@
       "abrev": "UTAH",
       "color": "4e008e",
       "puntos": "114",
+      "ganador": true
+     }
+    },
+    {
+     "id": "401910074",
+     "fecha": "2026-12-02T04:00Z",
+     "estado": "post",
+     "reloj": "",
+     "local": {
+      "nombre": "Trail Blazers",
+      "abrev": "POR",
+      "color": "e03a3e",
+      "puntos": "104",
+      "ganador": false
+     },
+     "visitante": {
+      "nombre": "Timberwolves",
+      "abrev": "MIN",
+      "color": "266092",
+      "puntos": "113",
       "ganador": true
      }
     }
