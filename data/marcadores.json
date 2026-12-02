@@ -1,5 +1,5 @@
 {
- "actualizado": "2026-12-01T23:16:10.904Z",
+ "actualizado": "2026-12-02T01:09:32.447Z",
  "ligas": {
   "nfl": {
    "nombre": "NFL",
@@ -332,60 +332,60 @@
     {
      "id": "401910068",
      "fecha": "2026-12-02T00:00Z",
-     "estado": "pre",
-     "reloj": "",
+     "estado": "in",
+     "reloj": "43.7 · P2",
      "local": {
       "nombre": "Cavaliers",
       "abrev": "CLE",
       "color": "860038",
-      "puntos": "0",
+      "puntos": "63",
       "ganador": false
      },
      "visitante": {
       "nombre": "Pacers",
       "abrev": "IND",
       "color": "0c2340",
-      "puntos": "0",
+      "puntos": "52",
       "ganador": false
      }
     },
     {
      "id": "401910069",
      "fecha": "2026-12-02T00:00Z",
-     "estado": "pre",
-     "reloj": "",
+     "estado": "in",
+     "reloj": "0.0 · P2",
      "local": {
       "nombre": "76ers",
       "abrev": "PHI",
       "color": "1d428a",
-      "puntos": "0",
+      "puntos": "52",
       "ganador": false
      },
      "visitante": {
       "nombre": "Grizzlies",
       "abrev": "MEM",
       "color": "5d76a9",
-      "puntos": "0",
+      "puntos": "58",
       "ganador": false
      }
     },
     {
      "id": "401910070",
      "fecha": "2026-12-02T00:30Z",
-     "estado": "pre",
-     "reloj": "",
+     "estado": "in",
+     "reloj": "0.1 · P1",
      "local": {
       "nombre": "Heat",
       "abrev": "MIA",
       "color": "98002e",
-      "puntos": "0",
+      "puntos": "31",
       "ganador": false
      },
      "visitante": {
       "nombre": "Hawks",
       "abrev": "ATL",
       "color": "c8102e",
-      "puntos": "0",
+      "puntos": "21",
       "ganador": false
      }
     },
