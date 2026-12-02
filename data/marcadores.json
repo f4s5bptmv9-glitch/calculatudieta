@@ -1,5 +1,5 @@
 {
- "actualizado": "2026-12-02T16:40:05.327Z",
+ "actualizado": "2026-12-02T18:52:22.029Z",
  "ligas": {
   "nfl": {
    "nombre": "NFL",
@@ -702,8 +702,8 @@
     {
      "id": "401882698",
      "fecha": "2026-12-02T18:00Z",
-     "estado": "pre",
-     "reloj": "",
+     "estado": "in",
+     "reloj": "45'+1' · P1",
      "local": {
       "nombre": "Real Sociedad",
       "abrev": "RSO",
