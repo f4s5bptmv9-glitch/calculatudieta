@@ -1,5 +1,5 @@
 {
- "actualizado": "2026-12-02T20:59:09.550Z",
+ "actualizado": "2026-12-02T22:51:12.730Z",
  "ligas": {
   "nfl": {
    "nombre": "NFL",
@@ -700,26 +700,6 @@
    "nombre": "LaLiga",
    "partidos": [
     {
-     "id": "401882700",
-     "fecha": "2026-12-02T20:30Z",
-     "estado": "in",
-     "reloj": "27' · P1",
-     "local": {
-      "nombre": "Barcelona",
-      "abrev": "BAR",
-      "color": "990000",
-      "puntos": "0",
-      "ganador": false
-     },
-     "visitante": {
-      "nombre": "Atlético",
-      "abrev": "ATM",
-      "color": "ca3624",
-      "puntos": "0",
-      "ganador": false
-     }
-    },
-    {
      "id": "401882698",
      "fecha": "2026-12-02T18:00Z",
      "estado": "post",
@@ -737,6 +717,26 @@
       "color": "ffffff",
       "puntos": "4",
       "ganador": true
+     }
+    },
+    {
+     "id": "401882700",
+     "fecha": "2026-12-02T20:30Z",
+     "estado": "post",
+     "reloj": "",
+     "local": {
+      "nombre": "Barcelona",
+      "abrev": "BAR",
+      "color": "990000",
+      "puntos": "2",
+      "ganador": true
+     },
+     "visitante": {
+      "nombre": "Atlético",
+      "abrev": "ATM",
+      "color": "ca3624",
+      "puntos": "1",
+      "ganador": false
      }
     }
    ]
