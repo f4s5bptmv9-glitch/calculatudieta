@@ -1,5 +1,5 @@
 {
- "actualizado": "2026-12-04T20:23:14.760Z",
+ "actualizado": "2026-12-04T21:22:41.856Z",
  "ligas": {
   "nfl": {
    "nombre": "NFL",
@@ -523,7 +523,7 @@
      "id": "401882786",
      "fecha": "2026-12-04T20:00Z",
      "estado": "in",
-     "reloj": "22' · P1",
+     "reloj": "59' · P2",
      "local": {
       "nombre": "Alavés",
       "abrev": "ALA",
@@ -535,7 +535,7 @@
       "nombre": "Espanyol",
       "abrev": "ESP",
       "color": "3366CC",
-      "puntos": "0",
+      "puntos": "1",
       "ganador": false
      }
     }
