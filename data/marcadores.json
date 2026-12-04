@@ -1,29 +1,9 @@
 {
- "actualizado": "2026-12-04T03:18:08.642Z",
+ "actualizado": "2026-12-04T04:48:05.347Z",
  "ligas": {
   "nfl": {
    "nombre": "NFL",
    "partidos": [
-    {
-     "id": "401873096",
-     "fecha": "2026-12-04T01:15Z",
-     "estado": "in",
-     "reloj": "4:52 · P3",
-     "local": {
-      "nombre": "Rams",
-      "abrev": "LAR",
-      "color": "003594",
-      "puntos": "10",
-      "ganador": false
-     },
-     "visitante": {
-      "nombre": "Chiefs",
-      "abrev": "KC",
-      "color": "e31837",
-      "puntos": "9",
-      "ganador": false
-     }
-    },
     {
      "id": "401873098",
      "fecha": "2026-12-06T18:00Z",
@@ -283,6 +263,26 @@
       "puntos": "0",
       "ganador": false
      }
+    },
+    {
+     "id": "401873096",
+     "fecha": "2026-12-04T01:15Z",
+     "estado": "post",
+     "reloj": "",
+     "local": {
+      "nombre": "Rams",
+      "abrev": "LAR",
+      "color": "003594",
+      "puntos": "10",
+      "ganador": false
+     },
+     "visitante": {
+      "nombre": "Chiefs",
+      "abrev": "KC",
+      "color": "e31837",
+      "puntos": "17",
+      "ganador": true
+     }
     }
    ]
   },
@@ -290,42 +290,22 @@
    "nombre": "NBA",
    "partidos": [
     {
-     "id": "401910087",
-     "fecha": "2026-12-04T01:00Z",
-     "estado": "in",
-     "reloj": "5:18 · P4",
-     "local": {
-      "nombre": "Bulls",
-      "abrev": "CHI",
-      "color": "ce1141",
-      "puntos": "90",
-      "ganador": false
-     },
-     "visitante": {
-      "nombre": "Cavaliers",
-      "abrev": "CLE",
-      "color": "860038",
-      "puntos": "107",
-      "ganador": false
-     }
-    },
-    {
      "id": "401910089",
      "fecha": "2026-12-04T03:00Z",
      "estado": "in",
-     "reloj": "7:30 · P1",
+     "reloj": "46.9 · P3",
      "local": {
       "nombre": "Trail Blazers",
       "abrev": "POR",
       "color": "e03a3e",
-      "puntos": "8",
+      "puntos": "81",
       "ganador": false
      },
      "visitante": {
       "nombre": "Jazz",
       "abrev": "UTAH",
       "color": "4e008e",
-      "puntos": "8",
+      "puntos": "74",
       "ganador": false
      }
     },
@@ -347,6 +327,26 @@
       "color": "e31837",
       "puntos": "121",
       "ganador": false
+     }
+    },
+    {
+     "id": "401910087",
+     "fecha": "2026-12-04T01:00Z",
+     "estado": "post",
+     "reloj": "",
+     "local": {
+      "nombre": "Bulls",
+      "abrev": "CHI",
+      "color": "ce1141",
+      "puntos": "104",
+      "ganador": false
+     },
+     "visitante": {
+      "nombre": "Cavaliers",
+      "abrev": "CLE",
+      "color": "860038",
+      "puntos": "116",
+      "ganador": true
      }
     }
    ]
