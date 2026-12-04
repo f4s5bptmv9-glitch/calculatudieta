@@ -1,5 +1,5 @@
 {
- "actualizado": "2026-12-04T04:48:05.347Z",
+ "actualizado": "2026-12-04T05:57:57.362Z",
  "ligas": {
   "nfl": {
    "nombre": "NFL",
@@ -290,26 +290,6 @@
    "nombre": "NBA",
    "partidos": [
     {
-     "id": "401910089",
-     "fecha": "2026-12-04T03:00Z",
-     "estado": "in",
-     "reloj": "46.9 · P3",
-     "local": {
-      "nombre": "Trail Blazers",
-      "abrev": "POR",
-      "color": "e03a3e",
-      "puntos": "81",
-      "ganador": false
-     },
-     "visitante": {
-      "nombre": "Jazz",
-      "abrev": "UTAH",
-      "color": "4e008e",
-      "puntos": "74",
-      "ganador": false
-     }
-    },
-    {
      "id": "401910086",
      "fecha": "2026-12-04T00:30Z",
      "estado": "post",
@@ -347,6 +327,26 @@
       "color": "860038",
       "puntos": "116",
       "ganador": true
+     }
+    },
+    {
+     "id": "401910089",
+     "fecha": "2026-12-04T03:00Z",
+     "estado": "post",
+     "reloj": "",
+     "local": {
+      "nombre": "Trail Blazers",
+      "abrev": "POR",
+      "color": "e03a3e",
+      "puntos": "118",
+      "ganador": true
+     },
+     "visitante": {
+      "nombre": "Jazz",
+      "abrev": "UTAH",
+      "color": "4e008e",
+      "puntos": "109",
+      "ganador": false
      }
     }
    ]
