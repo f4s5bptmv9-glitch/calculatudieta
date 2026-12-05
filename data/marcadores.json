@@ -1,5 +1,5 @@
 {
- "actualizado": "2026-12-05T19:28:11.515Z",
+ "actualizado": "2026-12-05T20:23:03.944Z",
  "ligas": {
   "nfl": {
    "nombre": "NFL",
@@ -522,8 +522,8 @@
     {
      "id": "401882783",
      "fecha": "2026-12-05T20:00Z",
-     "estado": "pre",
-     "reloj": "",
+     "estado": "in",
+     "reloj": "18' · P1",
      "local": {
       "nombre": "Barcelona",
       "abrev": "BAR",
