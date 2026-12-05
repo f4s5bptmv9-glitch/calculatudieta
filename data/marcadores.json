@@ -1,5 +1,5 @@
 {
- "actualizado": "2026-12-05T20:23:03.944Z",
+ "actualizado": "2026-12-05T21:18:10.807Z",
  "ligas": {
   "nfl": {
    "nombre": "NFL",
@@ -523,12 +523,12 @@
      "id": "401882783",
      "fecha": "2026-12-05T20:00Z",
      "estado": "in",
-     "reloj": "18' · P1",
+     "reloj": "51' · P2",
      "local": {
       "nombre": "Barcelona",
       "abrev": "BAR",
       "color": "990000",
-      "puntos": "0",
+      "puntos": "1",
       "ganador": false
      },
      "visitante": {
