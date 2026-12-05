@@ -1,5 +1,5 @@
 {
- "actualizado": "2026-12-05T15:13:46.599Z",
+ "actualizado": "2026-12-05T16:19:19.011Z",
  "ligas": {
   "nfl": {
    "nombre": "NFL",
@@ -290,43 +290,43 @@
    "nombre": "NBA",
    "partidos": [
     {
-     "id": "401909450",
-     "fecha": "2026-12-05T00:00Z",
-     "estado": "post",
+     "id": "401909452",
+     "fecha": "2026-12-06T00:30Z",
+     "estado": "pre",
      "reloj": "",
      "local": {
-      "nombre": "Hawks",
-      "abrev": "ATL",
-      "color": "c8102e",
-      "puntos": "107",
-      "ganador": true
+      "nombre": "Pistons",
+      "abrev": "DET",
+      "color": "1d428a",
+      "puntos": "0",
+      "ganador": false
      },
      "visitante": {
-      "nombre": "76ers",
-      "abrev": "PHI",
-      "color": "1d428a",
-      "puntos": "98",
+      "nombre": "Celtics",
+      "abrev": "BOS",
+      "color": "008348",
+      "puntos": "0",
       "ganador": false
      }
     },
     {
-     "id": "401909451",
-     "fecha": "2026-12-05T02:30Z",
-     "estado": "post",
+     "id": "401909453",
+     "fecha": "2026-12-06T03:00Z",
+     "estado": "pre",
      "reloj": "",
      "local": {
-      "nombre": "Mavericks",
-      "abrev": "DAL",
-      "color": "0064b1",
-      "puntos": "122",
+      "nombre": "Trail Blazers",
+      "abrev": "POR",
+      "color": "e03a3e",
+      "puntos": "0",
       "ganador": false
      },
      "visitante": {
-      "nombre": "Spurs",
-      "abrev": "SA",
-      "color": "000000",
-      "puntos": "129",
-      "ganador": true
+      "nombre": "Grizzlies",
+      "abrev": "MEM",
+      "color": "5d76a9",
+      "puntos": "0",
+      "ganador": false
      }
     }
    ]
@@ -522,13 +522,13 @@
     {
      "id": "401882779",
      "fecha": "2026-12-05T15:15Z",
-     "estado": "pre",
-     "reloj": "",
+     "estado": "in",
+     "reloj": "45'+2' · P1",
      "local": {
       "nombre": "Rayo",
       "abrev": "RAY",
       "color": "ffffff",
-      "puntos": "0",
+      "puntos": "1",
       "ganador": false
      },
      "visitante": {
