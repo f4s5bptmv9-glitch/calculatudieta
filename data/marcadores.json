@@ -1,5 +1,5 @@
 {
- "actualizado": "2026-12-05T00:30:00.802Z",
+ "actualizado": "2026-12-05T02:04:11.993Z",
  "ligas": {
   "nfl": {
    "nombre": "NFL",
@@ -293,19 +293,19 @@
      "id": "401909450",
      "fecha": "2026-12-05T00:00Z",
      "estado": "in",
-     "reloj": "3:56 · P1",
+     "reloj": "0.0 · P3",
      "local": {
       "nombre": "Hawks",
       "abrev": "ATL",
       "color": "c8102e",
-      "puntos": "20",
+      "puntos": "77",
       "ganador": false
      },
      "visitante": {
       "nombre": "76ers",
       "abrev": "PHI",
       "color": "1d428a",
-      "puntos": "24",
+      "puntos": "82",
       "ganador": false
      }
     },
