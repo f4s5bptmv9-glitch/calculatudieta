@@ -1,5 +1,5 @@
 {
- "actualizado": "2026-12-05T12:55:50.988Z",
+ "actualizado": "2026-12-05T14:04:31.584Z",
  "ligas": {
   "nfl": {
    "nombre": "NFL",
@@ -522,20 +522,20 @@
     {
      "id": "401882780",
      "fecha": "2026-12-05T13:00Z",
-     "estado": "pre",
-     "reloj": "",
+     "estado": "in",
+     "reloj": "47' · P2",
      "local": {
       "nombre": "Racing",
       "abrev": "RAC",
       "color": "ffffff",
-      "puntos": "0",
+      "puntos": "1",
       "ganador": false
      },
      "visitante": {
       "nombre": "Deportivo",
       "abrev": "DEP",
       "color": "3366CC",
-      "puntos": "0",
+      "puntos": "1",
       "ganador": false
      }
     },
