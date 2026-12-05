@@ -1,5 +1,5 @@
 {
- "actualizado": "2026-12-05T02:04:11.993Z",
+ "actualizado": "2026-12-05T03:36:29.505Z",
  "ligas": {
   "nfl": {
    "nombre": "NFL",
@@ -290,42 +290,42 @@
    "nombre": "NBA",
    "partidos": [
     {
-     "id": "401909450",
-     "fecha": "2026-12-05T00:00Z",
-     "estado": "in",
-     "reloj": "0.0 · P3",
-     "local": {
-      "nombre": "Hawks",
-      "abrev": "ATL",
-      "color": "c8102e",
-      "puntos": "77",
-      "ganador": false
-     },
-     "visitante": {
-      "nombre": "76ers",
-      "abrev": "PHI",
-      "color": "1d428a",
-      "puntos": "82",
-      "ganador": false
-     }
-    },
-    {
      "id": "401909451",
      "fecha": "2026-12-05T02:30Z",
-     "estado": "pre",
-     "reloj": "",
+     "estado": "in",
+     "reloj": "5:57 · P2",
      "local": {
       "nombre": "Mavericks",
       "abrev": "DAL",
       "color": "0064b1",
-      "puntos": "0",
+      "puntos": "36",
       "ganador": false
      },
      "visitante": {
       "nombre": "Spurs",
       "abrev": "SA",
       "color": "000000",
-      "puntos": "0",
+      "puntos": "46",
+      "ganador": false
+     }
+    },
+    {
+     "id": "401909450",
+     "fecha": "2026-12-05T00:00Z",
+     "estado": "post",
+     "reloj": "",
+     "local": {
+      "nombre": "Hawks",
+      "abrev": "ATL",
+      "color": "c8102e",
+      "puntos": "107",
+      "ganador": true
+     },
+     "visitante": {
+      "nombre": "76ers",
+      "abrev": "PHI",
+      "color": "1d428a",
+      "puntos": "98",
       "ganador": false
      }
     }
