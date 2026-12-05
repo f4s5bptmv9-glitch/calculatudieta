@@ -1,5 +1,5 @@
 {
- "actualizado": "2026-12-05T18:15:31.300Z",
+ "actualizado": "2026-12-05T19:28:11.515Z",
  "ligas": {
   "nfl": {
    "nombre": "NFL",
@@ -520,26 +520,6 @@
    "nombre": "LaLiga",
    "partidos": [
     {
-     "id": "401882777",
-     "fecha": "2026-12-05T17:30Z",
-     "estado": "in",
-     "reloj": "45' · P1",
-     "local": {
-      "nombre": "Villarreal",
-      "abrev": "VIL",
-      "color": "ffff00",
-      "puntos": "0",
-      "ganador": false
-     },
-     "visitante": {
-      "nombre": "Real Sociedad",
-      "abrev": "RSO",
-      "color": "3366CC",
-      "puntos": "0",
-      "ganador": false
-     }
-    },
-    {
      "id": "401882783",
      "fecha": "2026-12-05T20:00Z",
      "estado": "pre",
@@ -595,6 +575,26 @@
       "nombre": "Levante",
       "abrev": "LEV",
       "color": "C8142F",
+      "puntos": "1",
+      "ganador": false
+     }
+    },
+    {
+     "id": "401882777",
+     "fecha": "2026-12-05T17:30Z",
+     "estado": "post",
+     "reloj": "",
+     "local": {
+      "nombre": "Villarreal",
+      "abrev": "VIL",
+      "color": "ffff00",
+      "puntos": "3",
+      "ganador": true
+     },
+     "visitante": {
+      "nombre": "Real Sociedad",
+      "abrev": "RSO",
+      "color": "3366CC",
       "puntos": "1",
       "ganador": false
      }
