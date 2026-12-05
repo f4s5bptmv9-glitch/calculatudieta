@@ -1,5 +1,5 @@
 {
- "actualizado": "2026-12-05T16:19:19.011Z",
+ "actualizado": "2026-12-05T17:19:25.884Z",
  "ligas": {
   "nfl": {
    "nombre": "NFL",
@@ -520,26 +520,6 @@
    "nombre": "LaLiga",
    "partidos": [
     {
-     "id": "401882779",
-     "fecha": "2026-12-05T15:15Z",
-     "estado": "in",
-     "reloj": "45'+2' · P1",
-     "local": {
-      "nombre": "Rayo",
-      "abrev": "RAY",
-      "color": "ffffff",
-      "puntos": "1",
-      "ganador": false
-     },
-     "visitante": {
-      "nombre": "Levante",
-      "abrev": "LEV",
-      "color": "C8142F",
-      "puntos": "0",
-      "ganador": false
-     }
-    },
-    {
      "id": "401882777",
      "fecha": "2026-12-05T17:30Z",
      "estado": "pre",
@@ -597,6 +577,26 @@
       "color": "3366CC",
       "puntos": "2",
       "ganador": true
+     }
+    },
+    {
+     "id": "401882779",
+     "fecha": "2026-12-05T15:15Z",
+     "estado": "post",
+     "reloj": "",
+     "local": {
+      "nombre": "Rayo",
+      "abrev": "RAY",
+      "color": "ffffff",
+      "puntos": "2",
+      "ganador": true
+     },
+     "visitante": {
+      "nombre": "Levante",
+      "abrev": "LEV",
+      "color": "C8142F",
+      "puntos": "1",
+      "ganador": false
      }
     }
    ]
