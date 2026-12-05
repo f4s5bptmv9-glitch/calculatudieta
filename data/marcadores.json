@@ -1,5 +1,5 @@
 {
- "actualizado": "2026-12-05T17:19:25.884Z",
+ "actualizado": "2026-12-05T18:15:31.300Z",
  "ligas": {
   "nfl": {
    "nombre": "NFL",
@@ -522,8 +522,8 @@
     {
      "id": "401882777",
      "fecha": "2026-12-05T17:30Z",
-     "estado": "pre",
-     "reloj": "",
+     "estado": "in",
+     "reloj": "45' · P1",
      "local": {
       "nombre": "Villarreal",
       "abrev": "VIL",
