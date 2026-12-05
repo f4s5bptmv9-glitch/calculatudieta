@@ -1,5 +1,5 @@
 {
- "actualizado": "2026-12-05T03:36:29.505Z",
+ "actualizado": "2026-12-05T04:57:23.222Z",
  "ligas": {
   "nfl": {
    "nombre": "NFL",
@@ -293,19 +293,19 @@
      "id": "401909451",
      "fecha": "2026-12-05T02:30Z",
      "estado": "in",
-     "reloj": "5:57 · P2",
+     "reloj": "6:02 · P4",
      "local": {
       "nombre": "Mavericks",
       "abrev": "DAL",
       "color": "0064b1",
-      "puntos": "36",
+      "puntos": "103",
       "ganador": false
      },
      "visitante": {
       "nombre": "Spurs",
       "abrev": "SA",
       "color": "000000",
-      "puntos": "46",
+      "puntos": "108",
       "ganador": false
      }
     },
