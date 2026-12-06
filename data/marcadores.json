@@ -1,5 +1,5 @@
 {
- "actualizado": "2026-12-06T00:14:36.571Z",
+ "actualizado": "2026-12-06T01:49:17.147Z",
  "ligas": {
   "nfl": {
    "nombre": "NFL",
@@ -292,20 +292,20 @@
     {
      "id": "401909452",
      "fecha": "2026-12-06T00:30Z",
-     "estado": "pre",
-     "reloj": "",
+     "estado": "in",
+     "reloj": "0.0 · P2",
      "local": {
       "nombre": "Pistons",
       "abrev": "DET",
       "color": "1d428a",
-      "puntos": "0",
+      "puntos": "59",
       "ganador": false
      },
      "visitante": {
       "nombre": "Celtics",
       "abrev": "BOS",
       "color": "008348",
-      "puntos": "0",
+      "puntos": "51",
       "ganador": false
      }
     },
