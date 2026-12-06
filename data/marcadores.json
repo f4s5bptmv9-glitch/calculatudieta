@@ -1,5 +1,5 @@
 {
- "actualizado": "2026-12-06T02:50:30.163Z",
+ "actualizado": "2026-12-06T03:53:21.690Z",
  "ligas": {
   "nfl": {
    "nombre": "NFL",
@@ -290,43 +290,43 @@
    "nombre": "NBA",
    "partidos": [
     {
-     "id": "401909452",
-     "fecha": "2026-12-06T00:30Z",
-     "estado": "in",
-     "reloj": "3:33 · P4",
-     "local": {
-      "nombre": "Pistons",
-      "abrev": "DET",
-      "color": "1d428a",
-      "puntos": "100",
-      "ganador": false
-     },
-     "visitante": {
-      "nombre": "Celtics",
-      "abrev": "BOS",
-      "color": "008348",
-      "puntos": "109",
-      "ganador": false
-     }
-    },
-    {
      "id": "401909453",
      "fecha": "2026-12-06T03:00Z",
-     "estado": "pre",
-     "reloj": "",
+     "estado": "in",
+     "reloj": "5:46 · P2",
      "local": {
       "nombre": "Trail Blazers",
       "abrev": "POR",
       "color": "e03a3e",
-      "puntos": "0",
+      "puntos": "28",
       "ganador": false
      },
      "visitante": {
       "nombre": "Grizzlies",
       "abrev": "MEM",
       "color": "5d76a9",
-      "puntos": "0",
+      "puntos": "37",
       "ganador": false
+     }
+    },
+    {
+     "id": "401909452",
+     "fecha": "2026-12-06T00:30Z",
+     "estado": "post",
+     "reloj": "",
+     "local": {
+      "nombre": "Pistons",
+      "abrev": "DET",
+      "color": "1d428a",
+      "puntos": "103",
+      "ganador": false
+     },
+     "visitante": {
+      "nombre": "Celtics",
+      "abrev": "BOS",
+      "color": "008348",
+      "puntos": "117",
+      "ganador": true
      }
     }
    ]
