@@ -1,5 +1,5 @@
 {
- "actualizado": "2026-12-06T04:59:11.282Z",
+ "actualizado": "2026-12-06T05:58:54.059Z",
  "ligas": {
   "nfl": {
    "nombre": "NFL",
@@ -290,26 +290,6 @@
    "nombre": "NBA",
    "partidos": [
     {
-     "id": "401909453",
-     "fecha": "2026-12-06T03:00Z",
-     "estado": "in",
-     "reloj": "9:08 · P4",
-     "local": {
-      "nombre": "Trail Blazers",
-      "abrev": "POR",
-      "color": "e03a3e",
-      "puntos": "68",
-      "ganador": false
-     },
-     "visitante": {
-      "nombre": "Grizzlies",
-      "abrev": "MEM",
-      "color": "5d76a9",
-      "puntos": "83",
-      "ganador": false
-     }
-    },
-    {
      "id": "401909452",
      "fecha": "2026-12-06T00:30Z",
      "estado": "post",
@@ -326,6 +306,26 @@
       "abrev": "BOS",
       "color": "008348",
       "puntos": "117",
+      "ganador": true
+     }
+    },
+    {
+     "id": "401909453",
+     "fecha": "2026-12-06T03:00Z",
+     "estado": "post",
+     "reloj": "",
+     "local": {
+      "nombre": "Trail Blazers",
+      "abrev": "POR",
+      "color": "e03a3e",
+      "puntos": "88",
+      "ganador": false
+     },
+     "visitante": {
+      "nombre": "Grizzlies",
+      "abrev": "MEM",
+      "color": "5d76a9",
+      "puntos": "102",
       "ganador": true
      }
     }
