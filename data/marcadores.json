@@ -1,5 +1,5 @@
 {
- "actualizado": "2026-12-06T18:44:27.142Z",
+ "actualizado": "2026-12-06T19:49:57.219Z",
  "ligas": {
   "nfl": {
    "nombre": "NFL",
@@ -8,7 +8,7 @@
      "id": "401873098",
      "fecha": "2026-12-06T18:00Z",
      "estado": "in",
-     "reloj": "0:20 · P1",
+     "reloj": "15:00 · P3",
      "local": {
       "nombre": "Falcons",
       "abrev": "ATL",
@@ -28,19 +28,19 @@
      "id": "401873100",
      "fecha": "2026-12-06T18:00Z",
      "estado": "in",
-     "reloj": "0:35 · P1",
+     "reloj": "0:00 · P2",
      "local": {
       "nombre": "Bears",
       "abrev": "CHI",
       "color": "0b1c3a",
-      "puntos": "0",
+      "puntos": "10",
       "ganador": false
      },
      "visitante": {
       "nombre": "Jaguars",
       "abrev": "JAX",
       "color": "007487",
-      "puntos": "6",
+      "puntos": "9",
       "ganador": false
      }
     },
@@ -48,7 +48,7 @@
      "id": "401873097",
      "fecha": "2026-12-06T18:00Z",
      "estado": "in",
-     "reloj": "15:00 · P2",
+     "reloj": "0:00 · P2",
      "local": {
       "nombre": "Browns",
       "abrev": "CLE",
@@ -60,7 +60,7 @@
       "nombre": "Bengals",
       "abrev": "CIN",
       "color": "fb4f14",
-      "puntos": "7",
+      "puntos": "10",
       "ganador": false
      }
     },
@@ -68,19 +68,19 @@
      "id": "401873102",
      "fecha": "2026-12-06T18:00Z",
      "estado": "in",
-     "reloj": "2:10 · P1",
+     "reloj": "8:36 · P3",
      "local": {
       "nombre": "Titans",
       "abrev": "TEN",
       "color": "4495d2",
-      "puntos": "10",
+      "puntos": "13",
       "ganador": false
      },
      "visitante": {
       "nombre": "Commanders",
       "abrev": "WSH",
       "color": "5a1414",
-      "puntos": "0",
+      "puntos": "10",
       "ganador": false
      }
     },
@@ -88,19 +88,19 @@
      "id": "401873099",
      "fecha": "2026-12-06T18:00Z",
      "estado": "in",
-     "reloj": "15:00 · P2",
+     "reloj": "11:59 · P3",
      "local": {
       "nombre": "Saints",
       "abrev": "NO",
       "color": "d3bc8d",
-      "puntos": "7",
+      "puntos": "10",
       "ganador": false
      },
      "visitante": {
       "nombre": "Packers",
       "abrev": "GB",
       "color": "204e32",
-      "puntos": "7",
+      "puntos": "13",
       "ganador": false
      }
     },
@@ -108,19 +108,19 @@
      "id": "401873095",
      "fecha": "2026-12-06T18:00Z",
      "estado": "in",
-     "reloj": "1:37 · P1",
+     "reloj": "11:51 · P3",
      "local": {
       "nombre": "Giants",
       "abrev": "NYG",
       "color": "003c7f",
-      "puntos": "10",
+      "puntos": "16",
       "ganador": false
      },
      "visitante": {
       "nombre": "49ers",
       "abrev": "SF",
       "color": "aa0000",
-      "puntos": "6",
+      "puntos": "20",
       "ganador": false
      }
     },
@@ -128,12 +128,12 @@
      "id": "401873101",
      "fecha": "2026-12-06T18:00Z",
      "estado": "in",
-     "reloj": "11:12 · P2",
+     "reloj": "10:01 · P3",
      "local": {
       "nombre": "Buccaneers",
       "abrev": "TB",
       "color": "bd1c36",
-      "puntos": "3",
+      "puntos": "13",
       "ganador": false
      },
      "visitante": {
@@ -620,26 +620,6 @@
    "nombre": "LaLiga",
    "partidos": [
     {
-     "id": "401882782",
-     "fecha": "2026-12-06T17:30Z",
-     "estado": "in",
-     "reloj": "55' · P2",
-     "local": {
-      "nombre": "Getafe",
-      "abrev": "GET",
-      "color": "0000ff",
-      "puntos": "0",
-      "ganador": false
-     },
-     "visitante": {
-      "nombre": "Valencia",
-      "abrev": "VAL",
-      "color": "ffffff",
-      "puntos": "0",
-      "ganador": false
-     }
-    },
-    {
      "id": "401882784",
      "fecha": "2026-12-06T20:00Z",
      "estado": "pre",
@@ -697,6 +677,26 @@
       "color": "ffffff",
       "puntos": "1",
       "ganador": false
+     }
+    },
+    {
+     "id": "401882782",
+     "fecha": "2026-12-06T17:30Z",
+     "estado": "post",
+     "reloj": "",
+     "local": {
+      "nombre": "Getafe",
+      "abrev": "GET",
+      "color": "0000ff",
+      "puntos": "0",
+      "ganador": false
+     },
+     "visitante": {
+      "nombre": "Valencia",
+      "abrev": "VAL",
+      "color": "ffffff",
+      "puntos": "3",
+      "ganador": true
      }
     }
    ]
