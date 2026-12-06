@@ -1,5 +1,5 @@
 {
- "actualizado": "2026-12-06T13:37:03.856Z",
+ "actualizado": "2026-12-06T14:45:57.083Z",
  "ligas": {
   "nfl": {
    "nombre": "NFL",
@@ -523,12 +523,12 @@
      "id": "401882781",
      "fecha": "2026-12-06T13:00Z",
      "estado": "in",
-     "reloj": "35' · P1",
+     "reloj": "88' · P2",
      "local": {
       "nombre": "Osasuna",
       "abrev": "OSA",
       "color": "cd0000",
-      "puntos": "1",
+      "puntos": "2",
       "ganador": false
      },
      "visitante": {
