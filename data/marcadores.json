@@ -1,5 +1,5 @@
 {
- "actualizado": "2026-12-06T03:53:21.690Z",
+ "actualizado": "2026-12-06T04:59:11.282Z",
  "ligas": {
   "nfl": {
    "nombre": "NFL",
@@ -293,19 +293,19 @@
      "id": "401909453",
      "fecha": "2026-12-06T03:00Z",
      "estado": "in",
-     "reloj": "5:46 · P2",
+     "reloj": "9:08 · P4",
      "local": {
       "nombre": "Trail Blazers",
       "abrev": "POR",
       "color": "e03a3e",
-      "puntos": "28",
+      "puntos": "68",
       "ganador": false
      },
      "visitante": {
       "nombre": "Grizzlies",
       "abrev": "MEM",
       "color": "5d76a9",
-      "puntos": "37",
+      "puntos": "83",
       "ganador": false
      }
     },
