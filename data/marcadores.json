@@ -1,5 +1,5 @@
 {
- "actualizado": "2026-12-06T16:43:44.252Z",
+ "actualizado": "2026-12-06T17:42:22.545Z",
  "ligas": {
   "nfl": {
    "nombre": "NFL",
@@ -620,30 +620,10 @@
    "nombre": "LaLiga",
    "partidos": [
     {
-     "id": "401882785",
-     "fecha": "2026-12-06T15:15Z",
-     "estado": "in",
-     "reloj": "66' · P2",
-     "local": {
-      "nombre": "Athletic",
-      "abrev": "ATH",
-      "color": "C8142F",
-      "puntos": "1",
-      "ganador": false
-     },
-     "visitante": {
-      "nombre": "Real Madrid",
-      "abrev": "RMA",
-      "color": "ffffff",
-      "puntos": "1",
-      "ganador": false
-     }
-    },
-    {
      "id": "401882782",
      "fecha": "2026-12-06T17:30Z",
-     "estado": "pre",
-     "reloj": "",
+     "estado": "in",
+     "reloj": "10' · P1",
      "local": {
       "nombre": "Getafe",
       "abrev": "GET",
@@ -696,6 +676,26 @@
       "abrev": "ELC",
       "color": "288A00",
       "puntos": "0",
+      "ganador": false
+     }
+    },
+    {
+     "id": "401882785",
+     "fecha": "2026-12-06T15:15Z",
+     "estado": "post",
+     "reloj": "",
+     "local": {
+      "nombre": "Athletic",
+      "abrev": "ATH",
+      "color": "C8142F",
+      "puntos": "1",
+      "ganador": false
+     },
+     "visitante": {
+      "nombre": "Real Madrid",
+      "abrev": "RMA",
+      "color": "ffffff",
+      "puntos": "1",
       "ganador": false
      }
     }
