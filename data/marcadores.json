@@ -1,5 +1,5 @@
 {
- "actualizado": "2026-12-06T15:42:10.357Z",
+ "actualizado": "2026-12-06T16:43:44.252Z",
  "ligas": {
   "nfl": {
    "nombre": "NFL",
@@ -290,43 +290,143 @@
    "nombre": "NBA",
    "partidos": [
     {
-     "id": "401909452",
-     "fecha": "2026-12-06T00:30Z",
-     "estado": "post",
+     "id": "401937096",
+     "fecha": "2026-12-06T20:30Z",
+     "estado": "pre",
      "reloj": "",
      "local": {
-      "nombre": "Pistons",
-      "abrev": "DET",
-      "color": "1d428a",
-      "puntos": "103",
+      "nombre": "Rockets",
+      "abrev": "HOU",
+      "color": "ce0e2d",
+      "puntos": "0",
       "ganador": false
      },
      "visitante": {
-      "nombre": "Celtics",
-      "abrev": "BOS",
-      "color": "008348",
-      "puntos": "117",
-      "ganador": true
+      "nombre": "Suns",
+      "abrev": "PHX",
+      "color": "29127a",
+      "puntos": "0",
+      "ganador": false
      }
     },
     {
-     "id": "401909453",
-     "fecha": "2026-12-06T03:00Z",
-     "estado": "post",
+     "id": "401937097",
+     "fecha": "2026-12-06T22:00Z",
+     "estado": "pre",
      "reloj": "",
      "local": {
-      "nombre": "Trail Blazers",
-      "abrev": "POR",
-      "color": "e03a3e",
-      "puntos": "88",
+      "nombre": "Jazz",
+      "abrev": "UTAH",
+      "color": "4e008e",
+      "puntos": "0",
       "ganador": false
      },
      "visitante": {
-      "nombre": "Grizzlies",
-      "abrev": "MEM",
-      "color": "5d76a9",
-      "puntos": "102",
-      "ganador": true
+      "nombre": "Bucks",
+      "abrev": "MIL",
+      "color": "00471b",
+      "puntos": "0",
+      "ganador": false
+     }
+    },
+    {
+     "id": "401937098",
+     "fecha": "2026-12-06T23:00Z",
+     "estado": "pre",
+     "reloj": "",
+     "local": {
+      "nombre": "Cavaliers",
+      "abrev": "CLE",
+      "color": "860038",
+      "puntos": "0",
+      "ganador": false
+     },
+     "visitante": {
+      "nombre": "Magic",
+      "abrev": "ORL",
+      "color": "0150b5",
+      "puntos": "0",
+      "ganador": false
+     }
+    },
+    {
+     "id": "401937099",
+     "fecha": "2026-12-06T23:00Z",
+     "estado": "pre",
+     "reloj": "",
+     "local": {
+      "nombre": "Knicks",
+      "abrev": "NY",
+      "color": "1d428a",
+      "puntos": "0",
+      "ganador": false
+     },
+     "visitante": {
+      "nombre": "Wizards",
+      "abrev": "WSH",
+      "color": "e31837",
+      "puntos": "0",
+      "ganador": false
+     }
+    },
+    {
+     "id": "401937100",
+     "fecha": "2026-12-07T00:00Z",
+     "estado": "pre",
+     "reloj": "",
+     "local": {
+      "nombre": "Timberwolves",
+      "abrev": "MIN",
+      "color": "266092",
+      "puntos": "0",
+      "ganador": false
+     },
+     "visitante": {
+      "nombre": "Clippers",
+      "abrev": "LAC",
+      "color": "12173f",
+      "puntos": "0",
+      "ganador": false
+     }
+    },
+    {
+     "id": "401937101",
+     "fecha": "2026-12-07T00:00Z",
+     "estado": "pre",
+     "reloj": "",
+     "local": {
+      "nombre": "Thunder",
+      "abrev": "OKC",
+      "color": "007ac1",
+      "puntos": "0",
+      "ganador": false
+     },
+     "visitante": {
+      "nombre": "Lakers",
+      "abrev": "LAL",
+      "color": "552583",
+      "puntos": "0",
+      "ganador": false
+     }
+    },
+    {
+     "id": "401937102",
+     "fecha": "2026-12-07T02:00Z",
+     "estado": "pre",
+     "reloj": "",
+     "local": {
+      "nombre": "Nuggets",
+      "abrev": "DEN",
+      "color": "0e2240",
+      "puntos": "0",
+      "ganador": false
+     },
+     "visitante": {
+      "nombre": "Kings",
+      "abrev": "SAC",
+      "color": "5a2d81",
+      "puntos": "0",
+      "ganador": false
      }
     }
    ]
@@ -523,19 +623,19 @@
      "id": "401882785",
      "fecha": "2026-12-06T15:15Z",
      "estado": "in",
-     "reloj": "25' · P1",
+     "reloj": "66' · P2",
      "local": {
       "nombre": "Athletic",
       "abrev": "ATH",
       "color": "C8142F",
-      "puntos": "0",
+      "puntos": "1",
       "ganador": false
      },
      "visitante": {
       "nombre": "Real Madrid",
       "abrev": "RMA",
       "color": "ffffff",
-      "puntos": "0",
+      "puntos": "1",
       "ganador": false
      }
     },
