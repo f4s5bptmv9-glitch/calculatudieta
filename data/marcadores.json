@@ -1,5 +1,5 @@
 {
- "actualizado": "2026-12-07T02:36:52.482Z",
+ "actualizado": "2026-12-07T04:04:02.816Z",
  "ligas": {
   "nfl": {
    "nombre": "NFL",
@@ -8,19 +8,19 @@
      "id": "401873107",
      "fecha": "2026-12-07T01:20Z",
      "estado": "in",
-     "reloj": "0:54 · P2",
+     "reloj": "1:52 · P4",
      "local": {
       "nombre": "Steelers",
       "abrev": "PIT",
       "color": "000000",
-      "puntos": "0",
+      "puntos": "10",
       "ganador": false
      },
      "visitante": {
       "nombre": "Texans",
       "abrev": "HOU",
       "color": "021018",
-      "puntos": "3",
+      "puntos": "10",
       "ganador": false
      }
     },
@@ -290,42 +290,22 @@
    "nombre": "NBA",
    "partidos": [
     {
-     "id": "401937100",
-     "fecha": "2026-12-07T00:00Z",
-     "estado": "in",
-     "reloj": "0.1 · P4",
-     "local": {
-      "nombre": "Timberwolves",
-      "abrev": "MIN",
-      "color": "266092",
-      "puntos": "105",
-      "ganador": false
-     },
-     "visitante": {
-      "nombre": "Clippers",
-      "abrev": "LAC",
-      "color": "12173f",
-      "puntos": "104",
-      "ganador": false
-     }
-    },
-    {
      "id": "401937102",
      "fecha": "2026-12-07T02:00Z",
      "estado": "in",
-     "reloj": "0.0 · P1",
+     "reloj": "4:54 · P4",
      "local": {
       "nombre": "Nuggets",
       "abrev": "DEN",
       "color": "0e2240",
-      "puntos": "34",
+      "puntos": "102",
       "ganador": false
      },
      "visitante": {
       "nombre": "Kings",
       "abrev": "SAC",
       "color": "5a2d81",
-      "puntos": "21",
+      "puntos": "87",
       "ganador": false
      }
     },
@@ -407,6 +387,26 @@
       "color": "e31837",
       "puntos": "115",
       "ganador": true
+     }
+    },
+    {
+     "id": "401937100",
+     "fecha": "2026-12-07T00:00Z",
+     "estado": "post",
+     "reloj": "",
+     "local": {
+      "nombre": "Timberwolves",
+      "abrev": "MIN",
+      "color": "266092",
+      "puntos": "105",
+      "ganador": true
+     },
+     "visitante": {
+      "nombre": "Clippers",
+      "abrev": "LAC",
+      "color": "12173f",
+      "puntos": "104",
+      "ganador": false
      }
     },
     {
