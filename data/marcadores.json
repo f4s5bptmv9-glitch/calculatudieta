@@ -1,5 +1,5 @@
 {
- "actualizado": "2026-12-07T07:29:22.212Z",
+ "actualizado": "2026-12-07T09:06:57.614Z",
  "ligas": {
   "nfl": {
    "nombre": "NFL",
@@ -620,83 +620,23 @@
    "nombre": "LaLiga",
    "partidos": [
     {
-     "id": "401882781",
-     "fecha": "2026-12-06T13:00Z",
-     "estado": "post",
+     "id": "401882778",
+     "fecha": "2026-12-07T20:00Z",
+     "estado": "pre",
      "reloj": "",
      "local": {
-      "nombre": "Osasuna",
-      "abrev": "OSA",
-      "color": "cd0000",
-      "puntos": "2",
-      "ganador": true
-     },
-     "visitante": {
-      "nombre": "Elche",
-      "abrev": "ELC",
-      "color": "288A00",
-      "puntos": "0",
-      "ganador": false
-     }
-    },
-    {
-     "id": "401882785",
-     "fecha": "2026-12-06T15:15Z",
-     "estado": "post",
-     "reloj": "",
-     "local": {
-      "nombre": "Athletic",
-      "abrev": "ATH",
-      "color": "C8142F",
-      "puntos": "1",
-      "ganador": false
-     },
-     "visitante": {
-      "nombre": "Real Madrid",
-      "abrev": "RMA",
+      "nombre": "Sevilla",
+      "abrev": "SEV",
       "color": "ffffff",
-      "puntos": "1",
-      "ganador": false
-     }
-    },
-    {
-     "id": "401882782",
-     "fecha": "2026-12-06T17:30Z",
-     "estado": "post",
-     "reloj": "",
-     "local": {
-      "nombre": "Getafe",
-      "abrev": "GET",
-      "color": "0000ff",
       "puntos": "0",
       "ganador": false
      },
      "visitante": {
-      "nombre": "Valencia",
-      "abrev": "VAL",
-      "color": "ffffff",
-      "puntos": "3",
-      "ganador": true
-     }
-    },
-    {
-     "id": "401882784",
-     "fecha": "2026-12-06T20:00Z",
-     "estado": "post",
-     "reloj": "",
-     "local": {
-      "nombre": "Atlético",
-      "abrev": "ATM",
-      "color": "ca3624",
-      "puntos": "5",
+      "nombre": "Málaga",
+      "abrev": "MCF",
+      "color": "b9e8f0",
+      "puntos": "0",
       "ganador": false
-     },
-     "visitante": {
-      "nombre": "Betis",
-      "abrev": "BET",
-      "color": "288A00",
-      "puntos": "6",
-      "ganador": true
      }
     }
    ]
