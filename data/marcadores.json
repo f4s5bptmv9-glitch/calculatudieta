@@ -1,5 +1,5 @@
 {
- "actualizado": "2026-12-07T18:30:18.645Z",
+ "actualizado": "2026-12-07T20:29:23.670Z",
  "ligas": {
   "nfl": {
    "nombre": "NFL",
@@ -562,20 +562,20 @@
     {
      "id": "401882778",
      "fecha": "2026-12-07T20:00Z",
-     "estado": "pre",
-     "reloj": "",
+     "estado": "in",
+     "reloj": "26' · P1",
      "local": {
       "nombre": "Sevilla",
       "abrev": "SEV",
       "color": "ffffff",
-      "puntos": "0",
+      "puntos": "1",
       "ganador": false
      },
      "visitante": {
       "nombre": "Málaga",
       "abrev": "MCF",
       "color": "b9e8f0",
-      "puntos": "0",
+      "puntos": "1",
       "ganador": false
      }
     }
