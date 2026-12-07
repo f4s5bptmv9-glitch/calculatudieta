@@ -1,5 +1,5 @@
 {
- "actualizado": "2026-12-07T16:01:38.483Z",
+ "actualizado": "2026-12-07T17:28:59.847Z",
  "ligas": {
   "nfl": {
    "nombre": "NFL",
@@ -290,142 +290,82 @@
    "nombre": "NBA",
    "partidos": [
     {
-     "id": "401937096",
-     "fecha": "2026-12-06T20:30Z",
-     "estado": "post",
+     "id": "401937103",
+     "fecha": "2026-12-08T00:00Z",
+     "estado": "pre",
      "reloj": "",
      "local": {
-      "nombre": "Rockets",
-      "abrev": "HOU",
-      "color": "ce0e2d",
-      "puntos": "121",
-      "ganador": true
+      "nombre": "Pacers",
+      "abrev": "IND",
+      "color": "0c2340",
+      "puntos": "0",
+      "ganador": false
      },
      "visitante": {
-      "nombre": "Suns",
-      "abrev": "PHX",
-      "color": "29127a",
-      "puntos": "110",
+      "nombre": "Heat",
+      "abrev": "MIA",
+      "color": "98002e",
+      "puntos": "0",
       "ganador": false
      }
     },
     {
-     "id": "401937097",
-     "fecha": "2026-12-06T22:00Z",
-     "estado": "post",
+     "id": "401937104",
+     "fecha": "2026-12-08T00:30Z",
+     "estado": "pre",
      "reloj": "",
      "local": {
-      "nombre": "Jazz",
-      "abrev": "UTAH",
-      "color": "4e008e",
-      "puntos": "136",
-      "ganador": true
+      "nombre": "Raptors",
+      "abrev": "TOR",
+      "color": "d91244",
+      "puntos": "0",
+      "ganador": false
      },
      "visitante": {
-      "nombre": "Bucks",
-      "abrev": "MIL",
-      "color": "00471b",
-      "puntos": "109",
+      "nombre": "Hornets",
+      "abrev": "CHA",
+      "color": "008ca8",
+      "puntos": "0",
       "ganador": false
      }
     },
     {
-     "id": "401937098",
-     "fecha": "2026-12-06T23:00Z",
-     "estado": "post",
+     "id": "401937105",
+     "fecha": "2026-12-08T01:00Z",
+     "estado": "pre",
      "reloj": "",
      "local": {
-      "nombre": "Cavaliers",
-      "abrev": "CLE",
-      "color": "860038",
-      "puntos": "105",
+      "nombre": "Bulls",
+      "abrev": "CHI",
+      "color": "ce1141",
+      "puntos": "0",
       "ganador": false
      },
      "visitante": {
-      "nombre": "Magic",
-      "abrev": "ORL",
-      "color": "0150b5",
-      "puntos": "118",
-      "ganador": true
-     }
-    },
-    {
-     "id": "401937099",
-     "fecha": "2026-12-06T23:00Z",
-     "estado": "post",
-     "reloj": "",
-     "local": {
-      "nombre": "Knicks",
-      "abrev": "NY",
-      "color": "1d428a",
-      "puntos": "112",
-      "ganador": false
-     },
-     "visitante": {
-      "nombre": "Wizards",
-      "abrev": "WSH",
-      "color": "e31837",
-      "puntos": "115",
-      "ganador": true
-     }
-    },
-    {
-     "id": "401937100",
-     "fecha": "2026-12-07T00:00Z",
-     "estado": "post",
-     "reloj": "",
-     "local": {
-      "nombre": "Timberwolves",
-      "abrev": "MIN",
-      "color": "266092",
-      "puntos": "105",
-      "ganador": true
-     },
-     "visitante": {
-      "nombre": "Clippers",
-      "abrev": "LAC",
-      "color": "12173f",
-      "puntos": "104",
+      "nombre": "Nets",
+      "abrev": "BKN",
+      "color": "000000",
+      "puntos": "0",
       "ganador": false
      }
     },
     {
-     "id": "401937101",
-     "fecha": "2026-12-07T00:00Z",
-     "estado": "post",
+     "id": "401937106",
+     "fecha": "2026-12-08T01:00Z",
+     "estado": "pre",
      "reloj": "",
      "local": {
-      "nombre": "Thunder",
-      "abrev": "OKC",
-      "color": "007ac1",
-      "puntos": "113",
+      "nombre": "Pelicans",
+      "abrev": "NO",
+      "color": "0a2240",
+      "puntos": "0",
       "ganador": false
      },
      "visitante": {
-      "nombre": "Lakers",
-      "abrev": "LAL",
-      "color": "552583",
-      "puntos": "117",
-      "ganador": true
-     }
-    },
-    {
-     "id": "401937102",
-     "fecha": "2026-12-07T02:00Z",
-     "estado": "post",
-     "reloj": "",
-     "local": {
-      "nombre": "Nuggets",
-      "abrev": "DEN",
-      "color": "0e2240",
-      "puntos": "115",
-      "ganador": true
-     },
-     "visitante": {
-      "nombre": "Kings",
-      "abrev": "SAC",
-      "color": "5a2d81",
-      "puntos": "102",
+      "nombre": "Warriors",
+      "abrev": "GS",
+      "color": "fdb927",
+      "puntos": "0",
       "ganador": false
      }
     }
