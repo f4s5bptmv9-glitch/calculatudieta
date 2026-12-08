@@ -1,5 +1,5 @@
 {
- "actualizado": "2026-12-08T02:38:05.634Z",
+ "actualizado": "2026-12-08T03:58:19.598Z",
  "ligas": {
   "nfl": {
    "nombre": "NFL",
@@ -8,12 +8,12 @@
      "id": "401873108",
      "fecha": "2026-12-08T01:15Z",
      "estado": "in",
-     "reloj": "1:15 · P2",
+     "reloj": "4:10 · P4",
      "local": {
       "nombre": "Seahawks",
       "abrev": "SEA",
       "color": "002a5c",
-      "puntos": "27",
+      "puntos": "36",
       "ganador": false
      },
      "visitante": {
@@ -290,66 +290,6 @@
    "nombre": "NBA",
    "partidos": [
     {
-     "id": "401937104",
-     "fecha": "2026-12-08T00:30Z",
-     "estado": "in",
-     "reloj": "9:18 · P4",
-     "local": {
-      "nombre": "Raptors",
-      "abrev": "TOR",
-      "color": "d91244",
-      "puntos": "93",
-      "ganador": false
-     },
-     "visitante": {
-      "nombre": "Hornets",
-      "abrev": "CHA",
-      "color": "008ca8",
-      "puntos": "86",
-      "ganador": false
-     }
-    },
-    {
-     "id": "401937105",
-     "fecha": "2026-12-08T01:00Z",
-     "estado": "in",
-     "reloj": "5:52 · P3",
-     "local": {
-      "nombre": "Bulls",
-      "abrev": "CHI",
-      "color": "ce1141",
-      "puntos": "57",
-      "ganador": false
-     },
-     "visitante": {
-      "nombre": "Nets",
-      "abrev": "BKN",
-      "color": "000000",
-      "puntos": "86",
-      "ganador": false
-     }
-    },
-    {
-     "id": "401937106",
-     "fecha": "2026-12-08T01:00Z",
-     "estado": "in",
-     "reloj": "10:39 · P3",
-     "local": {
-      "nombre": "Pelicans",
-      "abrev": "NO",
-      "color": "0a2240",
-      "puntos": "54",
-      "ganador": false
-     },
-     "visitante": {
-      "nombre": "Warriors",
-      "abrev": "GS",
-      "color": "fdb927",
-      "puntos": "62",
-      "ganador": false
-     }
-    },
-    {
      "id": "401937103",
      "fecha": "2026-12-08T00:00Z",
      "estado": "post",
@@ -367,6 +307,66 @@
       "color": "98002e",
       "puntos": "110",
       "ganador": false
+     }
+    },
+    {
+     "id": "401937104",
+     "fecha": "2026-12-08T00:30Z",
+     "estado": "post",
+     "reloj": "",
+     "local": {
+      "nombre": "Raptors",
+      "abrev": "TOR",
+      "color": "d91244",
+      "puntos": "117",
+      "ganador": true
+     },
+     "visitante": {
+      "nombre": "Hornets",
+      "abrev": "CHA",
+      "color": "008ca8",
+      "puntos": "111",
+      "ganador": false
+     }
+    },
+    {
+     "id": "401937105",
+     "fecha": "2026-12-08T01:00Z",
+     "estado": "post",
+     "reloj": "",
+     "local": {
+      "nombre": "Bulls",
+      "abrev": "CHI",
+      "color": "ce1141",
+      "puntos": "91",
+      "ganador": false
+     },
+     "visitante": {
+      "nombre": "Nets",
+      "abrev": "BKN",
+      "color": "000000",
+      "puntos": "118",
+      "ganador": true
+     }
+    },
+    {
+     "id": "401937106",
+     "fecha": "2026-12-08T01:00Z",
+     "estado": "post",
+     "reloj": "",
+     "local": {
+      "nombre": "Pelicans",
+      "abrev": "NO",
+      "color": "0a2240",
+      "puntos": "119",
+      "ganador": false
+     },
+     "visitante": {
+      "nombre": "Warriors",
+      "abrev": "GS",
+      "color": "fdb927",
+      "puntos": "120",
+      "ganador": true
      }
     }
    ]
