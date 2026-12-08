@@ -1,29 +1,9 @@
 {
- "actualizado": "2026-12-08T03:58:19.598Z",
+ "actualizado": "2026-12-08T05:07:51.966Z",
  "ligas": {
   "nfl": {
    "nombre": "NFL",
    "partidos": [
-    {
-     "id": "401873108",
-     "fecha": "2026-12-08T01:15Z",
-     "estado": "in",
-     "reloj": "4:10 · P4",
-     "local": {
-      "nombre": "Seahawks",
-      "abrev": "SEA",
-      "color": "002a5c",
-      "puntos": "36",
-      "ganador": false
-     },
-     "visitante": {
-      "nombre": "Cowboys",
-      "abrev": "DAL",
-      "color": "002a5c",
-      "puntos": "10",
-      "ganador": false
-     }
-    },
     {
      "id": "401873096",
      "fecha": "2026-12-04T01:15Z",
@@ -280,6 +260,26 @@
       "nombre": "Texans",
       "abrev": "HOU",
       "color": "021018",
+      "puntos": "10",
+      "ganador": false
+     }
+    },
+    {
+     "id": "401873108",
+     "fecha": "2026-12-08T01:15Z",
+     "estado": "post",
+     "reloj": "",
+     "local": {
+      "nombre": "Seahawks",
+      "abrev": "SEA",
+      "color": "002a5c",
+      "puntos": "36",
+      "ganador": true
+     },
+     "visitante": {
+      "nombre": "Cowboys",
+      "abrev": "DAL",
+      "color": "002a5c",
       "puntos": "10",
       "ganador": false
      }
@@ -560,22 +560,22 @@
    "nombre": "LaLiga",
    "partidos": [
     {
-     "id": "401882778",
-     "fecha": "2026-12-07T20:00Z",
-     "estado": "post",
+     "id": "401882849",
+     "fecha": "2026-12-09T19:00Z",
+     "estado": "pre",
      "reloj": "",
      "local": {
-      "nombre": "Sevilla",
-      "abrev": "SEV",
+      "nombre": "Rayo",
+      "abrev": "RAY",
       "color": "ffffff",
-      "puntos": "6",
-      "ganador": true
+      "puntos": "0",
+      "ganador": false
      },
      "visitante": {
-      "nombre": "Málaga",
-      "abrev": "MCF",
-      "color": "b9e8f0",
-      "puntos": "1",
+      "nombre": "Athletic",
+      "abrev": "ATH",
+      "color": "C8142F",
+      "puntos": "0",
       "ganador": false
      }
     }
