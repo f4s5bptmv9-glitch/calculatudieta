@@ -1,5 +1,5 @@
 {
- "actualizado": "2026-12-08T20:51:54.842Z",
+ "actualizado": "2026-12-08T21:52:44.594Z",
  "ligas": {
   "nfl": {
    "nombre": "NFL",
@@ -338,19 +338,19 @@
      "id": "401915289",
      "fecha": "2026-12-08T20:00Z",
      "estado": "in",
-     "reloj": "45'+5' · P1",
+     "reloj": "90' · P2",
      "local": {
       "nombre": "AEK Athens",
       "abrev": "AEK",
       "color": "ffff00",
-      "puntos": "1",
+      "puntos": "2",
       "ganador": false
      },
      "visitante": {
       "nombre": "Galatasaray",
       "abrev": "GAL",
       "color": "aa0031",
-      "puntos": "1",
+      "puntos": "3",
       "ganador": false
      }
     },
@@ -358,7 +358,7 @@
      "id": "401915288",
      "fecha": "2026-12-08T20:00Z",
      "estado": "in",
-     "reloj": "45'+4' · P1",
+     "reloj": "90'+2' · P2",
      "local": {
       "nombre": "AS Roma",
       "abrev": "ROMA",
@@ -375,95 +375,15 @@
      }
     },
     {
-     "id": "401915286",
-     "fecha": "2026-12-08T20:00Z",
-     "estado": "in",
-     "reloj": "45' · P1",
-     "local": {
-      "nombre": "Aston Villa",
-      "abrev": "AVL",
-      "color": "660e36",
-      "puntos": "1",
-      "ganador": false
-     },
-     "visitante": {
-      "nombre": "PSG",
-      "abrev": "PSG",
-      "color": "011F68",
-      "puntos": "0",
-      "ganador": false
-     }
-    },
-    {
-     "id": "401915285",
-     "fecha": "2026-12-08T20:00Z",
-     "estado": "in",
-     "reloj": "45' · P1",
-     "local": {
-      "nombre": "Barcelona",
-      "abrev": "BAR",
-      "color": "990000",
-      "puntos": "1",
-      "ganador": false
-     },
-     "visitante": {
-      "nombre": "Man City",
-      "abrev": "MNC",
-      "color": "99c5ea",
-      "puntos": "0",
-      "ganador": false
-     }
-    },
-    {
-     "id": "401915284",
-     "fecha": "2026-12-08T20:00Z",
-     "estado": "in",
-     "reloj": "45'+2' · P1",
-     "local": {
-      "nombre": "Bayern",
-      "abrev": "MUN",
-      "color": "dc052d",
-      "puntos": "1",
-      "ganador": false
-     },
-     "visitante": {
-      "nombre": "Slavia Prague",
-      "abrev": "SLP",
-      "color": "dc1f26",
-      "puntos": "3",
-      "ganador": false
-     }
-    },
-    {
-     "id": "401915371",
-     "fecha": "2026-12-08T20:00Z",
-     "estado": "in",
-     "reloj": "44' · P1",
-     "local": {
-      "nombre": "Man Utd",
-      "abrev": "MAN",
-      "color": "da020e",
-      "puntos": "1",
-      "ganador": false
-     },
-     "visitante": {
-      "nombre": "RB Leipzig",
-      "abrev": "RBL",
-      "color": "ffffff",
-      "puntos": "0",
-      "ganador": false
-     }
-    },
-    {
      "id": "401915287",
      "fecha": "2026-12-08T20:00Z",
      "estado": "in",
-     "reloj": "45'+1' · P1",
+     "reloj": "90'+5' · P2",
      "local": {
       "nombre": "Napoli",
       "abrev": "NAP",
       "color": "0677d2",
-      "puntos": "1",
+      "puntos": "2",
       "ganador": false
      },
      "visitante": {
@@ -511,6 +431,86 @@
       "abrev": "SAB",
       "color": "000000",
       "puntos": "2",
+      "ganador": false
+     }
+    },
+    {
+     "id": "401915286",
+     "fecha": "2026-12-08T20:00Z",
+     "estado": "post",
+     "reloj": "",
+     "local": {
+      "nombre": "Aston Villa",
+      "abrev": "AVL",
+      "color": "660e36",
+      "puntos": "1",
+      "ganador": false
+     },
+     "visitante": {
+      "nombre": "PSG",
+      "abrev": "PSG",
+      "color": "011F68",
+      "puntos": "1",
+      "ganador": false
+     }
+    },
+    {
+     "id": "401915285",
+     "fecha": "2026-12-08T20:00Z",
+     "estado": "post",
+     "reloj": "",
+     "local": {
+      "nombre": "Barcelona",
+      "abrev": "BAR",
+      "color": "990000",
+      "puntos": "2",
+      "ganador": true
+     },
+     "visitante": {
+      "nombre": "Man City",
+      "abrev": "MNC",
+      "color": "99c5ea",
+      "puntos": "1",
+      "ganador": false
+     }
+    },
+    {
+     "id": "401915284",
+     "fecha": "2026-12-08T20:00Z",
+     "estado": "post",
+     "reloj": "",
+     "local": {
+      "nombre": "Bayern",
+      "abrev": "MUN",
+      "color": "dc052d",
+      "puntos": "3",
+      "ganador": false
+     },
+     "visitante": {
+      "nombre": "Slavia Prague",
+      "abrev": "SLP",
+      "color": "dc1f26",
+      "puntos": "5",
+      "ganador": true
+     }
+    },
+    {
+     "id": "401915371",
+     "fecha": "2026-12-08T20:00Z",
+     "estado": "post",
+     "reloj": "",
+     "local": {
+      "nombre": "Man Utd",
+      "abrev": "MAN",
+      "color": "da020e",
+      "puntos": "1",
+      "ganador": false
+     },
+     "visitante": {
+      "nombre": "RB Leipzig",
+      "abrev": "RBL",
+      "color": "ffffff",
+      "puntos": "1",
       "ganador": false
      }
     }
