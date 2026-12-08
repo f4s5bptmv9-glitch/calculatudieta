@@ -1,5 +1,5 @@
 {
- "actualizado": "2026-12-08T18:18:16.488Z",
+ "actualizado": "2026-12-08T19:35:57.856Z",
  "ligas": {
   "nfl": {
    "nombre": "NFL",
@@ -338,19 +338,19 @@
      "id": "401915290",
      "fecha": "2026-12-08T17:45Z",
      "estado": "in",
-     "reloj": "33' · P1",
+     "reloj": "90'+2' · P2",
      "local": {
       "nombre": "Viking FK",
       "abrev": "VFK",
       "color": "000080",
-      "puntos": "2",
+      "puntos": "3",
       "ganador": false
      },
      "visitante": {
       "nombre": "Feyenoord",
       "abrev": "FEY",
       "color": "ef2f24",
-      "puntos": "1",
+      "puntos": "2",
       "ganador": false
      }
     },
@@ -358,19 +358,19 @@
      "id": "401915372",
      "fecha": "2026-12-08T17:45Z",
      "estado": "in",
-     "reloj": "33' · P1",
+     "reloj": "90'+2' · P2",
      "local": {
       "nombre": "Villarreal",
       "abrev": "VIL",
       "color": "ffff00",
-      "puntos": "2",
+      "puntos": "3",
       "ganador": false
      },
      "visitante": {
       "nombre": "Sabah",
       "abrev": "SAB",
       "color": "000000",
-      "puntos": "1",
+      "puntos": "2",
       "ganador": false
      }
     },
