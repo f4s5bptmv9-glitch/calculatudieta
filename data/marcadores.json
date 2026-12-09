@@ -1,5 +1,5 @@
 {
- "actualizado": "2026-12-09T16:41:41.598Z",
+ "actualizado": "2026-12-09T18:16:09.579Z",
  "ligas": {
   "nfl": {
    "nombre": "NFL",
@@ -577,8 +577,8 @@
     {
      "id": "401915283",
      "fecha": "2026-12-09T17:45Z",
-     "estado": "pre",
-     "reloj": "",
+     "estado": "in",
+     "reloj": "30' · P1",
      "local": {
       "nombre": "Betis",
       "abrev": "BET",
@@ -597,8 +597,8 @@
     {
      "id": "401915282",
      "fecha": "2026-12-09T17:45Z",
-     "estado": "pre",
-     "reloj": "",
+     "estado": "in",
+     "reloj": "31' · P1",
      "local": {
       "nombre": "S Bratislava",
       "abrev": "SLB",
@@ -610,7 +610,7 @@
       "nombre": "Shakhtar",
       "abrev": "SHK",
       "color": "ff5900",
-      "puntos": "0",
+      "puntos": "1",
       "ganador": false
      }
     },
