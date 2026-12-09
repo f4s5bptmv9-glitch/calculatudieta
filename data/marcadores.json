@@ -1,5 +1,5 @@
 {
- "actualizado": "2026-12-09T02:40:17.980Z",
+ "actualizado": "2026-12-09T04:24:44.683Z",
  "ligas": {
   "nfl": {
    "nombre": "NFL",
@@ -292,20 +292,20 @@
     {
      "id": "401937080",
      "fecha": "2026-12-09T02:30Z",
-     "estado": "pre",
-     "reloj": "",
+     "estado": "in",
+     "reloj": "6:55 · P3",
      "local": {
       "nombre": "Grizzlies",
       "abrev": "MEM",
       "color": "5d76a9",
-      "puntos": "0",
+      "puntos": "58",
       "ganador": false
      },
      "visitante": {
       "nombre": "Spurs",
       "abrev": "SA",
       "color": "000000",
-      "puntos": "0",
+      "puntos": "74",
       "ganador": false
      }
     },
