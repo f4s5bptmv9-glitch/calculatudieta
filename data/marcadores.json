@@ -1,5 +1,5 @@
 {
- "actualizado": "2026-12-09T12:32:22.935Z",
+ "actualizado": "2026-12-09T14:52:55.855Z",
  "ligas": {
   "nfl": {
    "nombre": "NFL",
@@ -542,7 +542,7 @@
     {
      "id": "401882849",
      "fecha": "2026-12-09T19:00Z",
-     "estado": "pre",
+     "estado": "post",
      "reloj": "",
      "local": {
       "nombre": "Rayo",
