@@ -1,5 +1,5 @@
 {
- "actualizado": "2026-12-09T01:15:36.662Z",
+ "actualizado": "2026-12-09T02:40:17.980Z",
  "ligas": {
   "nfl": {
    "nombre": "NFL",
@@ -290,26 +290,6 @@
    "nombre": "NBA",
    "partidos": [
     {
-     "id": "401937079",
-     "fecha": "2026-12-09T00:00Z",
-     "estado": "in",
-     "reloj": "0.0 · P2",
-     "local": {
-      "nombre": "Hawks",
-      "abrev": "ATL",
-      "color": "c8102e",
-      "puntos": "45",
-      "ganador": false
-     },
-     "visitante": {
-      "nombre": "Celtics",
-      "abrev": "BOS",
-      "color": "008348",
-      "puntos": "62",
-      "ganador": false
-     }
-    },
-    {
      "id": "401937080",
      "fecha": "2026-12-09T02:30Z",
      "estado": "pre",
@@ -327,6 +307,26 @@
       "color": "000000",
       "puntos": "0",
       "ganador": false
+     }
+    },
+    {
+     "id": "401937079",
+     "fecha": "2026-12-09T00:00Z",
+     "estado": "post",
+     "reloj": "",
+     "local": {
+      "nombre": "Hawks",
+      "abrev": "ATL",
+      "color": "c8102e",
+      "puntos": "97",
+      "ganador": false
+     },
+     "visitante": {
+      "nombre": "Celtics",
+      "abrev": "BOS",
+      "color": "008348",
+      "puntos": "111",
+      "ganador": true
      }
     }
    ]
