@@ -1,5 +1,5 @@
 {
- "actualizado": "2026-12-09T18:16:09.579Z",
+ "actualizado": "2026-12-09T19:38:16.946Z",
  "ligas": {
   "nfl": {
    "nombre": "NFL",
@@ -578,7 +578,7 @@
      "id": "401915283",
      "fecha": "2026-12-09T17:45Z",
      "estado": "in",
-     "reloj": "30' · P1",
+     "reloj": "90'+6' · P2",
      "local": {
       "nombre": "Betis",
       "abrev": "BET",
@@ -591,26 +591,6 @@
       "abrev": "COMO",
       "color": "4169E1",
       "puntos": "0",
-      "ganador": false
-     }
-    },
-    {
-     "id": "401915282",
-     "fecha": "2026-12-09T17:45Z",
-     "estado": "in",
-     "reloj": "31' · P1",
-     "local": {
-      "nombre": "S Bratislava",
-      "abrev": "SLB",
-      "color": "81c0ff",
-      "puntos": "0",
-      "ganador": false
-     },
-     "visitante": {
-      "nombre": "Shakhtar",
-      "abrev": "SHK",
-      "color": "ff5900",
-      "puntos": "1",
       "ganador": false
      }
     },
@@ -753,6 +733,26 @@
       "puntos": "0",
       "ganador": false
      }
+    },
+    {
+     "id": "401915282",
+     "fecha": "2026-12-09T17:45Z",
+     "estado": "post",
+     "reloj": "",
+     "local": {
+      "nombre": "S Bratislava",
+      "abrev": "SLB",
+      "color": "81c0ff",
+      "puntos": "0",
+      "ganador": false
+     },
+     "visitante": {
+      "nombre": "Shakhtar",
+      "abrev": "SHK",
+      "color": "ff5900",
+      "puntos": "3",
+      "ganador": true
+     }
     }
    ]
   },
@@ -762,8 +762,8 @@
     {
      "id": "401882849",
      "fecha": "2026-12-09T19:00Z",
-     "estado": "post",
-     "reloj": "",
+     "estado": "in",
+     "reloj": "45'+13' · P1",
      "local": {
       "nombre": "Rayo",
       "abrev": "RAY",
@@ -775,7 +775,7 @@
       "nombre": "Athletic",
       "abrev": "ATH",
       "color": "C8142F",
-      "puntos": "0",
+      "puntos": "2",
       "ganador": false
      }
     }
