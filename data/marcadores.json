@@ -1,5 +1,5 @@
 {
- "actualizado": "2026-12-09T21:05:06.963Z",
+ "actualizado": "2026-12-09T22:38:40.790Z",
  "ligas": {
   "nfl": {
    "nombre": "NFL",
@@ -575,146 +575,6 @@
    "nombre": "Champions League",
    "partidos": [
     {
-     "id": "401915367",
-     "fecha": "2026-12-09T20:00Z",
-     "estado": "in",
-     "reloj": "45'+4' · P1",
-     "local": {
-      "nombre": "Arsenal",
-      "abrev": "ARS",
-      "color": "e20520",
-      "puntos": "2",
-      "ganador": false
-     },
-     "visitante": {
-      "nombre": "Real Madrid",
-      "abrev": "RMA",
-      "color": "ffffff",
-      "puntos": "4",
-      "ganador": false
-     }
-    },
-    {
-     "id": "401915368",
-     "fecha": "2026-12-09T20:00Z",
-     "estado": "in",
-     "reloj": "45'+3' · P1",
-     "local": {
-      "nombre": "Dortmund",
-      "abrev": "DOR",
-      "color": "ffee00",
-      "puntos": "0",
-      "ganador": false
-     },
-     "visitante": {
-      "nombre": "Inter Milan",
-      "abrev": "INT",
-      "color": "00239c",
-      "puntos": "1",
-      "ganador": false
-     }
-    },
-    {
-     "id": "401915281",
-     "fecha": "2026-12-09T20:00Z",
-     "estado": "in",
-     "reloj": "47' · P2",
-     "local": {
-      "nombre": "LASK Linz",
-      "abrev": "LAS",
-      "color": "ffffff",
-      "puntos": "0",
-      "ganador": false
-     },
-     "visitante": {
-      "nombre": "Fenerbahce",
-      "abrev": "FEN",
-      "color": "ffff00",
-      "puntos": "1",
-      "ganador": false
-     }
-    },
-    {
-     "id": "401915370",
-     "fecha": "2026-12-09T20:00Z",
-     "estado": "in",
-     "reloj": "46' · P2",
-     "local": {
-      "nombre": "Lens",
-      "abrev": "RCL",
-      "color": "E91514",
-      "puntos": "2",
-      "ganador": false
-     },
-     "visitante": {
-      "nombre": "Bodo/Glimt",
-      "abrev": "BODO",
-      "color": "FCEE33",
-      "puntos": "0",
-      "ganador": false
-     }
-    },
-    {
-     "id": "401915369",
-     "fecha": "2026-12-09T20:00Z",
-     "estado": "in",
-     "reloj": "46' · P2",
-     "local": {
-      "nombre": "Liverpool",
-      "abrev": "LIV",
-      "color": "d11317",
-      "puntos": "0",
-      "ganador": false
-     },
-     "visitante": {
-      "nombre": "FC Porto",
-      "abrev": "FCP",
-      "color": "0000dd",
-      "puntos": "0",
-      "ganador": false
-     }
-    },
-    {
-     "id": "401915366",
-     "fecha": "2026-12-09T20:00Z",
-     "estado": "in",
-     "reloj": "45'+4' · P1",
-     "local": {
-      "nombre": "PSV",
-      "abrev": "PSV",
-      "color": "ef2f24",
-      "puntos": "0",
-      "ganador": false
-     },
-     "visitante": {
-      "nombre": "Atlético",
-      "abrev": "ATM",
-      "color": "ca3624",
-      "puntos": "1",
-      "ganador": false
-     }
-    },
-    {
-     "id": "401915365",
-     "fecha": "2026-12-09T20:00Z",
-     "estado": "in",
-     "reloj": "49' · P2",
-     "local": {
-      "nombre": "Stuttgart",
-      "abrev": "VFB",
-      "color": "ffffff",
-      "puntos": "0",
-      "ganador": false
-     },
-     "visitante": {
-      "nombre": "Lille",
-      "abrev": "LILL",
-      "color": "c2051b",
-      "puntos": "1",
-      "ganador": false
-     }
-    },
-    {
      "id": "401915283",
      "fecha": "2026-12-09T17:45Z",
      "estado": "post",
@@ -751,6 +611,146 @@
       "abrev": "SHK",
       "color": "ff5900",
       "puntos": "3",
+      "ganador": true
+     }
+    },
+    {
+     "id": "401915367",
+     "fecha": "2026-12-09T20:00Z",
+     "estado": "post",
+     "reloj": "",
+     "local": {
+      "nombre": "Arsenal",
+      "abrev": "ARS",
+      "color": "e20520",
+      "puntos": "2",
+      "ganador": false
+     },
+     "visitante": {
+      "nombre": "Real Madrid",
+      "abrev": "RMA",
+      "color": "ffffff",
+      "puntos": "4",
+      "ganador": true
+     }
+    },
+    {
+     "id": "401915368",
+     "fecha": "2026-12-09T20:00Z",
+     "estado": "post",
+     "reloj": "",
+     "local": {
+      "nombre": "Dortmund",
+      "abrev": "DOR",
+      "color": "ffee00",
+      "puntos": "2",
+      "ganador": true
+     },
+     "visitante": {
+      "nombre": "Inter Milan",
+      "abrev": "INT",
+      "color": "00239c",
+      "puntos": "1",
+      "ganador": false
+     }
+    },
+    {
+     "id": "401915281",
+     "fecha": "2026-12-09T20:00Z",
+     "estado": "post",
+     "reloj": "",
+     "local": {
+      "nombre": "LASK Linz",
+      "abrev": "LAS",
+      "color": "ffffff",
+      "puntos": "2",
+      "ganador": false
+     },
+     "visitante": {
+      "nombre": "Fenerbahce",
+      "abrev": "FEN",
+      "color": "ffff00",
+      "puntos": "2",
+      "ganador": false
+     }
+    },
+    {
+     "id": "401915370",
+     "fecha": "2026-12-09T20:00Z",
+     "estado": "post",
+     "reloj": "",
+     "local": {
+      "nombre": "Lens",
+      "abrev": "RCL",
+      "color": "E91514",
+      "puntos": "4",
+      "ganador": true
+     },
+     "visitante": {
+      "nombre": "Bodo/Glimt",
+      "abrev": "BODO",
+      "color": "FCEE33",
+      "puntos": "0",
+      "ganador": false
+     }
+    },
+    {
+     "id": "401915369",
+     "fecha": "2026-12-09T20:00Z",
+     "estado": "post",
+     "reloj": "",
+     "local": {
+      "nombre": "Liverpool",
+      "abrev": "LIV",
+      "color": "d11317",
+      "puntos": "1",
+      "ganador": false
+     },
+     "visitante": {
+      "nombre": "FC Porto",
+      "abrev": "FCP",
+      "color": "0000dd",
+      "puntos": "2",
+      "ganador": true
+     }
+    },
+    {
+     "id": "401915366",
+     "fecha": "2026-12-09T20:00Z",
+     "estado": "post",
+     "reloj": "",
+     "local": {
+      "nombre": "PSV",
+      "abrev": "PSV",
+      "color": "ef2f24",
+      "puntos": "1",
+      "ganador": false
+     },
+     "visitante": {
+      "nombre": "Atlético",
+      "abrev": "ATM",
+      "color": "ca3624",
+      "puntos": "1",
+      "ganador": false
+     }
+    },
+    {
+     "id": "401915365",
+     "fecha": "2026-12-09T20:00Z",
+     "estado": "post",
+     "reloj": "",
+     "local": {
+      "nombre": "Stuttgart",
+      "abrev": "VFB",
+      "color": "ffffff",
+      "puntos": "0",
+      "ganador": false
+     },
+     "visitante": {
+      "nombre": "Lille",
+      "abrev": "LILL",
+      "color": "c2051b",
+      "puntos": "1",
       "ganador": true
      }
     }
