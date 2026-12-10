@@ -1,5 +1,5 @@
 {
- "actualizado": "2026-12-10T03:39:29.517Z",
+ "actualizado": "2026-12-10T05:39:53.520Z",
  "ligas": {
   "nfl": {
    "nombre": "NFL",
@@ -760,23 +760,23 @@
    "nombre": "LaLiga",
    "partidos": [
     {
-     "id": "401882849",
-     "fecha": "2026-12-09T19:00Z",
-     "estado": "post",
+     "id": "401882773",
+     "fecha": "2026-12-11T20:00Z",
+     "estado": "pre",
      "reloj": "",
      "local": {
-      "nombre": "Rayo",
-      "abrev": "RAY",
-      "color": "ffffff",
+      "nombre": "Elche",
+      "abrev": "ELC",
+      "color": "288A00",
       "puntos": "0",
       "ganador": false
      },
      "visitante": {
-      "nombre": "Athletic",
-      "abrev": "ATH",
-      "color": "C8142F",
-      "puntos": "5",
-      "ganador": true
+      "nombre": "Sevilla",
+      "abrev": "SEV",
+      "color": "ffffff",
+      "puntos": "0",
+      "ganador": false
      }
     }
    ]
