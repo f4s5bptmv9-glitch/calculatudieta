@@ -1,707 +1,774 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="es">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>DeporteEnRed · Noticias deportivas: NFL, Champions, F1, tenis y NBA</title>
-<meta name="description" content="DeporteEnRed: noticias deportivas y marcadores al momento de la NFL, la Champions League, la Fórmula 1, el tenis y la NBA.">
-<meta name="theme-color" content="#0A1033">
-<!-- Cambia TU-DOMINIO.com por tu dominio real -->
-<link rel="canonical" href="https://www.TU-DOMINIO.com/">
-<meta property="og:type" content="website">
-<meta property="og:site_name" content="DeporteEnRed">
-<meta property="og:title" content="DeporteEnRed · Noticias deportivas">
-<meta property="og:description" content="Marcadores al momento y las noticias que más se buscan: NFL, Champions, F1, tenis y NBA.">
-<meta property="og:url" content="https://www.TU-DOMINIO.com/">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230A1033'/%3E%3Ctext x='32' y='44' text-anchor='middle' font-family='Arial Black,Arial' font-weight='900' font-style='italic' font-size='30' fill='%23FFD400'%3EDR%3C/text%3E%3C/svg%3E">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CalculaTuDieta</title>
+<meta name="description" content="Calculadora de dieta gratis: escribe lo que lleva tu plato y calcula calorías, proteínas, carbohidratos, grasas y fibra. Te dice qué te falta en el día y qué comer en cada comida según tu objetivo.">
+<meta name="claude:search" content="Calculadora de nutrientes de comidas: escribes los ingredientes de tu plato y calcula calorías, proteínas, carbohidratos, grasas y fibra. Suma las comidas del día, las compara con lo que necesitas según tu peso, actividad y objetivo, y da consejos concretos. Un plato dibujado muestra el reparto de macronutrientes. También se llama contador de calorías o calculadora de macros.">
+<!-- AdSense: cuando Google apruebe la web, pega aquí su código <script async src="https://pagead2.googlesyndication.com/...">. -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,400..900;1,62..125,400..900&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&display=swap">
-<!--
-  GOOGLE ADSENSE: cuando AdSense te dé tu código, pega aquí la línea que te muestre, por ejemplo:
-  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-0000000000000000" crossorigin="anonymous"></script>
--->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;700;800&display=swap">
 <style>
-/* Layout: a TV sports-desk look. One dark look on purpose: deep broadcast navy, signal yellow, hot red, pitch green. Italic wide headlines like a sports paper front page, serif body like a newspaper. Single column, 1160px measure. */
-:root {
-  color-scheme: dark;
-  --night: #0A1033;
-  --panel: #121C4D;
-  --panel-2: #1A2766;
-  --chalk: #FFFFFF;
-  --dim: #A9B4E8;
-  --soft: #DCE3FF;
-  --line: #2A3A85;
-  --turf: #00C853;
-  --led: #FFD400;
-  --red: #FF2D55;
-  --display: "Archivo", "Arial Black", Impact, sans-serif;
-  --body: "Source Serif 4", Georgia, "Times New Roman", serif;
-  --ui: "Archivo", "Arial Narrow", system-ui, sans-serif;
-}
-* { box-sizing: border-box; }
-html { scroll-behavior: smooth; }
-body { margin: 0; background: var(--night); color: var(--chalk); font-family: var(--body); font-size: 17px; line-height: 1.55; overflow-x: hidden; font-variant-numeric: tabular-nums; }
-img { max-width: 100%; }
-[hidden] { display: none !important; }
-h1, h2, h3 { font-family: var(--display); font-style: italic; font-stretch: 112%; margin: 0; line-height: .95; text-wrap: balance; text-transform: uppercase; letter-spacing: -.01em; }
-a { color: var(--led); }
-:focus-visible { outline: 3px solid var(--led); outline-offset: 3px; border-radius: 6px; }
-.wrap { max-width: 1160px; margin-inline: auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
-.label { font-family: var(--ui); font-stretch: 85%; font-weight: 700; font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: var(--dim); }
-section { padding-block: 64px 16px; scroll-margin-top: 60px; }
-.head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 12px 32px; margin-bottom: 26px; }
-.head h2 { position: relative; padding-bottom: 10px; font-size: clamp(40px, 6vw, 72px); font-weight: 900; }
-.head h2::after { content: ""; position: absolute; left: 0; bottom: 0; width: 72px; height: 6px; background: var(--red); transform: skewX(-20deg); }
-.head p { margin: 0; color: var(--dim); max-width: 48ch; }
-
-/* Nav */
-.nav { position: sticky; top: 0; z-index: 20; background: rgba(10, 16, 51, .92); backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); padding-top: env(safe-area-inset-top, 0px); }
-.nav .wrap { display: flex; gap: 6px; overflow-x: auto; padding-block: 10px; scrollbar-width: none; }
-.nav a { flex: none; font-family: var(--ui); font-stretch: 85%; font-weight: 700; font-size: 14px; text-decoration: none; color: var(--chalk); padding: 7px 12px; border-radius: 8px; border: 1px solid var(--line); transition: background .2s, color .2s; }
-.nav a:hover { background: var(--led); color: var(--night); border-color: var(--led); }
-.nav .brand { color: var(--night); background: var(--led); border-color: var(--led); font-weight: 900; font-style: italic; font-stretch: 112%; letter-spacing: .01em; }
-.nav .brand span { color: var(--red); }
-
-/* Hero */
-.hero { position: relative; overflow: hidden; border-bottom: 1px solid var(--line); }
-#field { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
-.hero::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(10,16,51,.96) 0%, rgba(10,16,51,.78) 45%, rgba(10,16,51,.15) 100%); pointer-events: none; }
-.hero .wrap { position: relative; z-index: 1; padding-block: 56px 48px; display: grid; gap: 20px; justify-items: start; }
-.pill { display: inline-flex; align-items: center; gap: 8px; font-family: var(--ui); font-weight: 700; font-size: 12px; letter-spacing: .12em; text-transform: uppercase; background: var(--red); color: var(--chalk); padding: 6px 12px; border-radius: 6px; }
-.pill i { width: 8px; height: 8px; border-radius: 50%; background: var(--chalk); animation: blink 1.2s infinite; }
-@keyframes blink { 50% { opacity: .2; } }
-.hero h1 { font-size: clamp(50px, 8.6vw, 120px); font-weight: 900; max-width: 12ch; text-shadow: 0 6px 0 rgba(255, 45, 85, .35); }
-.hero h1 span { color: var(--led); display: inline-block; animation: drop .8s cubic-bezier(.2,.8,.2,1) both; }
-.hero h1 span:nth-of-type(2) { animation-delay: .12s; }
-@keyframes drop { from { transform: translateY(-30px); opacity: .1; } }
-.hero p { margin: 0; font-size: 19px; max-width: 52ch; color: var(--soft); }
-
-/* Games */
-.games { display: grid; grid-template-columns: repeat(auto-fit, minmax(255px, 1fr)); gap: 12px; width: 100%; margin-top: 8px; }
-.game { background: rgba(18, 28, 77, .92); border: 1px solid var(--line); border-radius: 14px; padding: 14px 16px; display: grid; gap: 10px; transition: transform .25s, border-color .25s; animation: rise .6s cubic-bezier(.2,.8,.2,1) both; }
-.game:hover { transform: translateY(-4px); border-color: var(--led); }
-@keyframes rise { from { transform: translateY(20px); opacity: .2; } }
-.game-top { display: flex; justify-content: space-between; gap: 8px; font-family: var(--ui); font-weight: 700; font-size: 12px; color: var(--dim); text-transform: uppercase; letter-spacing: .08em; }
-.team { display: grid; grid-template-columns: 34px 1fr auto; align-items: center; gap: 10px; }
-.badge { width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; font-family: var(--ui); font-stretch: 85%; font-weight: 800; font-size: 12px; color: #fff; box-shadow: inset 0 0 0 2px rgba(255,255,255,.25); flex: none; }
-.team b { font-family: var(--ui); font-weight: 700; font-size: 17px; }
-.team small { font-family: var(--ui); color: var(--dim); font-size: 13px; font-weight: 500; }
-.team .pts { font-family: var(--display); font-weight: 900; font-size: 26px; line-height: 1; color: var(--dim); }
-.team .pts.won { color: var(--led); text-shadow: 0 0 14px rgba(255, 212, 0, .5); }
-.clock { display: flex; justify-content: space-between; align-items: center; gap: 8px; border-top: 1px dashed var(--line); padding-top: 10px; }
-.clock .cd { font-family: var(--ui); font-weight: 800; color: var(--led); font-size: 15px; text-shadow: 0 0 12px rgba(255, 212, 0, .45); }
-.clock .local { font-family: var(--ui); font-size: 13px; color: var(--dim); text-align: right; }
-
-/* Live scores */
-.tabs { display: flex; gap: 8px; margin-bottom: 16px; flex-wrap: wrap; }
-.tab { font: 700 15px var(--ui); color: var(--chalk); background: var(--panel); border: 1px solid var(--line); padding: 9px 16px; border-radius: 10px; cursor: pointer; transition: background .2s, color .2s; }
-.tab[aria-pressed="true"] { background: var(--chalk); color: var(--night); border-color: var(--chalk); }
-.live-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(270px, 1fr)); gap: 12px; }
-.live-card { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 14px 16px; display: grid; gap: 10px; animation: rise .5s cubic-bezier(.2,.8,.2,1) both; }
-.live-card.in { border-color: var(--red); }
-.live-state { font-family: var(--ui); font-weight: 800; font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--dim); }
-.live-card.in .live-state { color: var(--red); }
-.live-card.in .live-state::before { content: "● "; animation: blink 1.2s infinite; }
-.updated { font-family: var(--ui); font-size: 13px; color: var(--dim); }
-.empty { grid-column: 1 / -1; padding: 28px; text-align: center; color: var(--dim); border: 1.5px dashed var(--line); border-radius: 14px; }
-
-/* Breaking: Rodgers */
-.breaking { display: grid; grid-template-columns: 1.3fr 1fr; gap: 16px; }
-@media (max-width: 860px) { .breaking { grid-template-columns: 1fr; } }
-.story { background: var(--panel); border: 1px solid var(--line); border-radius: 18px; padding: clamp(18px, 3vw, 30px); display: grid; gap: 14px; align-content: start; position: relative; overflow: hidden; }
-.story h3 { font-size: clamp(34px, 4.6vw, 54px); font-weight: 900; }
-.story h3 em { font-style: italic; color: var(--red); }
-.story p { margin: 0; color: var(--soft); max-width: 60ch; }
-.timeline { list-style: none; margin: 6px 0 0; padding: 0 0 0 18px; border-left: 2px solid var(--line); display: grid; gap: 14px; }
-.timeline li { position: relative; }
-.timeline li::before { content: ""; position: absolute; left: -25px; top: 6px; width: 12px; height: 12px; border-radius: 50%; background: var(--night); border: 2px solid var(--led); }
-.timeline li:last-child::before { background: var(--red); border-color: var(--red); }
-.timeline b { display: block; font-family: var(--ui); font-size: 12px; color: var(--led); letter-spacing: .08em; text-transform: uppercase; }
-.jersey { position: absolute; right: -10px; bottom: -30px; width: 190px; opacity: .1; pointer-events: none; }
-.statbox { background: var(--led); color: var(--night); border-radius: 18px; padding: clamp(18px, 3vw, 28px); display: grid; gap: 16px; align-content: start; }
-.statbox .label { color: rgba(10,16,51,.75); }
-.statgrid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
-.statgrid div { border-top: 2px solid rgba(10,16,51,.3); padding-top: 8px; }
-.statgrid b { display: block; font-family: var(--display); font-style: italic; font-weight: 900; font-size: clamp(38px, 5vw, 56px); line-height: 1; }
-.statgrid span { font-family: var(--ui); font-size: 14px; font-weight: 700; }
-.statbox p { margin: 0; font-size: 15px; font-weight: 600; }
-
-/* Final score */
-.final { background: var(--panel); border: 1px solid var(--line); border-radius: 18px; overflow: hidden; }
-.final + .final { margin-top: 16px; }
-.final-tag { padding: 12px clamp(16px, 3vw, 32px) 0; }
-.board { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 16px; padding: 26px clamp(16px, 3vw, 32px); background: repeating-linear-gradient(90deg, var(--panel-2) 0 2px, var(--panel) 2px 5px); }
-.side { display: grid; gap: 6px; justify-items: center; text-align: center; }
-.side .badge { width: 58px; height: 58px; font-size: 19px; }
-.side b { font-family: var(--ui); font-size: 18px; font-weight: 700; }
-.side small { font-family: var(--ui); color: var(--dim); font-size: 13px; }
-.score { font-family: var(--display); font-style: italic; font-weight: 900; font-size: clamp(48px, 9vw, 96px); color: var(--led); text-shadow: 0 0 22px rgba(255, 212, 0, .5); white-space: nowrap; }
-.score .lose { color: rgba(255, 212, 0, .45); text-shadow: none; }
-.halves { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-top: 1px solid var(--line); }
-.halves div { padding: 16px clamp(12px, 2vw, 24px); display: grid; gap: 4px; }
-.halves div + div { border-left: 1px solid var(--line); }
-.halves b { font-family: var(--display); font-style: italic; font-size: 28px; font-weight: 900; }
-.halves span { font-size: 15px; color: var(--dim); }
-@media (max-width: 620px) { .halves { grid-template-columns: 1fr; } .halves div + div { border-left: 0; border-top: 1px solid var(--line); } }
-
-/* Standings */
-.table { background: var(--panel); border: 1px solid var(--line); border-radius: 18px; padding: 8px clamp(10px, 2vw, 20px); overflow-x: auto; }
-.row { display: grid; grid-template-columns: 34px minmax(130px, 1fr) 70px minmax(120px, 2fr) 64px; align-items: center; gap: 14px; padding: 12px 4px; border-bottom: 1px solid var(--line); min-width: 520px; animation: rise .5s cubic-bezier(.2,.8,.2,1) both; font-family: var(--ui); }
-.row:last-child { border-bottom: 0; }
-.row.th { font-size: 11px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--dim); animation: none; }
-.row .badge { width: 30px; height: 30px; font-size: 11px; }
-.row b { font-weight: 700; }
-.row .pct { text-align: right; color: var(--dim); }
-.meter { display: block; height: 10px; border-radius: 99px; background: var(--panel-2); overflow: hidden; }
-.meter i { display: block; height: 100%; width: var(--w); border-radius: 99px; background: linear-gradient(90deg, var(--turf), var(--led)); transform-origin: left; animation: fill 1.1s cubic-bezier(.7,0,.2,1) both; }
-@keyframes fill { from { transform: scaleX(0); } }
-.foot { font-size: 14px; color: var(--dim); margin: 12px 0 0; }
-
-/* Other sports */
-.sports { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
-@media (max-width: 860px) { .sports { grid-template-columns: 1fr; } }
-.sport { position: relative; overflow: hidden; background: var(--panel); border: 1px solid var(--line); border-radius: 18px; padding: clamp(18px, 3vw, 26px); display: grid; gap: 16px; align-content: start; scroll-margin-top: 70px; transition: border-color .25s; }
-.sport:hover { border-color: var(--accent); }
-.sport::before { content: ""; position: absolute; inset: 0 0 auto; height: 4px; background: var(--accent); }
-.sport-top { display: flex; justify-content: space-between; align-items: start; gap: 12px; }
-.sport-top .label { color: var(--accent); }
-.sport h3 { font-size: clamp(32px, 4vw, 46px); font-weight: 900; margin-top: 6px; }
-.sport > p { margin: 0; color: var(--soft); }
-.icon { flex: none; width: 64px; height: 64px; }
-.results { display: grid; gap: 8px; }
-.res { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 10px; background: var(--panel-2); border-radius: 10px; padding: 10px 12px; font-family: var(--ui); }
-.res span:first-child { text-align: right; }
-.res b { font-weight: 800; color: var(--led); font-size: 18px; white-space: nowrap; }
-.res .w { font-weight: 700; }
-.res span { min-width: 0; overflow-wrap: anywhere; }
-.facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 10px; }
-.fact { border-top: 2px solid var(--line); padding-top: 8px; }
-.fact b { display: block; font-family: var(--display); font-style: italic; font-size: 34px; font-weight: 900; line-height: 1; }
-.fact span { font-size: 14px; color: var(--dim); }
-.agenda { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
-.agenda li { display: flex; justify-content: space-between; align-items: center; gap: 12px; background: var(--panel-2); border-radius: 10px; padding: 10px 12px; font-family: var(--ui); }
-.agenda small { color: var(--dim); font-size: 13px; }
-.status { flex: none; font-family: var(--ui); font-weight: 800; font-size: 11px; letter-spacing: .08em; text-transform: uppercase; padding: 4px 8px; border-radius: 6px; background: var(--line); color: var(--dim); }
-.status.live { background: var(--red); color: var(--chalk); animation: blink 1.6s infinite; }
-.status.next { background: var(--led); color: var(--night); }
-.mini-bars { display: grid; gap: 10px; font-family: var(--ui); }
-.mini-bars div { display: grid; grid-template-columns: 110px 1fr 46px; gap: 10px; align-items: center; font-size: 15px; }
-.mini-bars span:last-child { color: var(--dim); text-align: right; font-size: 13px; }
-.note { font-size: 14px; color: var(--dim); margin: 0; }
-.spin { animation: spin 6s linear infinite; transform-origin: center; transform-box: fill-box; }
-@keyframes spin { to { transform: rotate(360deg); } }
-.bounce { animation: bounce 1.1s cubic-bezier(.5,0,.5,1) infinite alternate; }
-@keyframes bounce { from { transform: translateY(-14px); } to { transform: translateY(10px); } }
-.wave { animation: wave 1.6s ease-in-out infinite alternate; transform-origin: left center; transform-box: fill-box; }
-@keyframes wave { to { transform: skewY(-6deg) scaleX(.94); } }
-
-/* Compact World Cup strip */
-.cupstrip { display: grid; grid-template-columns: auto 1fr; gap: 18px 24px; align-items: center; background: linear-gradient(90deg, rgba(255,45,85,.22), rgba(255,212,0,.12)); border: 1px solid var(--line); border-radius: 18px; padding: 18px clamp(16px, 3vw, 26px); }
-.cupstrip svg { width: 56px; height: auto; }
-.cupstrip h3 { font-size: 30px; font-weight: 900; }
-.cupstrip p { margin: 4px 0 0; color: var(--soft); font-size: 16px; }
-.cuplist { grid-column: 1 / -1; list-style: none; margin: 0; padding: 14px 0 0; border-top: 1px solid var(--line); display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px 20px; font-size: 15px; color: var(--dim); }
-.cuplist b { display: block; color: var(--chalk); font-family: var(--ui); }
-
-/* Ads: an empty slot takes no space until you paste the AdSense code inside */
-.ad-slot { margin-block: 32px 0; padding: 12px; border: 1px dashed var(--line); border-radius: 12px; text-align: center; }
-.ad-slot::before { content: "Publicidad"; display: block; font-family: var(--ui); font-size: 11px; letter-spacing: .12em; text-transform: uppercase; color: var(--dim); margin-bottom: 6px; }
-.ad-slot:empty { display: none; }
-
-/* Sources + footer */
-.sources { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 0 24px; }
-.sources a { display: block; padding: 10px 0; border-bottom: 1px solid var(--line); text-decoration: none; color: var(--chalk); font-size: 15px; }
-.sources a:hover { color: var(--led); }
-.sources small { display: block; font-family: var(--ui); font-size: 12px; color: var(--dim); }
-footer { margin-top: 48px; border-top: 1px solid var(--line); }
-footer .wrap { padding-block: 32px calc(48px + env(safe-area-inset-bottom, 0px)); display: grid; gap: 16px; color: var(--dim); font-size: 15px; }
-.foot-brand { font-family: var(--display); font-style: italic; font-stretch: 112%; font-weight: 900; font-size: 28px; color: var(--chalk); text-transform: uppercase; }
-.foot-brand span { color: var(--led); }
-.foot-links { display: flex; flex-wrap: wrap; gap: 8px 20px; font-family: var(--ui); }
-.foot-links a { color: var(--chalk); text-decoration: none; }
-.foot-links a:hover { color: var(--led); }
-
-@media (prefers-reduced-motion: reduce) {
-  html { scroll-behavior: auto; }
-  *, *::before, *::after { animation: none !important; transition: none !important; }
-}
+/* VOICE everyday tool, warm and clear, like a good kitchen notebook
+   IDEA a plate seen from above: what you ate becomes its colours
+   PICTURE the plate as a ring of protein, carbs and fat with the calories in the middle, live
+   COLOUR white ground, ink brown-black; tomato for protein, wheat for carbs, olive for fat
+   TYPE Figtree 800 for titles and big numbers, Figtree for text
+   LAYOUT laptop: plate input left, plate picture right; then day + goal; then advice. Phone: title, picture, input */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0d1512);--ink:light-dark(#13221a,#eaf4ee);--soft:light-dark(#5b6b61,#a3b8ab);--line:light-dark(#dfeae2,#24352c);--panel:light-dark(#f4faf6,#13201a);--plate:light-dark(#eef4f0,#1b2a22);--rim:light-dark(#ffffff,#26382e);--hero:light-dark(#0b5d3b,#0a3a26);--prot:#f0545a;--carb:#f5a524;--fat:#4f7cff;--fib:light-dark(#0e8a4a,#3fc27f);--btn:light-dark(#0e8a4a,#1fa862);--btnInk:#fff}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-weight:800;line-height:1.05;letter-spacing:-.02em;margin:0;text-wrap:balance}
+h1{font-size:clamp(32px,5vw,48px)}
+h2{font-size:clamp(24px,3vw,32px)}
+h3{font-size:18px;letter-spacing:0}
+p{margin:0}
+a{color:inherit}
+.band{padding-block:clamp(24px,4vw,48px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.in{max-width:1180px;margin-inline:auto}
+header.band{background:var(--hero);color:#fff;padding-bottom:clamp(20px,3vw,32px)}
+header .note{color:#cfe8da}
+.top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:12px 32px}
+.top p{color:#d8efe2;max-width:56ch;margin-top:8px}
+.note{font-size:13px;color:var(--soft)}
+.first{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(20px,3vw,40px);align-items:start}
+@media(max-width:860px){.first{grid-template-columns:minmax(0,1fr)}.picwrap{order:-1}}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:clamp(16px,2.4vw,24px)}
+label{display:block;font-weight:700;font-size:15px;margin-bottom:6px}
+textarea,input,select{font:16px/1.4 Figtree,system-ui,sans-serif;color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:12px;padding:11px 12px;width:100%}
+textarea{min-height:92px;resize:vertical}
+textarea:focus,input:focus,select:focus{outline:none;border-color:var(--btn);box-shadow:0 0 0 3px color-mix(in srgb,var(--btn) 22%,transparent)}
+button{font:700 15px Figtree,system-ui,sans-serif;min-height:44px;border-radius:12px;padding:0 16px;cursor:pointer;border:1.5px solid var(--line);background:var(--bg);color:var(--ink)}
+button:hover{border-color:var(--ink)}
+button:focus-visible{outline:3px solid var(--btn);outline-offset:2px}
+button.go{background:var(--btn);border-color:var(--btn);color:var(--btnInk)}
+button.go:hover{filter:brightness(.94)}
+button:disabled{opacity:.55;cursor:wait}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.status{font-size:14px;color:var(--soft);min-height:1.4em;margin-top:8px}
+.items{display:grid;gap:8px;margin-top:16px}
+.it{display:grid;grid-template-columns:minmax(0,1fr) auto 40px;gap:6px 10px;align-items:center;background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:10px 8px 10px 14px}
+.it b{display:block;font-weight:700;font-size:16px;overflow-wrap:anywhere}
+.it small{display:block;font-size:14px;color:var(--soft)}
+.it small em{font-style:normal;font-weight:700;color:light-dark(#9a6408,#f0c072)}
+.it small em.bad{color:light-dark(#b2342a,#ff8a7f)}
+.step{display:flex;align-items:center;gap:4px}
+.step button{min-height:40px;width:40px;padding:0;font-size:20px;line-height:1}
+.step input{width:72px;padding:8px 6px;text-align:center}
+.step span{font-size:14px;color:var(--soft)}
+.it .x{padding:0;min-height:40px;font-size:22px;line-height:1;border-color:transparent;background:none;color:var(--soft)}
+.it.no{border-color:light-dark(#f0b4ad,#6b2a24)}
+@media(max-width:480px){.it{grid-template-columns:minmax(0,1fr) 40px}.it .step{grid-column:1/-1;grid-row:2}}
+.how{display:flex;flex-wrap:wrap;gap:8px 20px;margin-top:14px;font-size:15px}
+.how b{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;background:#c6f36b;color:#0b3d27;font-size:13px;margin-right:6px}
+.tag{display:inline-block;font-size:13px;font-weight:700;border-radius:6px;padding:1px 7px;margin-left:6px;vertical-align:1px}
+.t-g{background:color-mix(in srgb,var(--fib) 16%,transparent);color:var(--fib)}
+.t-u{background:color-mix(in srgb,var(--carb) 20%,transparent);color:light-dark(#8a5a0b,#f0c072)}
+.t-r,.t-ia{background:color-mix(in srgb,var(--prot) 14%,transparent);color:light-dark(#b2342a,#ff8a7f)}
+.t-no{background:var(--line);color:var(--soft)}
+.add{display:grid;grid-template-columns:minmax(0,1fr) 92px auto;gap:8px;margin-top:12px}
+.save{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;margin-top:16px;padding-top:16px;border-top:1px dashed var(--line)}
+@media(max-width:480px){.add{grid-template-columns:minmax(0,1fr) 84px}.add button{grid-column:1/-1}}
+.picwrap{position:sticky;top:12px}
+.fig{position:relative;height:clamp(260px,34vw,360px)}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.macros{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:14px}
+.m{border-top:4px solid var(--c);padding-top:8px}
+.m strong{display:block;font-size:clamp(22px,2.6vw,30px);font-weight:800;line-height:1;white-space:nowrap}
+.m span{font-size:14px;color:var(--soft)}
+@media(max-width:420px){.macros{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.prec{margin-top:16px;display:grid;gap:6px}
+.bar{height:10px;border-radius:99px;background:var(--line);overflow:hidden}
+.bar i{display:block;height:100%;border-radius:99px;background:var(--fib);transition:width .5s ease}
+.cover{font-size:15px;color:var(--soft);margin-top:10px}
+.second{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(20px,3vw,40px);align-items:start}
+@media(max-width:860px){.second{grid-template-columns:minmax(0,1fr)}}
+.form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.form .wide{grid-column:1/-1}
+.unit{position:relative}
+.unit input{padding-right:44px}
+.unit em{position:absolute;right:12px;top:50%;transform:translateY(-50%);font-style:normal;color:var(--soft);font-size:14px;pointer-events:none}
+.need{margin-top:14px;font-size:15px;color:var(--soft)}
+.need b{color:var(--ink)}
+.goals{display:grid;gap:12px}
+.goal{display:grid;grid-template-columns:110px minmax(0,1fr) auto;gap:12px;align-items:center}
+.goal b{font-weight:700}
+.goal .track{position:relative;height:14px;border-radius:99px;background:var(--line)}
+.goal .track i{position:absolute;left:0;top:0;bottom:0;border-radius:99px;background:var(--c);transition:width .5s ease}
+.goal .track u{position:absolute;top:-4px;bottom:-4px;width:2px;background:var(--ink);text-decoration:none}
+.goal span{font-size:14px;color:var(--soft);white-space:nowrap;text-align:right}
+@media(max-width:480px){.goal{grid-template-columns:minmax(0,1fr) auto}.goal .track{grid-column:1/-1;grid-row:2}}
+.meals{display:grid;gap:8px;margin-top:20px}
+.meal{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;border:1px solid var(--line);border-radius:14px;padding:12px 14px;background:var(--bg)}
+.meal.on{border-color:var(--btn)}
+.meal p{font-size:14px;color:var(--soft);overflow-wrap:anywhere}
+.meal .k{font-weight:800;white-space:nowrap;text-align:right}
+.meal .row{grid-column:1/-1}
+.meal .row button{min-height:36px;font-size:14px;padding:0 12px}
+.empty{border:1.5px dashed var(--line);border-radius:14px;padding:18px;color:var(--soft);text-align:center}
+.tips{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin-top:18px}
+.tip{border-left:5px solid var(--c,var(--fib));background:var(--panel);border-radius:4px 14px 14px 4px;padding:14px 16px;display:grid;gap:4px;align-content:start}
+.tip p{font-size:15px}
+.plan{margin-top:16px}
+.plan .big{font-size:clamp(22px,2.6vw,28px);letter-spacing:-.01em}
+.lead{font-size:17px;margin-top:6px;max-width:75ch}
+.pms{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:14px;margin:16px 0 10px}
+.pm{background:var(--panel);border:1px solid var(--line);border-top:5px solid var(--btn);border-radius:14px;padding:16px 18px}
+.pm ul{margin:6px 0 0;padding-left:20px}
+.pm li{margin:4px 0}
+.pm .sum{margin-top:10px;padding-top:10px;border-top:1px dashed var(--line);font-size:14px;color:var(--soft)}
+.ai{margin-top:22px;border-top:1px solid var(--line);padding-top:18px}
+.safe{background:var(--panel);border-radius:14px;padding:14px 16px;font-size:14px;color:var(--soft);margin-top:20px}
+footer{border-top:1px solid var(--line);font-size:14px;color:var(--soft)}
+footer .in{display:grid;gap:6px}
+.foot{display:flex;flex-wrap:wrap;gap:4px 18px;margin-top:6px}
+.foot a{color:var(--ink);font-weight:700;text-decoration:none;padding:8px 0}
+.foot a:hover{text-decoration:underline}
+.plate-ring{transition:stroke-dasharray .6s ease,stroke-dashoffset .6s ease}
+@media(prefers-reduced-motion:reduce){.plate-ring,.bar i,.goal .track i{transition:none}}
 </style>
 </head>
 <body>
-
-<nav class="nav" aria-label="Secciones">
-  <div class="wrap">
-    <a class="brand" href="#top">DEPORTE<span>EN</span>RED</a>
-    <a href="#directo">En directo</a>
-    <a href="#rodgers">Rodgers</a>
-    <a href="#resultado">Resultados</a>
-    <a href="#tabla">Tabla NFL</a>
-    <a href="#futbol">Champions</a>
-    <a href="#f1">F1</a>
-    <a href="#tenis">Tenis</a>
-    <a href="#nba">NBA</a>
-    <a href="#mundial">Mundial</a>
-  </div>
-</nav>
-
-<header class="hero" id="top">
-  <canvas id="field" aria-hidden="true"></canvas>
-  <div class="wrap">
-    <span class="pill"><i></i>DeporteEnRed · Noticias deportivas</span>
-    <h1>La semana más <span>caliente</span> de la <span>NFL</span></h1>
-    <p>Un jueves de finales ajustadísimos: los Bears ganaron 39-35 en Detroit a 3 segundos del final y los Eagles remontaron en Dallas (39-38). Los Bills frenaron a los Chiefs bajo la lluvia (13-10) y los Steelers arrasaron a Denver sin Rodgers (27-5).</p>
-    <div class="games" id="games"></div>
+<header class="band">
+  <div class="in top">
+    <div>
+      <h1>CalculaTuDieta</h1>
+      <p>Escribe lo que lleva tu plato y te digo sus calorías, proteínas, carbohidratos y grasas. Cuantos más gramos indiques, más exacto es el cálculo.</p>
+      <div class="how"><span><b>1</b>Escribe tu plato y pulsa «Calcular plato»</span><span><b>2</b>Corrige los gramos si los sabes</span><span><b>3</b>Guárdalo en tu día</span></div>
+    </div>
+    <p class="note" id="sampleNote">Ejemplo cargado: un día a medias de una persona que quiere ganar músculo. Bórralo con «Empezar de cero».</p>
   </div>
 </header>
 
 <main>
-  <section class="wrap" id="directo">
-    <div class="head">
-      <div>
-        <div class="label">Se actualiza solo</div>
-        <h2>Marcadores al momento</h2>
-      </div>
-      <p>Resultados y próximos partidos de la NFL, la NBA, la Champions y LaLiga. <span class="updated" id="liveUpdated"></span></p>
-    </div>
-    <div class="tabs" id="liveTabs" role="group" aria-label="Elegir competición"></div>
-    <div class="live-grid" id="liveGrid"><div class="empty">Cargando marcadores…</div></div>
-  </section>
-
-  <div class="wrap"><div class="ad-slot"><!-- Anuncio 1: pega aquí el bloque <ins class="adsbygoogle"> de AdSense --></div></div>
-
-  <section class="wrap" id="rodgers">
-    <div class="head">
-      <div>
-        <div class="label">Última hora · Pittsburgh</div>
-        <h2>Rodgers, agente libre</h2>
-      </div>
-      <p>18 horas que cerraron la etapa del mariscal de campo en los Steelers.</p>
-    </div>
-    <div class="breaking">
-      <article class="story">
-        <svg class="jersey" viewBox="0 0 200 220" aria-hidden="true"><path d="M60 10 L20 30 L0 90 L35 100 L40 70 L40 210 L160 210 L160 70 L165 100 L200 90 L180 30 L140 10 Q100 40 60 10Z" fill="#FFFFFF"></path><text x="100" y="160" text-anchor="middle" font-family="Archivo, sans-serif" font-style="italic" font-weight="900" font-size="90" fill="#0A1033">8</text></svg>
-        <h3>Banca, entrevista y <em>despido</em></h3>
-        <p>Los Steelers sentaron a Aaron Rodgers, de 42 años, para darle la titularidad a Mason Rudolph ante Denver. Rodgers respondió criticando al entrenador Mike McCarthy en el programa de Pat McAfee, y el equipo lo cortó poco después.</p>
-        <ol class="timeline">
-          <li><b>Paso 1</b>Pittsburgh anuncia que Mason Rudolph será titular el viernes ante los Broncos.</li>
-          <li><b>Paso 2</b>Rodgers critica a Mike McCarthy en directo en The Pat McAfee Show.</li>
-          <li><b>Paso 3</b>Los Steelers lo liberan de forma oficial. Pasa por waivers sin que nadie lo reclame.</li>
-          <li><b>Ahora</b>Es agente libre. Se habla de un regreso a Green Bay, donde el titular es Jordan Love.</li>
-        </ol>
-      </article>
-      <aside class="statbox">
-        <div class="label">Rodgers en 2026 · 10 partidos como titular</div>
-        <div class="statgrid">
-          <div><b data-count="2241">2241</b><span>yardas de pase</span></div>
-          <div><b data-count="16">16</b><span>touchdowns</span></div>
-          <div><b data-count="220">220</b><span>pases completos</span></div>
-          <div><b data-count="61" data-suffix="%">61%</b><span>de acierto (220 de 361)</span></div>
+  <section class="band" style="padding-top:clamp(20px,3vw,32px)">
+    <div class="in first">
+      <div class="card">
+        <label for="plateText">¿Qué lleva tu plato?</label>
+        <textarea id="plateText" placeholder="Ej.: 200 g de macarrones con tomate frito, atún y queso rallado"></textarea>
+        <div class="row" style="margin-top:10px">
+          <button class="go" id="analyze" type="button">Calcular plato</button>
+          <button id="clearPlate" type="button">Vaciar plato</button>
         </div>
-        <p>Iba a ser su temporada 22 y la última antes de retirarse.</p>
-      </aside>
-    </div>
-  </section>
+        <p class="status" id="status" aria-live="polite"></p>
 
-  <section class="wrap" id="resultado">
-    <div class="head">
-      <div>
-        <div class="label">Semana de Acción de Gracias</div>
-        <h2>Finales de infarto</h2>
+        <h3 style="margin-top:18px">Lo que he entendido</h3>
+        <p class="note">Cada ingrediente con sus gramos. Si no pusiste cantidad, pongo una ración normal y lo marco como «aproximado»: cámbialo con − y + o escribiendo los gramos.</p>
+        <div class="items" id="items"></div>
+        <div class="add">
+          <input id="addName" list="foods" placeholder="¿Falta algo? Escribe un alimento" aria-label="Ingrediente a añadir">
+          <input id="addG" type="number" min="1" inputmode="decimal" placeholder="g" aria-label="Gramos">
+          <button id="addBtn" type="button">Añadir</button>
+        </div>
+        <datalist id="foods"></datalist>
+
+        <div class="save">
+          <select id="mealType" aria-label="Comida del día">
+            <option>Desayuno</option><option>Media mañana</option><option selected>Comida</option><option>Merienda</option><option>Cena</option><option>Picoteo</option>
+          </select>
+          <button class="go" id="saveMeal" type="button">Guardar en mi día</button>
+        </div>
       </div>
-      <p>Los Bears remontaron 11 puntos en Detroit y ganaron a 3 segundos del final. La víspera, los Rams estrenaron el Thanksgiving Eve a base de carreras.</p>
-    </div>
-    <div class="final">
-      <div class="label final-tag">Jueves 26 nov · Ford Field, Detroit</div>
-      <div class="board">
-        <div class="side"><span class="badge" style="background:#C83803">CHI</span><b>Bears</b><small>9-2 · líderes NFC Norte</small></div>
-        <div class="score" aria-label="Bears 39, Lions 35"><span>39</span>–<span class="lose">35</span></div>
-        <div class="side"><span class="badge" style="background:#0076B6">DET</span><b>Lions</b><small>8-3 · pierden el invicto en casa</small></div>
-      </div>
-      <div class="halves">
-        <div><b>+11</b><span>Ventaja de Detroit en el último cuarto, tras un TD de 70 yardas de Jahmyr Gibbs (35-24).</span></div>
-        <div><b>0:03</b><span>Caleb Williams encuentra a Rome Odunze para el touchdown de la victoria.</span></div>
-        <div><b>345 yd</b><span>Williams: 30 de 44 y 2 TD. Entre los dos equipos sumaron 1.007 yardas.</span></div>
-      </div>
-    </div>
-    <div class="final">
-      <div class="label final-tag">Miércoles 25 nov · SoFi Stadium · Primer Thanksgiving Eve</div>
-      <div class="board">
-        <div class="side"><span class="badge" style="background:#003594">LAR</span><b>Rams</b><small>7-4 · 5 seguidas</small></div>
-        <div class="score" aria-label="Rams 26, Packers 13"><span>26</span>–<span class="lose">13</span></div>
-        <div class="side"><span class="badge" style="background:#203731">GB</span><b>Packers</b><small>6-5 · 2 derrotas</small></div>
-      </div>
-      <div class="halves">
-        <div><b>13–13</b><span>Al descanso, empate.</span></div>
-        <div><b>13–0</b><span>Segunda mitad: Los Ángeles no dejó anotar a Green Bay.</span></div>
-        <div><b>184 yd</b><span>Blake Corum, 32 acarreos y 1 TD, su mejor partido. Jordan Love: 198 yd, 1 TD, 2 INT.</span></div>
+
+      <div class="picwrap">
+        <div class="fig" id="plateFig" role="img" aria-label="Reparto de calorías del plato"><svg id="plateSvg"></svg></div>
+        <div class="macros" id="macros"></div>
+        <div class="prec">
+          <div class="row" style="justify-content:space-between"><b>Precisión del cálculo</b><b id="precNum">0%</b></div>
+          <div class="bar"><i id="precBar" style="width:0"></i></div>
+          <p class="note" id="precTip"></p>
+        </div>
+        <p class="cover" id="cover"></p>
       </div>
     </div>
   </section>
 
-  <section class="wrap" id="tabla">
-    <div class="head">
+  <section class="band" style="background:var(--panel);border-block:1px solid var(--line)">
+    <div class="in second">
       <div>
-        <div class="label">Tras la semana de Acción de Gracias</div>
-        <h2>Quién manda</h2>
+        <h2>Tú y tu objetivo</h2>
+        <p class="note" style="margin-top:6px">Con estos datos calculo lo que necesitas al día. Todos son opcionales; cuantos más pongas, más ajustados son los consejos.</p>
+        <div class="form" style="margin-top:16px">
+          <div class="wide"><label for="goal">Objetivo</label>
+            <select id="goal"><option value="perder">Perder grasa</option><option value="ganar">Ganar músculo</option><option value="mantener">Mantener peso</option><option value="rendimiento">Rendimiento deportivo</option></select></div>
+          <div><label for="sex">Sexo</label><select id="sex"><option value="">Sin indicar</option><option value="mujer">Mujer</option><option value="hombre">Hombre</option></select></div>
+          <div><label for="age">Edad</label><div class="unit"><input id="age" type="number" min="14" max="100" inputmode="numeric"><em>años</em></div></div>
+          <div><label for="weight">Peso</label><div class="unit"><input id="weight" type="number" min="30" max="250" step="0.1" inputmode="decimal"><em>kg</em></div></div>
+          <div><label for="height">Altura</label><div class="unit"><input id="height" type="number" min="120" max="230" inputmode="numeric"><em>cm</em></div></div>
+          <div class="wide"><label for="act">Actividad</label>
+            <select id="act"><option value="1.2">Poca: trabajo sentado, sin deporte</option><option value="1.375">Ligera: deporte 1-3 días por semana</option><option value="1.55">Moderada: deporte 3-5 días</option><option value="1.725">Alta: deporte 6-7 días</option><option value="1.9">Muy alta: dos sesiones al día o trabajo físico</option></select></div>
+        </div>
+        <p class="need" id="need"></p>
       </div>
-      <p>Balance de los equipos protagonistas de la semana, ordenados por porcentaje de victorias.</p>
-    </div>
-    <div class="tabs" role="group" aria-label="Filtrar conferencia">
-      <button class="tab conf" id="tab-all" type="button" data-conf="all" aria-pressed="true">Todos</button>
-      <button class="tab conf" id="tab-afc" type="button" data-conf="AFC" aria-pressed="false">AFC</button>
-      <button class="tab conf" id="tab-nfc" type="button" data-conf="NFC" aria-pressed="false">NFC</button>
-    </div>
-    <div class="table" id="standings"></div>
-    <p class="foot">Los empates cuentan como media victoria. Incluye los cuatro partidos de Thanksgiving; los del domingo se ven en «Marcadores al momento».</p>
-  </section>
 
-  <div class="wrap"><div class="ad-slot"><!-- Anuncio 2: pega aquí el bloque <ins class="adsbygoogle"> de AdSense --></div></div>
-
-  <section class="wrap" id="mas">
-    <div class="head">
       <div>
-        <div class="label">Más deportes · Esta semana</div>
-        <h2>Lo que también se busca</h2>
+        <div class="row" style="justify-content:space-between"><h2>Tu día</h2><button id="reset" type="button">Empezar de cero</button></div>
+        <div class="goals" id="goals" style="margin-top:16px"></div>
+        <div class="meals" id="meals"></div>
       </div>
-      <p>Champions, Fórmula 1, tenis y NBA: los resultados y las fechas que mueven internet a finales de noviembre.</p>
-    </div>
-    <div class="sports">
-
-      <article class="sport" id="futbol" style="--accent:#5B8CFF">
-        <div class="sport-top">
-          <div><div class="label">Champions League · Jornada 5</div><h3>El Madrid, solo arriba</h3></div>
-          <svg class="icon" viewBox="0 0 64 64" aria-hidden="true"><g class="spin"><circle cx="32" cy="32" r="28" fill="#FFFFFF"></circle><path d="M32 18 L44 27 L39.5 41 L24.5 41 L20 27Z" fill="#0A1033"></path><path d="M32 4 V18 M44 27 L58 22 M39.5 41 L48 54 M24.5 41 L16 54 M20 27 L6 22" stroke="#0A1033" stroke-width="3"></path></g></svg>
-        </div>
-        <p>Cinco victorias en cinco partidos y 15 puntos para el Real Madrid. El Bayern perdió el invicto en Lille y el PSG no pasó del empate con la Roma.</p>
-        <div class="results">
-          <div class="res"><span class="w">Real Madrid</span><b>5–1</b><span>PSV</span></div>
-          <div class="res"><span class="w">Barcelona</span><b>4–1</b><span>Sabah</span></div>
-          <div class="res"><span class="w">Lille</span><b>2–1</b><span>Bayern</span></div>
-          <div class="res"><span>PSG</span><b>2–2</b><span>Roma</span></div>
-        </div>
-        <div class="facts">
-          <div class="fact"><b>15</b><span>puntos del Real Madrid, líder</span></div>
-          <div class="fact"><b>4.º</b><span>Barcelona, con 12 puntos</span></div>
-          <div class="fact"><b>2</b><span>goles de Anthony Gordon ante el Sabah</span></div>
-        </div>
-      </article>
-
-      <article class="sport" id="f1" style="--accent:#00D2BE">
-        <div class="sport-top">
-          <div><div class="label">Fórmula 1 · Temporada 2026</div><h3>Antonelli, campeón</h3></div>
-          <svg class="icon" viewBox="0 0 64 64" aria-hidden="true"><line x1="10" y1="6" x2="10" y2="60" stroke="#A9B4E8" stroke-width="3"></line><g class="wave"><rect x="11" y="8" width="44" height="30" fill="#FFFFFF"></rect><g fill="#0A1033"><rect x="11" y="8" width="11" height="10"></rect><rect x="33" y="8" width="11" height="10"></rect><rect x="22" y="18" width="11" height="10"></rect><rect x="44" y="18" width="11" height="10"></rect><rect x="11" y="28" width="11" height="10"></rect><rect x="33" y="28" width="11" height="10"></rect></g></g></svg>
-        </div>
-        <p>Andrea Kimi Antonelli ganó su primer Mundial con Mercedes, que recupera el título de constructores por primera vez desde 2021. Verstappen, Norris y Russell pelean por el subcampeonato.</p>
-        <svg viewBox="0 0 320 70" role="img" aria-label="Animación de un coche dando vueltas a un circuito">
-          <path id="track" d="M20 35 C20 8 90 8 120 22 S200 62 240 50 S300 8 300 35 S240 64 160 60 S20 62 20 35Z" fill="none" stroke="#2A3A85" stroke-width="10" stroke-linejoin="round"></path>
-          <path d="M20 35 C20 8 90 8 120 22 S200 62 240 50 S300 8 300 35 S240 64 160 60 S20 62 20 35Z" fill="none" stroke="#A9B4E8" stroke-width="1" stroke-dasharray="4 6"></path>
-          <circle r="6" fill="#00D2BE"><animateMotion dur="4s" repeatCount="indefinite" rotate="auto"><mpath href="#track"></mpath></animateMotion></circle>
-          <circle r="6" fill="#FFD400"><animateMotion dur="4.3s" begin="-.4s" repeatCount="indefinite" rotate="auto"><mpath href="#track"></mpath></animateMotion></circle>
-        </svg>
-        <ul class="agenda">
-          <li><div><b>GP de Las Vegas</b><br><small>19–21 nov</small></div><span class="status" data-start="2026-11-19" data-end="2026-11-21"></span></li>
-          <li><div><b>GP de Catar</b><br><small>27–29 nov</small></div><span class="status" data-start="2026-11-27" data-end="2026-11-29"></span></li>
-          <li><div><b>GP de Abu Dabi · última carrera</b><br><small>4–6 dic</small></div><span class="status" data-start="2026-12-04" data-end="2026-12-06"></span></li>
-        </ul>
-        <p class="note">Por la guerra en Oriente Medio se ha hablado de cerrar la temporada en Las Vegas. Por ahora la F1 mantiene Catar y Abu Dabi.</p>
-      </article>
-
-      <article class="sport" id="tenis" style="--accent:#D7F03C">
-        <div class="sport-top">
-          <div><div class="label">Tenis · Turín y Bolonia</div><h3>Alcaraz, rey de Turín</h3></div>
-          <svg class="icon" viewBox="0 0 64 64" aria-hidden="true"><g class="bounce"><circle cx="32" cy="26" r="16" fill="#D7F03C"></circle><path d="M17 20 Q32 30 47 20 M17 32 Q32 22 47 32" fill="none" stroke="#FFFFFF" stroke-width="2.5"></path></g><ellipse cx="32" cy="58" rx="12" ry="3" fill="#2A3A85"></ellipse></svg>
-        </div>
-        <p>Carlos Alcaraz ganó sus primeras ATP Finals al vencer a Alexander Zverev el 22 de noviembre. Es el primer español campeón desde Àlex Corretja en 1998. Sinner no jugó por una lesión de rodilla.</p>
-        <div class="results">
-          <div class="res"><span class="w">Alcaraz</span><b>6-2 7-6</b><span>Zverev</span></div>
-        </div>
-        <div class="facts">
-          <div class="fact"><b>30</b><span>títulos ATP de Alcaraz</span></div>
-          <div class="fact"><b>28</b><span>años sin un español campeón</span></div>
-        </div>
-        <div class="label">Copa Davis · Final 8 en Bolonia</div>
-        <ul class="agenda">
-          <li><div><b>Cuartos: España – Austria</b><br><small>26 nov</small></div><span class="status" data-start="2026-11-26" data-end="2026-11-26"></span></li>
-          <li><div><b>Semifinales</b><br><small>27–28 nov · Chequia e Italia ya están</small></div><span class="status" data-start="2026-11-27" data-end="2026-11-28"></span></li>
-          <li><div><b>Final</b><br><small>29 nov · Italia busca su cuarta seguida</small></div><span class="status" data-start="2026-11-29" data-end="2026-11-29"></span></li>
-        </ul>
-      </article>
-
-      <article class="sport" id="nba" style="--accent:#FF7A2F">
-        <div class="sport-top">
-          <div><div class="label">NBA · Temporada 2026-27</div><h3>Triple empate en la cima</h3></div>
-          <svg class="icon" viewBox="0 0 64 64" aria-hidden="true"><g class="spin" style="animation-duration:3s"><circle cx="32" cy="32" r="27" fill="#FF7A2F"></circle><path d="M5 32 H59 M32 5 V59 M13 13 Q26 32 13 51 M51 13 Q38 32 51 51" fill="none" stroke="#0A1033" stroke-width="2.5"></path></g></svg>
-        </div>
-        <p>Spurs, Lakers y 76ers comparten el mejor balance de la liga. Los Spurs encabezan el power ranking de Deseret News del 23 de noviembre.</p>
-        <div class="mini-bars" id="nbaBars"></div>
-        <p class="note">Balances al 23 de noviembre. Los resultados del día están en «Marcadores al momento».</p>
-      </article>
-
     </div>
   </section>
 
-  <section class="wrap" id="mundial">
-    <div class="cupstrip">
-      <svg viewBox="0 0 60 70" aria-hidden="true"><path d="M14 4 H46 Q46 32 30 38 Q14 32 14 4Z" fill="#E9B23A"></path><path d="M14 9 Q3 9 5 20 Q7 28 17 29 M46 9 Q57 9 55 20 Q53 28 43 29" fill="none" stroke="#E9B23A" stroke-width="3"></path><rect x="26" y="37" width="8" height="14" fill="#E9B23A"></rect><path d="M18 51 H42 L45 60 H15Z" fill="#E9B23A"></path><rect x="12" y="60" width="36" height="7" rx="2" fill="#00C853"></rect></svg>
-      <div>
-        <div class="label">Fútbol de selecciones</div>
-        <h3>Mundial: de 2026 a 2030</h3>
-        <p>España ganó el Mundial 2026 en julio (1-0 a Argentina en la prórroga, gol de Ferran Torres). Ahora la atención está en 2030.</p>
+  <section class="band">
+    <div class="in">
+      <h2>Consejos para hoy</h2>
+      <p class="note" style="margin-top:6px" id="tipsNote"></p>
+      <div id="plan"></div>
+      <div class="tips" id="tips"></div>
+      <div class="ai" id="aiBox" hidden>
+        <div class="row" style="justify-content:space-between">
+          <div><h3>Consejos personalizados con IA</h3><p class="note">Analiza tus comidas, tus datos y tu objetivo, y propone cambios concretos.</p></div>
+          <button class="go" id="aiTips" type="button">Pedir consejos a la IA</button>
+        </div>
+        <p class="status" id="aiStatus" aria-live="polite"></p>
+        <div class="tips" id="aiList"></div>
       </div>
-      <ul class="cuplist">
-        <li><b>Inspecciones de la FIFA</b>Noviembre y diciembre en sedes de España, Portugal y Marruecos.</li>
-        <li><b>Gran Canaria, 26 nov</b>Visita técnica al estadio. Las obras empiezan en diciembre.</li>
-        <li><b>Final sin sede</b>La RFEF pide que se juegue en España. La FIFA aún no decide.</li>
-      </ul>
+      <p class="safe">CalculaTuDieta da orientaciones generales, no sustituye a un dietista-nutricionista ni a tu médico. Si estás embarazada, tienes menos de 18 años, una enfermedad (diabetes, riñón…) o una relación difícil con la comida, consulta a un profesional antes de cambiar tu dieta.</p>
     </div>
-  </section>
-
-  <div class="wrap"><div class="ad-slot"><!-- Anuncio 3: pega aquí el bloque <ins class="adsbygoogle"> de AdSense --></div></div>
-
-  <section class="wrap" id="fuentes">
-    <div class="head">
-      <div>
-        <div class="label">Datos del 22 al 27 de noviembre de 2026</div>
-        <h2>Fuentes</h2>
-      </div>
-      <p>Las noticias citan a los medios originales. Los marcadores al momento se actualizan de forma automática.</p>
-    </div>
-    <ul class="sources" id="sources"></ul>
   </section>
 </main>
 
-<footer>
-  <div class="wrap">
-    <div class="foot-brand">Deporte<span>En</span>Red</div>
-    <div>Noticias deportivas y marcadores al momento. Ilustraciones originales; los equipos se muestran con sus siglas y colores.</div>
-    <nav class="foot-links" aria-label="Información legal">
-      <a href="sobre-nosotros.html">Sobre nosotros</a>
-      <a href="contacto.html">Contacto</a>
-      <a href="aviso-legal.html">Aviso legal</a>
-      <a href="privacidad.html">Política de privacidad</a>
-      <a href="cookies.html">Política de cookies</a>
-    </nav>
-    <div>© <span id="year">2026</span> DeporteEnRed</div>
+<footer class="band">
+  <div class="in">
+    <p>Valores medios por 100 g de las tablas de composición de alimentos (USDA FoodData Central y BEDCA). Los alimentos que no están en la lista los estima la IA y se marcan como estimados.</p>
+    <p>Necesidades diarias: fórmula de Mifflin-St Jeor con factor de actividad. Proteína de 1,6 a 2 g por kg según el objetivo.</p>
+    <p>Tus datos y comidas se guardan solo en tu navegador: no se envían a ningún servidor.</p>
+    <nav class="foot" aria-label="Información legal"><a href="sobre-nosotros.html">Sobre nosotros</a><a href="contacto.html">Contacto</a><a href="aviso-legal.html">Aviso legal</a><a href="privacidad.html">Privacidad</a><a href="cookies.html">Cookies</a></nav>
+    <p>© 2026 CalculaTuDieta</p>
   </div>
 </footer>
 
 <script>
-(function () {
-  var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  function $(id) { return document.getElementById(id); }
-  function esc(s) { return String(s == null ? "" : s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
-  function pad(n) { return (n < 10 ? "0" : "") + n; }
-  $("year").textContent = new Date().getFullYear();
+{
+// [id, nombre, kcal, proteína, carbohidratos, grasa, fibra (por 100 g), g por unidad o ración, nombre de la unidad ("" = ración), alias]
+const RAW = [
+["arroz","Arroz blanco cocido",130,2.7,28.2,0.3,0.4,200,"","arroz|arroz blanco|arroz cocido"],
+["arroz_crudo","Arroz blanco crudo",360,6.7,79,0.6,1.3,80,"","arroz crudo|arroz en crudo"],
+["arroz_int","Arroz integral cocido",123,2.7,25.6,1,1.6,200,"","arroz integral"],
+["pasta","Pasta cocida",158,5.8,30.9,0.9,1.8,200,"","pasta|macarrones|espaguetis|spaghetti|tallarines|fideos|penne|lacitos"],
+["pasta_cruda","Pasta cruda",371,13,75,1.5,3.2,80,"","pasta cruda|pasta en crudo|macarrones crudos"],
+["pan","Pan blanco",265,9,49,3.2,2.7,30,"rebanada","pan|barra de pan|pan blanco|bocadillo|baguette|tostada|tostadas"],
+["pan_int","Pan integral",247,13,41,3.4,7,30,"rebanada","pan integral"],
+["pan_molde","Pan de molde",267,8.9,49,4.1,2.5,25,"rebanada","pan de molde|pan bimbo"],
+["avena","Copos de avena",389,16.9,66,6.9,10.6,40,"","avena|copos de avena|porridge"],
+["patata","Patata cocida",87,1.9,20,0.1,1.8,150,"patata","patata|patatas|patata cocida|pure de patata|patata asada"],
+["patatas_fritas","Patatas fritas",312,3.4,41,15,3.8,150,"","patatas fritas|patata frita|papas fritas"],
+["boniato","Boniato asado",90,2,20.7,0.2,3.3,150,"boniato","boniato|batata"],
+["quinoa","Quinoa cocida",120,4.4,21.3,1.9,2.8,150,"","quinoa|quinua"],
+["cuscus","Cuscús cocido",112,3.8,23.2,0.2,1.4,150,"","cuscus"],
+["wrap","Tortilla de trigo (wrap)",310,8,50,8,3,40,"tortilla","wrap|tortilla de trigo|fajita|burrito"],
+["cereales","Cereales de desayuno",357,7.5,84,0.4,3.3,30,"","cereales|corn flakes|copos de maiz"],
+["pizza","Pizza",266,11,33,10,2.3,100,"porción","pizza"],
+["lentejas","Lentejas cocidas",116,9,20,0.4,7.9,250,"","lentejas"],
+["garbanzos","Garbanzos cocidos",164,8.9,27.4,2.6,7.6,250,"","garbanzos|cocido|hummus casero"],
+["alubias","Alubias cocidas",127,8.7,22.8,0.5,6.4,250,"","alubias|judias blancas|fabes|frijoles"],
+["pollo","Pechuga de pollo cocinada",165,31,0,3.6,0,150,"pechuga","pollo|pechuga|pechuga de pollo|pollo a la plancha"],
+["muslo","Muslo de pollo cocinado",209,26,0,10.9,0,120,"muslo","muslo|muslos de pollo|contramuslo"],
+["pavo","Pechuga de pavo cocinada",135,30,0,1,0,150,"","pavo|pechuga de pavo"],
+["pavo_fiambre","Fiambre de pavo",104,17,2,3,0,15,"loncha","fiambre de pavo|pavo en lonchas|lonchas de pavo"],
+["ternera","Filete de ternera cocinado",200,29,0,9,0,150,"filete","ternera|filete|filete de ternera|bistec|carne"],
+["picada","Carne picada cocinada",250,26,0,15,0,125,"","carne picada|picada|bolonesa|albondigas"],
+["lomo","Lomo de cerdo cocinado",200,29,0,9,0,150,"filete","lomo|cerdo|cinta de lomo|chuleta"],
+["hamburguesa","Hamburguesa de vacuno",254,26,0,17,0,120,"hamburguesa","hamburguesa|burger"],
+["salchicha","Salchicha tipo Frankfurt",290,12,3,26,0,50,"salchicha","salchicha|salchichas|frankfurt"],
+["serrano","Jamón serrano",241,31,0,13,0,15,"loncha","jamon serrano|jamon iberico|jamon"],
+["york","Jamón cocido",110,18,1.5,3.5,0,15,"loncha","jamon york|jamon cocido|york"],
+["chorizo","Chorizo",455,24,2,38,0,30,"","chorizo|salchichon|fuet"],
+["salmon","Salmón cocinado",206,22,0,12.4,0,150,"","salmon"],
+["atun","Atún al natural (escurrido)",116,26,0,1,0,56,"lata","atun|atun al natural|lata de atun"],
+["atun_aceite","Atún en aceite (escurrido)",198,29,0,8.2,0,56,"lata","atun en aceite"],
+["merluza","Merluza cocinada",90,19,0,1.3,0,150,"","merluza|pescado blanco|bacalao fresco|lubina|dorada|pescado"],
+["gambas","Gambas o langostinos cocidos",99,24,0.2,0.3,0,100,"","gambas|langostinos|marisco"],
+["sardinas","Sardinas en aceite (escurridas)",208,24.6,0,11.5,0,85,"lata","sardinas|sardinillas"],
+["huevo","Huevo",143,12.6,0.7,9.5,0,60,"huevo","huevo|huevos|huevo cocido|huevo frito|revuelto|tortilla francesa"],
+["clara","Clara de huevo",52,10.9,0.7,0.2,0,33,"clara","clara|claras|claras de huevo"],
+["tortilla_pat","Tortilla de patatas",160,6.5,12,9.5,1.2,150,"pincho","tortilla de patatas|tortilla espanola"],
+["tofu","Tofu firme",144,17.3,2.8,8.7,2.3,100,"","tofu"],
+["leche","Leche entera",61,3.2,4.8,3.3,0,250,"vaso","leche|leche entera"],
+["leche_semi","Leche semidesnatada",46,3.3,4.8,1.6,0,250,"vaso","leche semidesnatada|leche semi"],
+["leche_desn","Leche desnatada",34,3.4,5,0.1,0,250,"vaso","leche desnatada"],
+["bebida_avena","Bebida de avena",46,1,7,1.5,0.8,250,"vaso","bebida de avena|leche de avena"],
+["yogur","Yogur natural",61,3.5,4.7,3.3,0,125,"yogur","yogur|yogur natural|yogurt"],
+["griego","Yogur griego",130,3.5,4.5,10.5,0,125,"yogur","yogur griego|griego"],
+["skyr","Skyr o yogur proteico",63,11,4,0.2,0,150,"yogur","skyr|yogur proteico|yogur alto en proteinas"],
+["queso_fresco","Queso fresco",180,13,3,13,0,60,"","queso fresco|queso de burgos|queso batido"],
+["queso_curado","Queso curado",410,29,0.5,33,0,20,"loncha","queso curado|queso manchego|queso semicurado|queso"],
+["mozzarella","Mozzarella",254,18,2.2,19.5,0,60,"","mozzarella|queso rallado|queso para pizza"],
+["cottage","Queso cottage o requesón",98,11,3.4,4.3,0,100,"","cottage|requeson"],
+["mantequilla","Mantequilla",717,0.9,0.1,81,0,10,"","mantequilla|margarina"],
+["aceite","Aceite de oliva",884,0,0,100,0,10,"cucharada","aceite|aceite de oliva|aove|chorro de aceite"],
+["almendras","Almendras",579,21,21.6,49.9,12.5,30,"puñado","almendras|almendra"],
+["nueces","Nueces",654,15.2,13.7,65.2,6.7,30,"puñado","nueces|nuez|frutos secos"],
+["cacahuetes","Cacahuetes",567,25.8,16,49,8.5,30,"puñado","cacahuetes|cacahuete|mani"],
+["crema_cac","Crema de cacahuete",588,25,20,50,6,15,"cucharada","crema de cacahuete|mantequilla de cacahuete"],
+["aguacate","Aguacate",160,2,8.5,14.7,6.7,150,"aguacate","aguacate|guacamole"],
+["aceitunas","Aceitunas",145,1,3.8,15.3,3.3,30,"","aceitunas|olivas"],
+["tomate","Tomate",18,0.9,3.9,0.2,1.2,120,"tomate","tomate|tomates|tomate natural"],
+["tomate_frito","Tomate frito",80,1.6,10,3.6,1.5,60,"","tomate frito|salsa de tomate"],
+["lechuga","Lechuga",15,1.4,2.9,0.2,1.3,80,"","lechuga|ensalada|canonigos|rucula|brotes"],
+["cebolla","Cebolla",40,1.1,9.3,0.1,1.7,100,"cebolla","cebolla"],
+["pimiento","Pimiento",31,1,6,0.3,2.1,150,"pimiento","pimiento|pimientos"],
+["zanahoria","Zanahoria",41,0.9,9.6,0.2,2.8,70,"zanahoria","zanahoria|zanahorias"],
+["calabacin","Calabacín",17,1.2,3.1,0.3,1,200,"calabacin","calabacin"],
+["brocoli","Brócoli",34,2.8,6.6,0.4,2.6,150,"","brocoli|coliflor"],
+["espinacas","Espinacas",23,2.9,3.6,0.4,2.2,150,"","espinacas|acelgas"],
+["esparragos","Espárragos verdes",20,2.2,3.9,0.1,2.1,150,"","esparragos|esparrago|esparragos verdes|trigueros"],
+["champi","Champiñones",22,3.1,3.3,0.3,1,100,"","champinones|setas"],
+["pepino","Pepino",15,0.7,3.6,0.1,0.5,100,"","pepino"],
+["judias_verdes","Judías verdes cocidas",35,1.9,7.9,0.3,3.2,150,"","judias verdes|vainas"],
+["berenjena","Berenjena",25,1,5.9,0.2,3,150,"","berenjena"],
+["maiz","Maíz dulce",96,3.4,21,1.5,2.4,60,"","maiz"],
+["guisantes","Guisantes cocidos",84,5.4,15.6,0.2,5.5,100,"","guisantes"],
+["verduras","Verduras variadas",30,1.8,5.5,0.3,2.5,150,"","verduras|verdura|menestra|parrillada de verduras|salteado de verduras"],
+["platano","Plátano",89,1.1,22.8,0.3,2.6,120,"plátano","platano|platanos|banana"],
+["manzana","Manzana",52,0.3,13.8,0.2,2.4,180,"manzana","manzana|manzanas"],
+["naranja","Naranja",47,0.9,11.8,0.1,2.4,160,"naranja","naranja|naranjas|mandarina|mandarinas"],
+["pera","Pera",57,0.4,15,0.1,3.1,170,"pera","pera|peras"],
+["kiwi","Kiwi",61,1.1,14.7,0.5,3,75,"kiwi","kiwi|kiwis"],
+["fresas","Fresas",32,0.7,7.7,0.3,2,150,"","fresas|fresa"],
+["uvas","Uvas",69,0.7,18,0.2,0.9,150,"","uvas"],
+["arandanos","Arándanos",57,0.7,14.5,0.3,2.4,100,"","arandanos|frutos rojos"],
+["melon","Melón o sandía",32,0.7,8,0.2,0.7,250,"","melon|sandia"],
+["fruta","Fruta (media)",55,0.7,13.5,0.2,2.2,150,"pieza","fruta|pieza de fruta"],
+["zumo","Zumo de naranja",45,0.7,10.4,0.2,0.2,200,"vaso","zumo|zumo de naranja"],
+["azucar","Azúcar",387,0,100,0,0,5,"cucharadita","azucar"],
+["miel","Miel",304,0.3,82,0,0.2,20,"cucharada","miel"],
+["mermelada","Mermelada",250,0.4,62,0.1,1,15,"cucharada","mermelada"],
+["chocolate","Chocolate negro 70%",598,7.8,45.9,42.6,10.9,10,"onza","chocolate|chocolate negro"],
+["galletas","Galletas tipo María",440,7,73,13,2.5,6,"galleta","galletas|galleta|galletas maria"],
+["croissant","Cruasán",406,8.2,45.8,21,2.6,60,"cruasán","croissant|cruasan|bolleria|napolitana"],
+["mayonesa","Mayonesa",680,1,0.6,75,0,15,"cucharada","mayonesa|alioli"],
+["ketchup","Kétchup",112,1.3,26,0.2,0.3,15,"cucharada","ketchup"],
+["hummus","Hummus",166,7.9,14.3,9.6,6,50,"","hummus"],
+["paella","Paella",160,7,21,5,1,350,"","paella|arroz a banda|arroz con marisco|arroz con pollo"],
+["gazpacho","Gazpacho",45,0.9,4.5,2.8,1,250,"vaso","gazpacho|salmorejo"],
+["crema_verd","Crema o puré de verduras",50,1.5,6,2,1.5,300,"","crema de verduras|pure de verduras|crema de calabacin|crema de calabaza"],
+["croquetas","Croquetas",230,7,20,13,1,30,"croqueta","croquetas|croqueta"],
+["whey","Proteína en polvo (whey)",400,78,8,6,0,30,"cacito","proteina en polvo|whey|batido de proteinas|proteina"],
+["cerveza","Cerveza",43,0.5,3.6,0,0,330,"lata","cerveza|cana|tercio"],
+["vino","Vino",85,0.1,2.6,0,0,150,"copa","vino"],
+["refresco","Refresco de cola",42,0,10.6,0,0,330,"lata","refresco|cola|coca cola|fanta"]
+];
+const norm = s => String(s || "").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/ñ/g, "n").trim();
+const DB = RAW.map(r => ({ id: r[0], name: r[1], kcal: r[2], prot: r[3], carb: r[4], fat: r[5], fib: r[6], u: r[7], unit: r[8], al: r[9].split("|").map(norm) }));
+const byId = Object.fromEntries(DB.map(f => [f.id, f]));
+const ALIASES = DB.flatMap(f => f.al.map(a => [a, f])).sort((a, b) => b[0].length - a[0].length);
+const byName = Object.fromEntries(DB.map(f => [norm(f.name), f]));
+const $ = id => document.getElementById(id);
+const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const r0 = n => Math.round(n), r1 = n => Math.round(n * 10) / 10;
+const SRC = { g: ["gramos exactos", "t-g", 1], u: ["por unidades", "t-u", 0.85], r: ["ración estimada", "t-r", 0.55], ia: ["valor estimado por IA", "t-ia", 0.7], no: ["sin datos", "t-no", 0] };
 
-  var GAMES = [
-    { a: ["CHI", "Bears", "9-2", "#C83803"], h: ["DET", "Lions", "8-3", "#0076B6"], utc: "2026-11-26T18:00:00Z", tv: "CBS", tag: "Jueves", sc: [39, 35], note: "TD a 3 s del final" },
-    { a: ["PHI", "Eagles", "4-7", "#004C54"], h: ["DAL", "Cowboys", "5-7", "#041E42"], utc: "2026-11-26T21:30:00Z", tv: "FOX", tag: "Jueves", sc: [39, 38], note: "Remontada desde 3-21" },
-    { a: ["KC", "Chiefs", "8-3", "#E31837"], h: ["BUF", "Bills", "10-1", "#00338D"], utc: "2026-11-27T01:20:00Z", tv: "NBC", tag: "Jueves noche", sc: [10, 13], note: "Bajo lluvia y viento" },
-    { a: ["DEN", "Broncos", "", "#FB4F14"], h: ["PIT", "Steelers", "", "#C9A000"], utc: "2026-11-27T20:00:00Z", tv: "Prime Video", tag: "Viernes", sc: [5, 27], note: "Rudolph, titular tras Rodgers" }
-  ];
-  var TEAMS = [
-    { ab: "BUF", n: "Buffalo Bills", c: "AFC", w: 10, l: 1, t: 0, col: "#00338D" },
-    { ab: "KC", n: "Kansas City Chiefs", c: "AFC", w: 8, l: 3, t: 0, col: "#E31837" },
-    { ab: "CHI", n: "Chicago Bears", c: "NFC", w: 9, l: 2, t: 0, col: "#C83803" },
-    { ab: "DET", n: "Detroit Lions", c: "NFC", w: 8, l: 3, t: 0, col: "#0076B6" },
-    { ab: "MIN", n: "Minnesota Vikings", c: "NFC", w: 7, l: 3, t: 0, col: "#4F2683" },
-    { ab: "LAR", n: "Los Angeles Rams", c: "NFC", w: 7, l: 4, t: 0, col: "#003594" },
-    { ab: "NYG", n: "New York Giants", c: "NFC", w: 6, l: 3, t: 1, col: "#0B2265" },
-    { ab: "GB", n: "Green Bay Packers", c: "NFC", w: 6, l: 5, t: 0, col: "#203731" },
-    { ab: "DAL", n: "Dallas Cowboys", c: "NFC", w: 5, l: 7, t: 0, col: "#041E42" },
-    { ab: "PHI", n: "Philadelphia Eagles", c: "NFC", w: 4, l: 7, t: 0, col: "#004C54" }
-  ];
-  var NBA = [["Spurs", 14, 3], ["Lakers", 14, 3], ["76ers", 14, 3], ["Rockets", 12, 5], ["Grizzlies", 12, 5], ["Celtics", 11, 5]];
-  var SOURCES = [
-    ["NBC Sports · Partidos de Thanksgiving 2026", "nbcsports.com", "https://www.nbcsports.com/nfl/news/what-nfl-games-are-on-thanksgiving-day-2026-schedule-tv-channels-live-stream-info-kick-off-times"],
-    ["Statz · Los 4 partidos en cifras", "statz.ai", "https://statz.ai/nfl/news/thanksgiving-nfl-games-2026"],
-    ["Steelers.com · Steelers release Rodgers", "steelers.com", "https://www.steelers.com/news/steelers-release-rodgers"],
-    ["NPR · Steelers cut Aaron Rodgers", "npr.org", "https://www.npr.org/2026/11/26/nx-s1-6054760/steelers-cut-aaron-rodgers"],
-    ["Heavy · Rodgers pasa waivers", "heavy.com", "https://heavy.com/sports/nfl/green-bay-packers/packers-aaron-rodgers-clears-waivers-free-agent/"],
-    ["ClickOnDetroit · Bears stun Detroit Lions", "clickondetroit.com", "https://www.clickondetroit.com/sports/2026/11/26/bears-stun-detroit-lions-on-thanksgiving-with-last-second-touchdown-to-take-control-of-nfc-north/"],
-    ["WLNS · Lions fall 39-35 to Bears", "wlns.com", "https://www.wlns.com/sports/lions-fall-39-35-to-bears-in-thanksgiving-day-thriller/"],
-    ["CBS Sports · Rams vs. Packers", "cbssports.com", "https://www.cbssports.com/nfl/news/rams-vs-packers-live-updates-score-highlights/live/"],
-    ["El Folio · Champions del 25 de noviembre", "elfolio.es", "https://elfolio.es/resultados-champions-league-25-noviembre-2026/"],
-    ["UEFA · Calendario y resultados 2026/27", "uefa.com", "https://es.uefa.com/uefachampionsleague/news/02a8-21767f6df81a-a97aaf2bf581-1000--champions-league-2026-27-calendario-fechas-horarios-y-re/"],
-    ["Wikipedia · Temporada 2026 de Fórmula 1", "es.wikipedia.org", "https://es.wikipedia.org/wiki/Temporada_2026_de_F%C3%B3rmula_1"],
-    ["Flashscore · F1 confirma Catar y Abu Dabi", "flashscore.com.ar", "https://www.flashscore.com.ar/noticias/automovilismo-formula-1-confirmado-la-formula-1-estara-en-catar-y-abu-dabi/ncnBgMuQ/"],
-    ["ATP Tour · Alcaraz gana las ATP Finals", "atptour.com", "https://www.atptour.com/en/news/alcaraz-zverev-nitto-atp-finals-2026-sunday"],
-    ["365Scores · Copa Davis 2026", "365scores.com", "https://www.365scores.com/es/news/copa-davis-2026-semis-cuando-es-final/"],
-    ["Deseret News · NBA power rankings", "deseret.com", "https://www.deseret.com/sports/2026/11/23/deseret-news-nba-power-rankings-week-5/"],
-    ["Infobae · La FIFA visitará las sedes de 2030", "infobae.com", "https://www.infobae.com/america/agencias/2026/10/27/act-la-fifa-visitara-en-noviembre-y-diciembre-las-sedes-del-mundial-2030/"],
-    ["Canarias en Pleno · FIFA en Gran Canaria", "canariasenpleno.com", "https://www.canariasenpleno.com/fifa-mundial-2030-gran-canaria/"]
-  ];
+// ---------- state ----------
+const KEY = "platoclaro-v1";
+const EXAMPLE = {
+  example: true,
+  profile: { goal: "ganar", sex: "hombre", age: 29, weight: 74, height: 178, act: "1.55" },
+  meals: [
+    { id: 1, type: "Desayuno", text: "60 g de avena con un vaso de leche semidesnatada y un plátano", items: [{ id: "avena", g: 60, src: "g" }, { id: "leche_semi", g: 250, src: "u" }, { id: "platano", g: 120, src: "u" }] },
+    { id: 2, type: "Comida", text: "200 g de arroz con 150 g de pechuga de pollo, verduras y una cucharada de aceite", items: [{ id: "arroz", g: 200, src: "g" }, { id: "pollo", g: 150, src: "g" }, { id: "verduras", g: 150, src: "r" }, { id: "aceite", g: 10, src: "u" }] }
+  ],
+  draft: { text: "Ensalada con atún, tomate, un huevo cocido y pan", items: [{ id: "lechuga", g: 80, src: "r" }, { id: "atun", g: 56, src: "u" }, { id: "tomate", g: 120, src: "u" }, { id: "huevo", g: 60, src: "u" }, { id: "pan", g: 60, src: "r" }], type: "Cena", editing: null },
+  next: 3
+};
+let S;
+try { S = JSON.parse(localStorage.getItem(KEY)); } catch (e) { S = null; }
+if (!S || !S.meals) S = JSON.parse(JSON.stringify(EXAMPLE));
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} };
 
-  /* Featured NFL games */
-  function badge(ab, col) { return '<span class="badge" style="background:' + col + '">' + esc(ab) + "</span>"; }
-  function teamRow(t, pts, won) {
-    var right = pts != null ? '<span class="pts' + (won ? " won" : "") + '">' + pts + "</span>" : "<small>" + (t[2] || "—") + "</small>";
-    return '<div class="team">' + badge(t[0], t[3]) + "<b>" + t[1] + (pts != null ? " <small>" + t[2] + "</small>" : "") + "</b>" + right + "</div>";
+// ---------- maths ----------
+function per100(it) { return it.id && byId[it.id] ? byId[it.id] : (it.est || null); }
+function totals(items) {
+  const t = { kcal: 0, prot: 0, carb: 0, fat: 0, fib: 0 };
+  for (const it of items) { const f = per100(it); if (!f) continue; for (const k in t) t[k] += (f[k] || 0) * it.g / 100; }
+  return t;
+}
+function precision(items) {
+  if (!items.length) return { pct: 0, worst: null };
+  let w = 0, s = 0, worst = null, worstLoss = -1;
+  for (const it of items) {
+    const f = per100(it), kc = f ? Math.max(f.kcal * it.g / 100, 15) : 60;
+    const q = SRC[it.src] ? SRC[it.src][2] : 0.5, base = f ? (it.est ? 0.7 : 1) : 0;
+    const score = Math.min(q, 1) * base;
+    w += kc; s += kc * score;
+    const loss = kc * (1 - score);
+    if (loss > worstLoss) { worstLoss = loss; worst = it; }
   }
-  $("games").innerHTML = GAMES.map(function (g, i) {
-    var local = new Date(g.utc).toLocaleString("es", { weekday: "short", hour: "2-digit", minute: "2-digit" });
-    return '<article class="game" style="animation-delay:' + (0.3 + i * 0.1) + 's">' +
-      '<div class="game-top"><span>' + g.tag + "</span><span>" + g.tv + "</span></div>" +
-      teamRow(g.a, g.sc && g.sc[0], g.sc && g.sc[0] > g.sc[1]) +
-      teamRow(g.h, g.sc && g.sc[1], g.sc && g.sc[1] > g.sc[0]) +
-      (g.sc
-        ? '<div class="clock"><span class="cd">FINAL</span><span class="local">' + g.note + "</span></div>"
-        : '<div class="clock"><span class="cd" data-utc="' + g.utc + '">--</span><span class="local">' + local + " (tu hora)</span></div>") +
-      "</article>";
-  }).join("");
-  function tickClocks() {
-    var now = Date.now();
-    document.querySelectorAll(".cd[data-utc]").forEach(function (el) {
-      var diff = Date.parse(el.getAttribute("data-utc")) - now;
-      if (diff > 0) {
-        var s = Math.floor(diff / 1000), d = Math.floor(s / 86400), h = Math.floor(s % 86400 / 3600), m = Math.floor(s % 3600 / 60);
-        el.textContent = (d ? d + "d " : "") + pad(h) + ":" + pad(m) + ":" + pad(s % 60);
-      } else if (diff > -3.5 * 3600 * 1000) { el.textContent = "● EN JUEGO"; }
-      else { el.textContent = "VER MARCADOR ↓"; }
-    });
+  return { pct: Math.round(s / w * 100), worst: worstLoss > 5 ? worst : null };
+}
+function targets(p) {
+  const w = +p.weight, h = +p.height, a = +p.age;
+  if (!w) return null;
+  let kcal = null, tdee = null;
+  if (h && a && p.sex) {
+    const bmr = 10 * w + 6.25 * h - 5 * a + (p.sex === "hombre" ? 5 : -161);
+    tdee = bmr * (+p.act || 1.2);
+    const f = { perder: 0.8, ganar: 1.1, mantener: 1, rendimiento: 1 }[p.goal] || 1;
+    const floor = p.sex === "hombre" ? 1500 : 1200;
+    kcal = Math.max(tdee * f, floor);
   }
-  tickClocks(); setInterval(tickClocks, 1000);
+  const prot = w * ({ perder: 2, ganar: 1.8, mantener: 1.6, rendimiento: 1.7 }[p.goal] || 1.6);
+  if (!kcal) return { prot, partial: true };
+  let fat = w * ({ perder: 0.8, ganar: 1, mantener: 1, rendimiento: 0.9 }[p.goal] || 1);
+  let carb = (kcal - prot * 4 - fat * 9) / 4;
+  if (p.goal === "rendimiento") { carb = Math.max(carb, w * 5); fat = Math.max((kcal - prot * 4 - carb * 4) / 9, w * 0.6); }
+  return { kcal, tdee, prot, fat, carb: Math.max(carb, 0), fib: kcal / 1000 * 14 };
+}
+const dayItems = () => S.meals.flatMap(m => m.items);
 
-  /* Live scores from data/marcadores.json (written by the automatic updater) */
-  var LEAGUES = [["nfl", "NFL"], ["nba", "NBA"], ["champions", "Champions"], ["laliga", "LaLiga"]];
-  var liveData = null, liveLeague = "nfl";
-  try { var savedL = localStorage.getItem("der-liga"); if (savedL) liveLeague = savedL; } catch (e) {}
-  $("liveTabs").innerHTML = LEAGUES.map(function (l) {
-    return '<button type="button" class="tab" id="liga-' + l[0] + '" data-liga="' + l[0] + '" aria-pressed="' + (l[0] === liveLeague) + '">' + l[1] + "</button>";
-  }).join("");
-  $("liveTabs").addEventListener("click", function (ev) {
-    var b = ev.target.closest(".tab"); if (!b) return;
-    liveLeague = b.getAttribute("data-liga");
-    try { localStorage.setItem("der-liga", liveLeague); } catch (e) {}
-    $("liveTabs").querySelectorAll(".tab").forEach(function (x) { x.setAttribute("aria-pressed", x === b); });
-    renderLive();
-  });
-  function stateText(m) {
-    if (m.estado === "post") return "Final";
-    if (m.estado === "in") return "En juego" + (m.reloj ? " · " + m.reloj : "");
-    return new Date(m.fecha).toLocaleString("es", { weekday: "short", day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" });
-  }
-  function liveTeam(t, showScore) {
-    var won = showScore && t.ganador;
-    return '<div class="team">' + badge(t.abrev, t.color ? "#" + t.color : "#2A3A85") + "<b>" + esc(t.nombre) + "</b>" +
-      (showScore ? '<span class="pts' + (won ? " won" : "") + '">' + esc(t.puntos) + "</span>" : "") + "</div>";
-  }
-  function renderLive() {
-    if (!liveData) return;
-    var liga = liveData.ligas && liveData.ligas[liveLeague];
-    var list = liga && liga.partidos ? liga.partidos : [];
-    if (!list.length) { $("liveGrid").innerHTML = '<div class="empty">No hay partidos programados en esta competición para hoy ni los próximos días.</div>'; return; }
-    $("liveGrid").innerHTML = list.map(function (m, i) {
-      var show = m.estado !== "pre";
-      return '<article class="live-card' + (m.estado === "in" ? " in" : "") + '" style="animation-delay:' + (i * 0.04) + 's">' +
-        '<div class="live-state">' + esc(stateText(m)) + "</div>" +
-        liveTeam(m.visitante, show) + liveTeam(m.local, show) + "</article>";
-    }).join("");
-  }
-  function loadLive() {
-    fetch("data/marcadores.json?t=" + Date.now(), { cache: "no-store" })
-      .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
-      .then(function (d) {
-        liveData = d;
-        $("liveUpdated").textContent = "Última actualización: " + new Date(d.actualizado).toLocaleString("es", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" }) + ".";
-        renderLive();
-      })
-      .catch(function () {
-        $("liveGrid").innerHTML = '<div class="empty">No se pudieron cargar los marcadores. Vuelve a intentarlo en unos minutos.</div>';
-      });
-  }
-  loadLive(); setInterval(loadLive, 5 * 60 * 1000);
-
-  /* Event status chips from the viewer's local date */
-  function today() { var d = new Date(); return d.getFullYear() + "-" + pad(d.getMonth() + 1) + "-" + pad(d.getDate()); }
-  document.querySelectorAll(".status[data-start]").forEach(function (el) {
-    var t = today(), s = el.getAttribute("data-start"), e = el.getAttribute("data-end");
-    if (t > e) { el.textContent = "Terminado"; }
-    else if (t >= s) { el.textContent = "En curso"; el.classList.add("live"); }
-    else { el.textContent = "Próximo"; el.classList.add("next"); }
-  });
-
-  /* NFL standings */
-  var conf = "all";
-  function renderTable() {
-    var rows = TEAMS.filter(function (t) { return conf === "all" || t.c === conf; })
-      .map(function (t) { t.p = (t.w + t.t / 2) / (t.w + t.l + t.t); return t; })
-      .sort(function (a, b) { return b.p - a.p; });
-    $("standings").innerHTML = '<div class="row th"><span></span><span>Equipo</span><span>Balance</span><span>% victorias</span><span style="text-align:right">PCT</span></div>' +
-      rows.map(function (t, i) {
-        return '<div class="row" style="animation-delay:' + (i * 0.05) + 's">' + badge(t.ab, t.col) + "<b>" + t.n + '</b><span>' + t.w + "-" + t.l + (t.t ? "-" + t.t : "") + '</span><span class="meter"><i style="--w:' + (t.p * 100).toFixed(1) + '%"></i></span><span class="pct">.' + Math.round(t.p * 1000).toString().padStart(3, "0") + "</span></div>";
-      }).join("");
-  }
-  document.querySelectorAll(".tab.conf").forEach(function (b) {
-    b.addEventListener("click", function () {
-      conf = b.getAttribute("data-conf");
-      document.querySelectorAll(".tab.conf").forEach(function (x) { x.setAttribute("aria-pressed", x === b); });
-      renderTable();
-    });
-  });
-  renderTable();
-
-  /* NBA bars */
-  $("nbaBars").innerHTML = NBA.map(function (t) {
-    var p = t[1] / (t[1] + t[2]);
-    return "<div><span>" + t[0] + '</span><span class="meter"><i style="--w:' + (p * 100).toFixed(1) + '%;background:linear-gradient(90deg,#FF7A2F,#FFD400)"></i></span><span>' + t[1] + "-" + t[2] + "</span></div>";
-  }).join("");
-
-  /* Sources */
-  $("sources").innerHTML = SOURCES.map(function (s) { return '<li><a href="' + s[2] + '" target="_blank" rel="noopener">' + s[0] + "<small>" + s[1] + "</small></a></li>"; }).join("");
-
-  /* Count-up numbers when scrolled into view */
-  function countUp(el) {
-    var target = +el.getAttribute("data-count"), suf = el.getAttribute("data-suffix") || "", t0 = performance.now();
-    (function step(now) {
-      var p = Math.min(1, (now - t0) / 1400);
-      el.textContent = Math.round(target * (1 - Math.pow(1 - p, 3))) + suf;
-      if (p < 1) requestAnimationFrame(step);
-    })(t0);
-  }
-  if (!reduce && "IntersectionObserver" in window) {
-    var io = new IntersectionObserver(function (es) {
-      es.forEach(function (e) { if (e.isIntersecting) { countUp(e.target); io.unobserve(e.target); } });
-    }, { threshold: 0.4 });
-    document.querySelectorAll("[data-count]").forEach(function (el) { io.observe(el); });
-  }
-
-  /* Hero canvas: turf, yard lines and a ball in flight */
-  var fc = $("field"), fx = fc.getContext("2d"), W = 0, H = 0, dpr = Math.min(2, window.devicePixelRatio || 1);
-  function sizeField() { var r = fc.getBoundingClientRect(); W = r.width; H = r.height; fc.width = W * dpr; fc.height = H * dpr; fx.setTransform(dpr, 0, 0, dpr, 0, 0); }
-  function drawField(t) {
-    var g = fx.createLinearGradient(0, 0, 0, H); g.addColorStop(0, "#0A7A3E"); g.addColorStop(1, "#13B04F");
-    fx.fillStyle = g; fx.fillRect(0, 0, W, H);
-    var step = Math.max(60, W / 12);
-    for (var i = 0; i * step < W + step; i++) {
-      fx.fillStyle = i % 2 ? "rgba(255,255,255,.035)" : "rgba(0,0,0,.05)";
-      fx.fillRect(i * step, 0, step, H);
-      fx.strokeStyle = "rgba(255,255,255,.28)"; fx.lineWidth = 2;
-      fx.beginPath(); fx.moveTo(i * step, 0); fx.lineTo(i * step, H); fx.stroke();
-      var yard = [10, 20, 30, 40, 50, 40, 30, 20, 10][i % 9];
-      fx.fillStyle = "rgba(255,255,255,.22)"; fx.font = "italic 900 " + Math.round(step * .36) + "px Archivo, Impact, sans-serif"; fx.textAlign = "center";
-      fx.fillText(yard, i * step, H - 24);
-      for (var k = 1; k < 5; k++) { var x = i * step + k * step / 5; fx.fillRect(x - 1, H * .32, 2, 8); fx.fillRect(x - 1, H * .62, 2, 8); }
+// ---------- local parser (works without AI) ----------
+const NUMW = { un: 1, una: 1, uno: 1, dos: 2, tres: 3, cuatro: 4, cinco: 5, seis: 6, medio: 0.5, media: 0.5 };
+const MEAS = [["cucharadita", 5], ["cucharada", 12], ["vaso", 250], ["taza", 200], ["puñado", 30], ["punado", 30], ["loncha", 15], ["rebanada", 30], ["lata", 0], ["plato", 0], ["racion", 0], ["copa", 150]];
+function parseLocal(text) {
+  const segs = norm(text).replace(/\b(con|y|mas|de postre|acompanado de|junto a|ademas)\b/g, ",").split(/[,;+\n]/).map(s => s.trim()).filter(s => s.length > 1);
+  const out = [];
+  for (const seg of segs) {
+    const padded = " " + seg + " ";
+    let hit = null, best = 1e9;
+    for (const [a, food] of ALIASES) {
+      let pos = padded.indexOf(" " + a + " ");
+      if (pos < 0) pos = padded.indexOf(" " + a + "s ");
+      if (pos >= 0 && pos < best) { best = pos; hit = food; }
     }
-    if (reduce) return;
-    var p = (t % 3600) / 3600, x0 = W * .35, x1 = W * 1.05, peak = H * .12;
-    for (var j = 12; j >= 0; j--) {
-      var q = Math.max(0, p - j * .012), bx = x0 + (x1 - x0) * q, by = H * .85 - Math.sin(q * Math.PI) * (H * .85 - peak);
-      if (j) { fx.fillStyle = "rgba(255,212,0," + (0.35 - j * 0.025) + ")"; fx.beginPath(); fx.arc(bx, by, 6 - j * .3, 0, 7); fx.fill(); }
-      else {
-        fx.save(); fx.translate(bx, by); fx.rotate(-0.9 + q * 1.8 + t / 120);
-        fx.fillStyle = "#8B4513"; fx.beginPath(); fx.ellipse(0, 0, 18, 11, 0, 0, 7); fx.fill();
-        fx.strokeStyle = "#fff"; fx.lineWidth = 2; fx.beginPath(); fx.moveTo(-6, 0); fx.lineTo(6, 0); fx.stroke();
-        for (var s = -4; s <= 4; s += 4) { fx.beginPath(); fx.moveTo(s, -3); fx.lineTo(s, 3); fx.stroke(); }
-        fx.restore();
-      }
+    const f = hit;
+    let g = null, src = "r";
+    const m = seg.match(/(\d+(?:[.,]\d+)?)\s*(kg|kilos?|g|gr|grs|gramos?|ml|cl|l|litros?)\b/);
+    const cm = seg.match(/^(\d+(?:[.,]\d+)?|un|una|uno|dos|tres|cuatro|cinco|seis|medio|media)\b/);
+    const count = cm ? (NUMW[cm[1]] || parseFloat(cm[1].replace(",", "."))) : 1;
+    if (m) {
+      const n = parseFloat(m[1].replace(",", ".")), u = m[2];
+      g = /^k/.test(u) ? n * 1000 : /^l|litro/.test(u) ? n * 1000 : u === "cl" ? n * 10 : n; src = "g";
+    } else {
+      const ms = MEAS.find(([w]) => seg.includes(w));
+      if (ms && ms[1]) { g = count * ms[1]; src = "u"; }
+      else if (f && f.unit && cm) { g = count * f.u; src = "u"; }
+      else if (f) { g = (cm ? count : 1) * f.u; src = f.unit && cm ? "u" : "r"; }
     }
+    if (f) out.push({ id: f.id, g: r0(g || f.u), src });
+    else out.push({ id: null, name: seg, g: r0(g || 100), src: "no" });
   }
-  function loopField(t) { drawField(t); if (!reduce) requestAnimationFrame(loopField); }
-  sizeField(); window.addEventListener("resize", sizeField);
-  requestAnimationFrame(loopField);
-})();
+  return out;
+}
+
+// ---------- AI (only where the page can ask Claude) ----------
+let ai = null, aiRun = 0;
+const catalog = DB.map(f => f.id + ": " + f.name).join("\n");
+async function parseAI(text) {
+  const prompt = "Eres un nutricionista. Convierte la descripción de un plato en una lista de ingredientes con gramos.\n" +
+    "Catálogo de alimentos (id: nombre, valores por 100 g):\n" + catalog + "\n\n" +
+    "Reglas: usa el id del catálogo cuando el ingrediente encaje (los cocinados frente a crudos importan). Si un ingrediente no está, pon id null y da sus valores medios por 100 g en est. " +
+    "Si el texto da gramos o mililitros, úsalos y pon exacto true. Si da unidades (2 huevos, una lata), conviértelas a gramos y pon exacto false, unidades true. Si no da cantidad, estima una ración normal de adulto en España y pon exacto false, unidades false. " +
+    "Separa los platos compuestos (por ejemplo, lentejas con chorizo) en sus ingredientes cuando sea razonable, e incluye el aceite de cocinado solo si el texto lo sugiere (frito, salteado, aliñado).\n" +
+    "Responde solo JSON: {\"items\":[{\"id\":\"pollo\"|null,\"nombre\":\"...\",\"gramos\":150,\"exacto\":true,\"unidades\":false,\"est\":{\"kcal\":0,\"prot\":0,\"carb\":0,\"fat\":0,\"fib\":0}|null}]}\n\nPlato: " + text;
+  const res = await ai.json(prompt, { modelTier: "default" });
+  const list = (res && res.items) || [];
+  return list.filter(x => x && +x.gramos > 0).map(x => {
+    const g = r0(+x.gramos), src = x.exacto ? "g" : x.unidades ? "u" : "r";
+    if (x.id && byId[x.id]) return { id: x.id, g, src };
+    const e = x.est || {};
+    if (+e.kcal >= 0 && e.kcal !== undefined) return { id: null, name: String(x.nombre || "Ingrediente").slice(0, 60), g, src, est: { kcal: +e.kcal || 0, prot: +e.prot || 0, carb: +e.carb || 0, fat: +e.fat || 0, fib: +e.fib || 0 } };
+    return { id: null, name: String(x.nombre || "Ingrediente").slice(0, 60), g, src: "no" };
+  });
+}
+
+// ---------- plate picture ----------
+const svg = $("plateSvg");
+function cssVar(n) { return getComputedStyle(document.documentElement).getPropertyValue(n).trim(); }
+function drawPlate() {
+  const W = svg.clientWidth, H = svg.clientHeight; if (!W || !H) return;
+  const t = totals(S.draft.items), cx = W / 2, cy = H / 2, R = Math.min(W, H) / 2 - 8;
+  const parts = [["prot", t.prot * 4], ["carb", t.carb * 4], ["fat", t.fat * 9]];
+  const sum = parts.reduce((a, p) => a + p[1], 0);
+  const rr = R * 0.66, circ = 2 * Math.PI * rr, sw = R * 0.26;
+  let off = 0, rings = "";
+  for (const [k, v] of parts) {
+    const len = sum ? v / sum * circ : 0;
+    rings += `<circle class="plate-ring" cx="${cx}" cy="${cy}" r="${rr}" fill="none" stroke="var(--${k})" stroke-width="${sw}" stroke-dasharray="${len} ${circ - len}" stroke-dashoffset="${-off}" transform="rotate(-90 ${cx} ${cy})"></circle>`;
+    off += len;
+  }
+  if (!sum) rings = `<circle cx="${cx}" cy="${cy}" r="${rr}" fill="none" stroke="var(--line)" stroke-width="${sw}" stroke-dasharray="6 10"></circle>`;
+  const fs = Math.max(30, R * 0.34);
+  svg.innerHTML = `<defs><radialGradient id="pg" cx="38%" cy="32%" r="80%"><stop offset="0" stop-color="var(--rim)"></stop><stop offset="1" stop-color="var(--plate)"></stop></radialGradient></defs>
+    <ellipse cx="${cx + R * 0.04}" cy="${cy + R * 0.06}" rx="${R}" ry="${R}" fill="var(--line)" opacity=".55"></ellipse>
+    <circle cx="${cx}" cy="${cy}" r="${R}" fill="url(#pg)" stroke="var(--line)"></circle>
+    <circle cx="${cx}" cy="${cy}" r="${R * 0.86}" fill="var(--plate)" stroke="var(--line)" opacity=".9"></circle>
+    ${rings}
+    <circle cx="${cx}" cy="${cy}" r="${rr - sw / 2 - 2}" fill="var(--bg)"></circle>
+    <text x="${cx}" y="${cy + fs * 0.12}" text-anchor="middle" font-size="${fs}" font-weight="800" fill="var(--ink)">${r0(t.kcal)}</text>
+    <text x="${cx}" y="${cy + fs * 0.12 + 22}" text-anchor="middle" font-size="15" fill="var(--soft)">kcal en este plato</text>`;
+}
+const plateRO = new ResizeObserver(drawPlate);
+plateRO.observe(svg);
+
+// ---------- rendering ----------
+function itemName(it) { return it.id ? byId[it.id].name : it.name; }
+function itemLine(it) {
+  const f = per100(it);
+  if (!f) return `<em class="bad">No lo conozco.</em> Bórralo con × y añádelo abajo con otro nombre.`;
+  const tag = it.src === "g" ? "" : it.src === "u" ? " · <em>calculado por unidades</em>" : " · <em>aproximado</em>";
+  return `${r0(f.kcal * it.g / 100)} kcal${it.est ? " · estimado por IA" : ""}${tag}`;
+}
+function renderItems() {
+  const items = S.draft.items;
+  $("items").innerHTML = items.length ? items.map((it, i) => `<div class="it${per100(it) ? "" : " no"}"><div><b>${esc(itemName(it))}</b><small>${itemLine(it)}</small></div>
+      <div class="step"><button type="button" data-step="${i}" data-d="-1" aria-label="Menos gramos">−</button><input type="number" min="0" inputmode="decimal" id="g-${i}" data-i="${i}" value="${it.g}" aria-label="Gramos de ${esc(itemName(it))}"><span>g</span><button type="button" data-step="${i}" data-d="1" aria-label="Más gramos">+</button></div>
+      <button class="x" type="button" data-del="${i}" aria-label="Quitar ${esc(itemName(it))}">×</button></div>`).join("")
+    : `<div class="empty">Aquí aparecerán los ingredientes cuando pulses «Calcular plato».</div>`;
+}
+function renderPicture() {
+  const t = totals(S.draft.items), sum = t.prot * 4 + t.carb * 4 + t.fat * 9 || 1;
+  const cell = (k, n, label) => `<div class="m" style="--c:var(--${k})"><strong>${r0(n)} g</strong><span>${label}${k !== "fib" ? " · " + r0((k === "fat" ? 9 : 4) * n / sum * 100) + "%" : ""}</span></div>`;
+  $("macros").innerHTML = cell("prot", t.prot, "Proteína") + cell("carb", t.carb, "Carbohidratos") + cell("fat", t.fat, "Grasa") + cell("fib", t.fib, "Fibra");
+  const p = precision(S.draft.items);
+  $("precNum").textContent = p.pct + "%";
+  $("precBar").style.width = p.pct + "%";
+  let tip = !S.draft.items.length ? "Aparecerá al calcular un plato." : p.pct >= 90 ? "Muy preciso. Para más exactitud, pesa los alimentos en crudo o cocinados como indica cada uno." : p.worst ? `Para afinar, indica los gramos de «${itemName(p.worst)}».` : "Indica los gramos de cada ingrediente para afinar.";
+  if (!targets(S.profile) && S.draft.items.length) tip += " Añade tu peso abajo para saber si el plato encaja con tu objetivo.";
+  $("precTip").textContent = tip;
+  const tg = targets(S.profile);
+  $("cover").textContent = tg && S.draft.items.length ? `Este plato cubre el ${r0(t.prot / tg.prot * 100)}% de tu proteína del día${tg.kcal ? " y el " + r0(t.kcal / tg.kcal * 100) + "% de tus calorías" : ""}.` : "";
+  drawPlate();
+}
+function renderProfile() {
+  const p = S.profile;
+  for (const k of ["goal", "sex", "age", "weight", "height", "act"]) if ($(k) !== document.activeElement) $(k).value = p[k] ?? "";
+  const tg = targets(p);
+  $("need").innerHTML = !tg ? "Pon al menos tu <b>peso</b> para calcular cuánta proteína necesitas; con sexo, edad y altura calculo también las calorías."
+    : tg.partial ? `Necesitas unos <b>${r0(tg.prot)} g de proteína</b> al día. Añade sexo, edad y altura para calcular las calorías.`
+    : `Gastas unas <b>${r0(tg.tdee)} kcal</b> al día. Para tu objetivo: <b>${r0(tg.kcal)} kcal</b>, ${r0(tg.prot)} g de proteína, ${r0(tg.carb)} g de carbohidratos y ${r0(tg.fat)} g de grasa.`;
+}
+function renderDay() {
+  const t = totals(dayItems()), tg = targets(S.profile);
+  const rows = [["kcal", "Calorías", "kcal", "var(--ink)"], ["prot", "Proteína", "g", "var(--prot)"], ["carb", "Carbohidratos", "g", "var(--carb)"], ["fat", "Grasa", "g", "var(--fat)"], ["fib", "Fibra", "g", "var(--fib)"]];
+  $("goals").innerHTML = rows.map(([k, label, u, c]) => {
+    const goal = tg && tg[k], max = goal ? Math.max(goal * 1.25, t[k]) : Math.max(t[k], 1);
+    return `<div class="goal" style="--c:${c}"><b>${label}</b><div class="track"><i style="width:${Math.min(100, t[k] / max * 100)}%"></i>${goal ? `<u style="left:${goal / max * 100}%" title="Objetivo"></u>` : ""}</div><span>${r0(t[k])}${goal ? " / " + r0(goal) : ""} ${u}</span></div>`;
+  }).join("") + `<p class="note">${tg && !tg.partial ? "La raya negra marca tu objetivo del día." : "Completa tus datos para ver tu objetivo en cada barra."}</p>`;
+  $("meals").innerHTML = S.meals.length ? S.meals.map(m => {
+    const mt = totals(m.items);
+    return `<div class="meal${S.draft.editing === m.id ? " on" : ""}"><div><b>${esc(m.type)}</b><p>${esc(m.text || m.items.map(itemName).join(", "))}</p></div><div class="k">${r0(mt.kcal)} kcal<p>P ${r0(mt.prot)} · C ${r0(mt.carb)} · G ${r0(mt.fat)}</p></div>
+      <div class="row"><button type="button" data-edit="${m.id}">Editar</button><button type="button" data-rm="${m.id}">Quitar</button></div></div>`;
+  }).join("") : `<div class="empty">Aún no has guardado comidas hoy. Calcula un plato y pulsa «Guardar en mi día».</div>`;
+}
+
+// ---------- advice: what is left today and how to split it ----------
+const MAIN = [["Desayuno", 25, "el desayuno"], ["Comida", 35, "la comida"], ["Merienda", 12, "la merienda"], ["Cena", 28, "la cena"]];
+const POOL = {
+  Desayuno: { veg: ["platano", "kiwi", "fresas", "manzana"], prot: ["skyr", "huevo", "pavo_fiambre", "queso_fresco"], carb: ["avena", "pan_int"], fat: ["crema_cac", "almendras", "aceite"] },
+  Comida: { veg: ["verduras", "brocoli", "judias_verdes", "lechuga", "espinacas"], prot: ["pollo", "ternera", "salmon", "pavo", "merluza"], carb: ["arroz", "pasta", "patata", "quinoa", "garbanzos"], fat: ["aceite"] },
+  Merienda: { veg: ["manzana", "kiwi", "pera", "naranja"], prot: ["skyr", "queso_fresco", "pavo_fiambre", "yogur"], carb: ["pan_int", "avena"], fat: ["almendras", "nueces"] },
+  Cena: { veg: ["esparragos", "calabacin", "espinacas", "brocoli", "verduras"], prot: ["merluza", "huevo", "pollo", "salmon", "tofu"], carb: ["patata", "boniato", "pan_int", "arroz"], fat: ["aceite"] }
+};
+const LIMIT = { avena: [30, 100], pan_int: [30, 120], arroz: [60, 350], pasta: [60, 350], patata: [100, 450], boniato: [100, 350], quinoa: [60, 250], garbanzos: [80, 300], huevo: [60, 180], pavo_fiambre: [30, 90], skyr: [125, 250], yogur: [125, 250], queso_fresco: [50, 150], aceite: [5, 15], almendras: [10, 40], nueces: [10, 40], crema_cac: [10, 30], aguacate: [40, 100] };
+const plural = (w, n) => n === 1 ? w : /[aeiouáéó]$/.test(w) ? w + "s" : w + "es";
+function amount(id, g) {
+  const f = byId[id], name = f.name.toLowerCase();
+  if (f.unit && g % f.u === 0 && g / f.u <= 6) {
+    const n = g / f.u;
+    if (norm(f.name).startsWith(norm(f.unit))) return `${n} ${plural(f.unit, n)} (${g} g)`;
+    if (["rebanada", "loncha", "cucharada"].includes(f.unit)) return `${n} ${plural(f.unit, n)} de ${name} (${g} g)`;
+  }
+  return `${g} g de ${name}`;
+}
+function buildMeal(type, t, used, eaten) {
+  const P = POOL[type], items = [], alts = {}, altIds = new Set();
+  const pick = ids => ids.find(id => !used.has(id) && !eaten.has(id)) || ids.find(id => !used.has(id)) || ids[0];
+  const now = () => totals(items);
+  const fit = (id, need, key) => {
+    const f = byId[id], [mn, mx] = LIMIT[id] || [50, 250];
+    let g = need / f[key] * 100;
+    if (g < mn * 0.6) return 0;
+    g = Math.min(Math.max(g, mn), mx);
+    const step = f.unit && LIMIT[id] && mn === f.u ? f.u : g >= 100 ? 25 : 5;
+    return Math.max(mn, Math.round(g / step) * step);
+  };
+  const add = (id, g, key) => { if (!g) return; items.push({ id, g }); used.add(id); if (key) { const alt = P[key].find(x => x !== id && !used.has(x)); if (alt) { const need = byId[id][key] * g / 100, ag = fit(alt, need, key); if (ag && byId[alt][key] * ag / 100 >= need * 0.8) { alts[id] = amount(alt, ag); altIds.add(alt); } } } };
+  const v = pick(P.veg), vf = byId[v];
+  add(v, type === "Comida" || type === "Cena" ? Math.min(300, Math.max(150, Math.round(t.fib * 0.6 / vf.fib * 100 / 25) * 25)) : vf.u);
+  const p = pick(P.prot); add(p, fit(p, t.prot - now().prot, "prot"), "prot");
+  const c = pick(P.carb); add(c, fit(c, t.carb - now().carb, "carb"), "carb");
+  const c2 = P.carb.find(x => !used.has(x) && x !== c && !altIds.has(x));
+  if (c2 && t.carb - now().carb > 25) add(c2, fit(c2, t.carb - now().carb, "carb"));
+  if (t.carb - now().carb > 20) { const d = ["platano", "naranja", "manzana"].find(x => !used.has(x)); if (d) add(d, byId[d].u); }
+  const fa = pick(P.fat); add(fa, fit(fa, t.fat - now().fat, "fat"));
+  if (t.fat - now().fat > 8) { const n2 = ["almendras", "nueces", "aguacate"].find(x => !used.has(x)); if (n2) add(n2, fit(n2, t.fat - now().fat, "fat")); }
+  return { items, alts, sum: now() };
+}
+function plateTips() {
+  const tips = [], plate = totals(S.draft.items), sum = plate.prot * 4 + plate.carb * 4 + plate.fat * 9;
+  if (sum) {
+    const pp = plate.prot * 4 / sum, pf = plate.fat * 9 / sum;
+    if (pp < 0.2) tips.push({ c: "var(--prot)", t: "Plato bajo en proteína", p: `Solo el ${r0(pp * 100)}% de sus calorías vienen de proteína. Añade 150 g de pechuga de pollo, una lata de atún o 2 huevos.` });
+    if (pf > 0.45) tips.push({ c: "var(--fat)", t: "Mucha grasa", p: `El ${r0(pf * 100)}% de las calorías son grasa. Revisa el aceite, el queso y las salsas.` });
+    if (plate.fib < 5 && S.draft.items.length) tips.push({ c: "var(--fib)", t: "Le falta verdura", p: "Medio plato de verdura o ensalada da fibra y sacia con pocas calorías." });
+  }
+  tips.push({ c: "var(--ink)", t: "Completa tus datos", p: "Con tu peso, altura, edad, sexo y actividad te diré qué comidas te faltan, cuánto te queda de cada cosa y qué comer en cada una." });
+  return tips;
+}
+function joinY(a) { return a.length < 2 ? a.join("") : a.slice(0, -1).join(", ") + " y " + a[a.length - 1]; }
+function planHTML() {
+  const tg = targets(S.profile);
+  if (!tg || tg.partial) return { html: "", tips: plateTips() };
+  const day = totals(dayItems()), keys = ["kcal", "prot", "carb", "fat", "fib"];
+  const rem = Object.fromEntries(keys.map(k => [k, tg[k] - day[k]]));
+  const done = new Set(S.meals.map(m => m.type));
+  let missing = MAIN.filter(m => !done.has(m[0]));
+  const eaten = new Set(dayItems().map(i => i.id).filter(Boolean)), used = new Set();
+  const tips = [];
+  let head, sub;
+  const left = [`${r0(Math.max(rem.kcal, 0))} kcal`, `${r0(Math.max(rem.prot, 0))} g de proteína`, `${r0(Math.max(rem.carb, 0))} g de carbohidratos`, `${r0(Math.max(rem.fat, 0))} g de grasa`, `${r0(Math.max(rem.fib, 0))} g de fibra`];
+  if (missing.length) {
+    head = `Te ${missing.length > 1 ? "faltan" : "falta"} ${joinY(missing.map(m => m[2]))}`;
+    sub = rem.kcal > 100 ? `y te quedan ${joinY(left)}.` : (rem.kcal < 0 ? `pero ya te has pasado unas ${r0(-rem.kcal)} kcal de tu objetivo. Si aún vas a comer, haz ` : `pero ya casi has llegado a tus calorías (te quedan ${r0(rem.kcal)} kcal). Haz `) + `${missing.length > 1 ? "comidas ligeras" : missing[0][2] + " ligera"}, con proteína y verdura.`;
+  } else if (rem.kcal > 200) {
+    head = "Ya has hecho todas las comidas"; sub = `pero te quedan ${joinY(left)}. Puedes añadir un tentempié.`;
+    missing = [["Merienda", 1, "un tentempié", "Tentempié"]];
+  } else {
+    head = rem.kcal < -150 ? `Hoy te has pasado unas ${r0(-rem.kcal)} kcal` : "Has completado tu día";
+    sub = rem.kcal < -150 ? (S.profile.goal === "perder" ? "No pasa nada por un día. Mañana recorta primero aceite, salsas, bebidas con azúcar y picoteo." : "No pasa nada por un día; si se repite, reduce un poco el pan, la pasta o el aceite.") : "Tus comidas encajan con tu objetivo. Mantén las raciones y bebe agua.";
+    missing = [];
+  }
+  let extraNote = "";
+  if (missing.length && rem.kcal > 0) {
+    let n = 0;
+    while (n < 2 && Math.max(...missing.map(m => m[1])) / missing.reduce((a, m) => a + m[1], 0) * rem.kcal > 950) { n++; missing = missing.concat([["Merienda", 14, "un tentempié", n === 1 ? "Tentempié extra" : "Segundo tentempié"]]); }
+    if (n) extraNote = `<p class="lead">Es mucho para ${missing.length - n > 1 ? "esas comidas" : "una sola comida"}, así que te propongo ${n > 1 ? "dos tentempiés" : "un tentempié"} más.</p>`;
+  }
+  const shareSum = missing.reduce((a, m) => a + m[1], 0);
+  const light = rem.kcal <= 100;
+  const plan = missing.map(m => {
+    const s = m[1] / shareSum;
+    const t = light ? { kcal: 0, prot: m[0] === "Merienda" || m[0] === "Desayuno" ? 10 : 25, carb: 0, fat: 3, fib: 4 } : Object.fromEntries(keys.map(k => [k, Math.max(rem[k], 0) * s]));
+    if (!light) t.kcal = Math.max(rem.kcal, 0) * s;
+    return { m, t, meal: buildMeal(m[0], t, used, eaten) };
+  });
+  const split = plan.length > 1 && !light ? `<p class="lead">Te aconsejo repartirlo así: ${joinY(plan.map(x => `${esc(x.m[3] || x.m[0]).toLowerCase()}, unas <b>${r0(x.t.kcal)} kcal</b> y ${r0(x.t.prot)} g de proteína`))}.</p>` : "";
+  const cards = plan.map(({ m, t, meal }) => `<article class="pm"><h3>${esc(m[3] || m[0])}${light ? " ligera" : ` · unas ${r0(t.kcal)} kcal`}</h3>
+    ${light ? "" : `<p class="note">Le toca: ${r0(t.prot)} g de proteína, ${r0(t.carb)} g de carbohidratos, ${r0(t.fat)} g de grasa y ${r0(t.fib)} g de fibra.</p>`}
+    <p style="margin-top:8px"><b>Por ejemplo:</b></p>
+    <ul>${meal.items.map(i => `<li>${esc(amount(i.id, i.g))}${meal.alts[i.id] ? ` <span class="note">o ${esc(meal.alts[i.id])}</span>` : ""}</li>`).join("")}</ul>
+    ${meal.sum.kcal < t.kcal * 0.85 && !light ? `<p class="note" style="margin-top:8px">Se queda algo corto: aumenta un poco las raciones para llegar a las ${r0(t.kcal)} kcal.</p>` : ""}<p class="sum">Con esto sumas ${r0(meal.sum.kcal)} kcal · ${r0(meal.sum.prot)} g proteína · ${r0(meal.sum.carb)} g carbohidratos · ${r0(meal.sum.fat)} g grasa · ${r0(meal.sum.fib)} g fibra</p></article>`).join("");
+  const dt = S.draft.type, draftOpen = S.draft.items.length && !S.draft.editing;
+  if (draftOpen && missing.some(m => m[0] === dt)) tips.push({ c: "var(--btn)", t: `Tu plato de ${dt.toLowerCase()} aún no cuenta`, p: `Lo que tienes arriba (${r0(totals(S.draft.items).kcal)} kcal) no está guardado. Pulsa «Guardar en mi día» y recalculo el reparto.` });
+  if (S.profile.goal === "rendimiento") tips.push({ c: "var(--carb)", t: "Antes y después de entrenar", p: "Come carbohidratos 2-3 horas antes (arroz, pan, fruta) y, al acabar, unos 20-30 g de proteína con algo de carbohidrato." });
+  if (rem.prot < -0.25 * tg.prot) tips.push({ c: "var(--prot)", t: "Vas sobrado de proteína", p: "No hace falta más hoy: en lo que te queda, prioriza verdura y carbohidrato." });
+  const html = `<div class="plan"><h3 class="big">${esc(head)}</h3><p class="lead">${esc(sub)}</p>${split}${extraNote}${cards ? `<div class="pms">${cards}</div><p class="note">Pesos de arroz, pasta, patata y legumbres ya cocinados. Son ejemplos: puedes cambiar un alimento por la alternativa que aparece al lado.</p>` : ""}</div>`;
+  return { html, tips };
+}
+function renderTips() {
+  const r = planHTML();
+  $("plan").innerHTML = r.html;
+  $("tips").innerHTML = r.tips.map(x => `<div class="tip" style="--c:${x.c}"><h3>${esc(x.t)}</h3><p>${esc(x.p)}</p></div>`).join("");
+  const tg = targets(S.profile);
+  $("tipsNote").textContent = tg && !tg.partial ? "Calculado con las comidas que has guardado hoy y tus datos." : "Calculados con el plato actual. Completa tus datos para saber qué te falta en el día.";
+}
+function renderAll() { renderItems(); renderPicture(); renderProfile(); renderDay(); renderTips(); $("plateText").value = S.draft.text || ""; $("mealType").value = S.draft.type || "Comida"; $("sampleNote").hidden = !S.example; }
+function changed() { if (S.example) { S.example = false; } save(); renderPicture(); renderDay(); renderTips(); $("sampleNote").hidden = !S.example; }
+
+// ---------- events ----------
+$("foods").innerHTML = DB.map(f => `<option value="${esc(f.name)}"></option>`).join("");
+$("analyze").addEventListener("click", async () => {
+  const text = $("plateText").value.trim();
+  if (!text) { $("status").textContent = "Escribe primero qué lleva tu plato."; return; }
+  S.draft.text = text;
+  // 1) resultado inmediato con la tabla de alimentos
+  const local = parseLocal(text);
+  S.draft.items = local; renderItems(); changed();
+  const unknown = local.filter(i => i.src === "no").length;
+  $("status").textContent = unknown ? "Hecho. Hay " + unknown + " ingrediente(s) que no reconozco: bórralos o añádelos abajo con otro nombre." : "Hecho. Mira abajo cada ingrediente y cambia los gramos si los sabes.";
+  if (!ai) return;
+  // 2) la IA lo afina si responde a tiempo
+  const run = ++aiRun;
+  $("status").textContent += " La IA lo está revisando…";
+  try {
+    const items = await Promise.race([parseAI(text), new Promise((_, no) => setTimeout(() => no({ code: "timeout" }), 30000))]);
+    if (run !== aiRun || S.draft.text !== text) return;
+    if (items && items.length) { S.draft.items = items; renderItems(); changed(); $("status").textContent = "Revisado por la IA. Cambia los gramos si los sabes."; }
+  } catch (e) {
+    if (run === aiRun) $("status").textContent = $("status").textContent.replace(" La IA lo está revisando…", "");
+  }
+});
+$("items").addEventListener("input", e => {
+  const i = e.target.dataset.i; if (i === undefined) return;
+  const v = parseFloat(e.target.value); if (!(v >= 0)) return;
+  S.draft.items[i].g = v; S.draft.items[i].src = "g";
+  aiRun++;
+  e.target.closest(".it").querySelector("small").innerHTML = itemLine(S.draft.items[i]);
+  changed();
+});
+$("items").addEventListener("click", e => {
+  const st = e.target.closest("[data-step]");
+  if (st) {
+    const it = S.draft.items[+st.dataset.step], stepG = it.g >= 100 ? 25 : 10;
+    it.g = Math.max(0, Math.round((it.g + stepG * +st.dataset.d) / stepG) * stepG); it.src = "g"; aiRun++;
+    const row = st.closest(".it"); row.querySelector("input").value = it.g; row.querySelector("small").innerHTML = itemLine(it);
+    changed(); return;
+  }
+  const d = e.target.closest("[data-del]"); if (!d) return;
+  aiRun++; S.draft.items.splice(+d.dataset.del, 1); renderItems(); changed();
+});
+$("addBtn").addEventListener("click", () => {
+  const name = norm($("addName").value), g = parseFloat($("addG").value);
+  if (!name) return;
+  const f = byName[name] || (ALIASES.find(([a]) => a === name) || [])[1] || (ALIASES.find(([a]) => name.includes(a)) || [])[1];
+  if (!f) { $("status").textContent = "No encuentro ese alimento en la lista. Elige uno de las sugerencias."; return; }
+  aiRun++; S.draft.items.push({ id: f.id, g: g > 0 ? g : f.u, src: g > 0 ? "g" : f.unit ? "u" : "r" });
+  $("addName").value = ""; $("addG").value = ""; $("status").textContent = "";
+  renderItems(); changed();
+});
+$("clearPlate").addEventListener("click", () => { aiRun++; S.draft = { text: "", items: [], type: $("mealType").value, editing: null }; $("plateText").value = ""; $("status").textContent = ""; renderItems(); changed(); renderDay(); });
+$("plateText").addEventListener("input", e => { S.draft.text = e.target.value; save(); });
+$("mealType").addEventListener("change", e => { S.draft.type = e.target.value; save(); });
+$("saveMeal").addEventListener("click", () => {
+  if (!S.draft.items.length) { $("status").textContent = "El plato está vacío."; return; }
+  const meal = { id: S.draft.editing || S.next++, type: $("mealType").value, text: S.draft.text, items: S.draft.items };
+  const i = S.meals.findIndex(m => m.id === meal.id);
+  if (i >= 0) S.meals[i] = meal; else S.meals.push(meal);
+  S.draft = { text: "", items: [], type: "Cena", editing: null };
+  $("status").textContent = `Guardado en tu día como ${meal.type.toLowerCase()}.`;
+  renderAll(); changed();
+});
+$("meals").addEventListener("click", e => {
+  const ed = e.target.closest("[data-edit]"), rm = e.target.closest("[data-rm]");
+  if (ed) { const m = S.meals.find(x => x.id === +ed.dataset.edit); S.draft = { text: m.text, items: JSON.parse(JSON.stringify(m.items)), type: m.type, editing: m.id }; renderAll(); changed(); $("plateText").focus(); }
+  if (rm) { S.meals = S.meals.filter(x => x.id !== +rm.dataset.rm); if (S.draft.editing === +rm.dataset.rm) S.draft.editing = null; changed(); }
+});
+for (const k of ["goal", "sex", "age", "weight", "height", "act"]) $(k).addEventListener("input", e => { S.profile[k] = e.target.value; renderProfile(); changed(); });
+let resetArmed = false;
+$("reset").addEventListener("click", () => {
+  if (!resetArmed) { resetArmed = true; $("reset").textContent = "Pulsa otra vez para borrar"; setTimeout(() => { resetArmed = false; $("reset").textContent = "Empezar de cero"; }, 3000); return; }
+  S = { example: false, profile: { goal: S.profile.goal, act: "1.2" }, meals: [], draft: { text: "", items: [], type: "Desayuno", editing: null }, next: 1 };
+  resetArmed = false; $("reset").textContent = "Empezar de cero"; save(); renderAll();
+});
+$("aiTips").addEventListener("click", async () => {
+  const tg = targets(S.profile), day = totals(dayItems());
+  const meals = S.meals.map(m => `${m.type}: ${m.items.map(it => `${itemName(it)} ${r0(it.g)} g`).join(", ")}`).join("\n") || "(sin comidas guardadas)";
+  const plate = S.draft.items.length ? S.draft.items.map(it => `${itemName(it)} ${r0(it.g)} g`).join(", ") : "(vacío)";
+  const goalTxt = { perder: "perder grasa", ganar: "ganar músculo", mantener: "mantener peso", rendimiento: "rendimiento deportivo" }[S.profile.goal];
+  const prompt = "Eres un dietista-nutricionista que habla español de España, claro y cercano. Da consejos prácticos de alimentación a una persona adulta sana.\n" +
+    `Objetivo: ${goalTxt}. Datos: sexo ${S.profile.sex || "?"}, edad ${S.profile.age || "?"}, peso ${S.profile.weight || "?"} kg, altura ${S.profile.height || "?"} cm, actividad x${S.profile.act || "?"}.\n` +
+    (tg && !tg.partial ? `Objetivo diario: ${r0(tg.kcal)} kcal, ${r0(tg.prot)} g proteína, ${r0(tg.carb)} g carbohidratos, ${r0(tg.fat)} g grasa, ${r0(tg.fib)} g fibra.\n` : "Objetivo diario: desconocido (faltan datos).\n") +
+    `Comidas guardadas hoy:\n${meals}\nTotal guardado: ${r0(day.kcal)} kcal, ${r0(day.prot)} g P, ${r0(day.carb)} g C, ${r0(day.fat)} g G, ${r0(day.fib)} g fibra.\nPlato que está preparando ahora: ${plate}.\n\n` +
+    `Comidas que aún no ha hecho hoy: ${MAIN.filter(m => !S.meals.some(x => x.type === m[0])).map(m => m[0]).join(", ") || "ninguna"}.\n` +
+    "Da 3 o 4 consejos. El primero dice qué comidas le faltan y cuánto le queda (kcal, proteína, fibra). Los siguientes reparten lo que queda entre esas comidas: para cada una, cuántas kcal y gramos de proteína, y qué comer con gramos concretos (comida habitual en España, pesos de arroz, pasta y legumbres ya cocinados), con una alternativa. Nada de suplementos salvo proteína en polvo si encaja, nada por debajo de 1200 kcal al día, ni ayunos, ni diagnósticos. Si los datos sugieren riesgo, recomienda consultar a un profesional.\n" +
+    "Responde solo JSON: {\"consejos\":[{\"titulo\":\"máx 6 palabras\",\"texto\":\"máx 60 palabras\"}]}";
+  $("aiTips").disabled = true; $("aiStatus").textContent = "Pensando tus consejos…"; $("aiList").innerHTML = "";
+  try {
+    const res = await ai.json(prompt, { modelTier: "default" });
+    const list = (res && res.consejos) || [];
+    $("aiList").innerHTML = list.slice(0, 4).map(x => `<div class="tip" style="--c:var(--btn)"><h3>${esc(x.titulo)}</h3><p>${esc(x.texto)}</p></div>`).join("");
+    $("aiStatus").textContent = list.length ? "" : "La IA no devolvió consejos. Prueba otra vez.";
+  } catch (e) { $("aiStatus").textContent = e && e.code === "rate_limited" ? "La IA está saturada. Prueba en un minuto." : "No se pudo contactar con la IA."; }
+  $("aiTips").disabled = false;
+});
+
+renderAll();
+if (window.claude && window.claude.use) window.claude.use("sample").then(s => { if (s) { ai = s; $("aiBox").hidden = false; } }).catch(() => {});
+}
 </script>
 </body>
 </html>
