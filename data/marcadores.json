@@ -1,5 +1,5 @@
 {
- "actualizado": "2026-12-10T23:13:28.180Z",
+ "actualizado": "2026-12-11T00:37:52.860Z",
  "ligas": {
   "nfl": {
    "nombre": "NFL",
@@ -312,80 +312,80 @@
     {
      "id": "401937107",
      "fecha": "2026-12-11T00:00Z",
-     "estado": "pre",
-     "reloj": "",
+     "estado": "in",
+     "reloj": "1:23 · P1",
      "local": {
       "nombre": "Hornets",
       "abrev": "CHA",
       "color": "008ca8",
-      "puntos": "0",
+      "puntos": "27",
       "ganador": false
      },
      "visitante": {
       "nombre": "Knicks",
       "abrev": "NY",
       "color": "1d428a",
-      "puntos": "0",
+      "puntos": "25",
       "ganador": false
      }
     },
     {
      "id": "401937108",
      "fecha": "2026-12-11T00:00Z",
-     "estado": "pre",
-     "reloj": "",
+     "estado": "in",
+     "reloj": "0.0 · P1",
      "local": {
       "nombre": "Magic",
       "abrev": "ORL",
       "color": "0150b5",
-      "puntos": "0",
+      "puntos": "24",
       "ganador": false
      },
      "visitante": {
       "nombre": "Bulls",
       "abrev": "CHI",
       "color": "ce1141",
-      "puntos": "0",
+      "puntos": "27",
       "ganador": false
      }
     },
     {
      "id": "401937109",
      "fecha": "2026-12-11T00:00Z",
-     "estado": "pre",
-     "reloj": "",
+     "estado": "in",
+     "reloj": "0.0 · P1",
      "local": {
       "nombre": "Wizards",
       "abrev": "WSH",
       "color": "e31837",
-      "puntos": "0",
+      "puntos": "22",
       "ganador": false
      },
      "visitante": {
       "nombre": "Pacers",
       "abrev": "IND",
       "color": "0c2340",
-      "puntos": "0",
+      "puntos": "28",
       "ganador": false
      }
     },
     {
      "id": "401938680",
      "fecha": "2026-12-11T00:00Z",
-     "estado": "pre",
-     "reloj": "",
+     "estado": "in",
+     "reloj": "42.7 · P1",
      "local": {
       "nombre": "76ers",
       "abrev": "PHI",
       "color": "1d428a",
-      "puntos": "0",
+      "puntos": "20",
       "ganador": false
      },
      "visitante": {
       "nombre": "Pistons",
       "abrev": "DET",
       "color": "1d428a",
-      "puntos": "0",
+      "puntos": "29",
       "ganador": false
      }
     },
