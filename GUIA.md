@@ -10,7 +10,7 @@ Calculadora de nutrientes y dieta. Antes esta carpeta era DeporteEnRed; aquella 
 - `ads.txt`, `robots.txt` y `sitemap.xml`: para Google y AdSense.
 - `.github/workflows/publicar.yml`: cada vez que se sube un cambio, GitHub publica la web sola en unos 2 minutos.
 
-**Dirección actual:** https://f4s5bptmv9-glitch.github.io/deporteenred/
+**Dirección actual:** https://f4s5bptmv9-glitch.github.io/calculatudieta/
 
 ## Lo que falta (lo haces tú)
 
