@@ -73,9 +73,15 @@ button:disabled{opacity:.55;cursor:wait}
 .add{display:grid;grid-template-columns:minmax(0,1fr) 92px auto;gap:8px;margin-top:12px}
 .save{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;margin-top:16px;padding-top:16px;border-top:1px dashed var(--line)}
 @media(max-width:480px){.add{grid-template-columns:minmax(0,1fr) 84px}.add button{grid-column:1/-1}}
-.picwrap{position:sticky;top:12px}
+@media(min-width:861px){.picwrap{position:sticky;top:12px}}
+.hist{margin-top:18px}
+.hist summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:center}
+.hist ul{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.hist li{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 12px;border-bottom:1px solid var(--line);padding:8px 0;font-size:15px}
+.hist li span{color:var(--soft);white-space:nowrap}
 .fig{position:relative;height:clamp(260px,34vw,360px)}
 .fig>svg{position:absolute;inset:0;width:100%;height:100%}
+@media(max-width:600px){.fig{height:220px}.macros{margin-top:10px}}
 .macros{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:14px}
 .m{border-top:4px solid var(--c);padding-top:8px}
 .m strong{display:block;font-size:clamp(22px,2.6vw,30px);font-weight:800;line-height:1;white-space:nowrap}
@@ -140,7 +146,7 @@ footer .in{display:grid;gap:6px}
       <p>Escribe lo que lleva tu plato y te digo sus calorías, proteínas, carbohidratos y grasas. Cuantos más gramos indiques, más exacto es el cálculo.</p>
       <div class="how"><span><b>1</b>Escribe tu plato y pulsa «Calcular plato»</span><span><b>2</b>Corrige los gramos si los sabes</span><span><b>3</b>Guárdalo en tu día</span></div>
     </div>
-    <p class="note" id="sampleNote">Ejemplo cargado: un día a medias de una persona que quiere ganar músculo. Bórralo con «Empezar de cero».</p>
+    <p class="note" id="sampleNote">Ejemplo cargado: un día a medias de una persona que quiere ganar músculo. Bórralo con «Vaciar el día». Cada día se vacía solo a medianoche.</p>
   </div>
 </header>
 
@@ -206,9 +212,10 @@ footer .in{display:grid;gap:6px}
       </div>
 
       <div>
-        <div class="row" style="justify-content:space-between"><h2>Tu día</h2><button id="reset" type="button">Empezar de cero</button></div>
+        <div class="row" style="justify-content:space-between"><h2>Tu día</h2><button id="reset" type="button">Vaciar el día</button></div>
         <div class="goals" id="goals" style="margin-top:16px"></div>
         <div class="meals" id="meals"></div>
+        <details class="hist" id="hist" hidden><summary>Días anteriores</summary><ul id="histList"></ul></details>
       </div>
     </div>
   </section>
@@ -379,6 +386,24 @@ let S;
 try { S = JSON.parse(localStorage.getItem(KEY)); } catch (e) { S = null; }
 if (!S || !S.meals) S = JSON.parse(JSON.stringify(EXAMPLE));
 const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} };
+const today = () => { const d = new Date(); return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"); };
+if (!S.date) S.date = today();
+if (!Array.isArray(S.history)) S.history = [];
+let rolledMsg = "";
+function rollDay() {
+  if (S.date === today()) return false;
+  if (S.meals.length && !S.example) {
+    let t = { kcal: 0, prot: 0, carb: 0, fat: 0, fib: 0 };
+    for (const m of S.meals) for (const it of m.items) { const f = it.id && byId[it.id] ? byId[it.id] : it.est; if (f) for (const k in t) t[k] += (f[k] || 0) * it.g / 100; }
+    const tg = targets(S.profile);
+    S.history.unshift({ date: S.date, n: S.meals.length, kcal: Math.round(t.kcal), prot: Math.round(t.prot), carb: Math.round(t.carb), fat: Math.round(t.fat), fib: Math.round(t.fib), goal: tg && tg.kcal ? Math.round(tg.kcal) : null });
+    S.history = S.history.slice(0, 30);
+    rolledMsg = "Nuevo día: tu día anterior está guardado en «Días anteriores».";
+  }
+  if (S.example) S.profile = { goal: S.profile.goal, act: "1.2" };
+  S.example = false; S.meals = []; S.draft = { text: "", items: [], type: "Desayuno", editing: null }; S.date = today();
+  save(); return true;
+}
 
 // ---------- maths ----------
 function per100(it) { return it.id && byId[it.id] ? byId[it.id] : (it.est || null); }
@@ -541,7 +566,15 @@ function renderProfile() {
     : tg.partial ? `Necesitas unos <b>${r0(tg.prot)} g de proteína</b> al día. Añade sexo, edad y altura para calcular las calorías.`
     : `Gastas unas <b>${r0(tg.tdee)} kcal</b> al día. Para tu objetivo: <b>${r0(tg.kcal)} kcal</b>, ${r0(tg.prot)} g de proteína, ${r0(tg.carb)} g de carbohidratos y ${r0(tg.fat)} g de grasa.`;
 }
+const MES = ["ene", "feb", "mar", "abr", "may", "jun", "jul", "ago", "sep", "oct", "nov", "dic"], DIA = ["dom", "lun", "mar", "mié", "jue", "vie", "sáb"];
+function niceDate(s) { const [y, m, d] = s.split("-").map(Number), dt = new Date(y, m - 1, d); return `${DIA[dt.getDay()]} ${d} ${MES[m - 1]}`; }
+function renderHist() {
+  const hs = S.history || [];
+  $("hist").hidden = !hs.length;
+  $("histList").innerHTML = hs.slice(0, 14).map(x => `<li><b>${esc(niceDate(x.date))}</b><span>${x.kcal}${x.goal ? " de " + x.goal : ""} kcal · P ${x.prot} · C ${x.carb} · G ${x.fat} · fibra ${x.fib} g</span></li>`).join("");
+}
 function renderDay() {
+  renderHist();
   const t = totals(dayItems()), tg = targets(S.profile);
   const rows = [["kcal", "Calorías", "kcal", "var(--ink)"], ["prot", "Proteína", "g", "var(--prot)"], ["carb", "Carbohidratos", "g", "var(--carb)"], ["fat", "Grasa", "g", "var(--fat)"], ["fib", "Fibra", "g", "var(--fib)"]];
   $("goals").innerHTML = rows.map(([k, label, u, c]) => {
@@ -740,9 +773,9 @@ $("meals").addEventListener("click", e => {
 for (const k of ["goal", "sex", "age", "weight", "height", "act"]) $(k).addEventListener("input", e => { S.profile[k] = e.target.value; renderProfile(); changed(); });
 let resetArmed = false;
 $("reset").addEventListener("click", () => {
-  if (!resetArmed) { resetArmed = true; $("reset").textContent = "Pulsa otra vez para borrar"; setTimeout(() => { resetArmed = false; $("reset").textContent = "Empezar de cero"; }, 3000); return; }
-  S = { example: false, profile: { goal: S.profile.goal, act: "1.2" }, meals: [], draft: { text: "", items: [], type: "Desayuno", editing: null }, next: 1 };
-  resetArmed = false; $("reset").textContent = "Empezar de cero"; save(); renderAll();
+  if (!resetArmed) { resetArmed = true; $("reset").textContent = "Pulsa otra vez para borrar"; setTimeout(() => { resetArmed = false; $("reset").textContent = "Vaciar el día"; }, 3000); return; }
+  S = { example: false, profile: S.example ? { goal: S.profile.goal, act: "1.2" } : S.profile, meals: [], draft: { text: "", items: [], type: "Desayuno", editing: null }, next: 1, date: today(), history: S.history };
+  resetArmed = false; $("reset").textContent = "Vaciar el día"; save(); renderAll();
 });
 $("aiTips").addEventListener("click", async () => {
   const tg = targets(S.profile), day = totals(dayItems());
@@ -766,7 +799,12 @@ $("aiTips").addEventListener("click", async () => {
   $("aiTips").disabled = false;
 });
 
+rollDay();
 renderAll();
+if (rolledMsg) $("status").textContent = rolledMsg;
+const checkDay = () => { if (rollDay()) { renderAll(); if (rolledMsg) $("status").textContent = rolledMsg; } };
+document.addEventListener("visibilitychange", () => { if (!document.hidden) checkDay(); });
+setInterval(checkDay, 60000);
 if (window.claude && window.claude.use) window.claude.use("sample").then(s => { if (s) { ai = s; $("aiBox").hidden = false; } }).catch(() => {});
 }
 </script>
