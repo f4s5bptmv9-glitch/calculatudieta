@@ -1,0 +1,922 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rutina de gimnasio y en casa gratis, con ejercicios en 3D | CalculaTuDieta</title>
+<meta name="description" content="Crea gratis tu rutina de gimnasio o para casa según tu objetivo, días y nivel, o hazla a tu medida. Más de 50 ejercicios explicados con un muñeco 3D animado: máquinas, poleas, mancuernas y sin material. Apunta tus entrenos.">
+<link rel="canonical" href="https://f4s5bptmv9-glitch.github.io/calculatudieta/rutinas/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;700;800&display=swap">
+<style>
+/* VOICE everyday tool with gym energy, sister of the green diet calculator
+   IDEA a coach's training card: the week on one sheet, each move demonstrated by a wooden mannequin
+   PICTURE the 3D mannequin performing the exercise with its machine, rotatable, worked muscles in red
+   COLOUR white ground, burnt-orange header band and actions, yellow highlight, red for worked muscles
+   TYPE Figtree 800 titles, Figtree text
+   LAYOUT laptop: options left, week plan right; then today's log; then exercise library. Phone: stacked */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#140e0b);--ink:light-dark(#1f1410,#f7ece6);--soft:light-dark(#6b5a50,#c2ada0);--line:light-dark(#f0e2d8,#3a2a22);--panel:light-dark(#fff6f0,#1e1511);--hero:light-dark(#f76707,#9a3412);--hero-ink:light-dark(#2b1102,#ffffff);--hero-soft:light-dark(#4a1f05,#ffe0c7);--btn:light-dark(#d9480f,#f76707);--hi:#ffd23f;--hot:#ff6d1a;--amber:#f5a524;--blue:#4f7cff}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-weight:800;line-height:1.08;letter-spacing:-.02em;margin:0;text-wrap:balance}
+h1{font-size:clamp(32px,5vw,48px)}
+h2{font-size:clamp(24px,3vw,32px)}
+h3{font-size:18px;letter-spacing:0}
+p{margin:0}
+a{color:inherit}
+.band{padding-block:clamp(24px,4vw,48px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.in{max-width:1180px;margin-inline:auto}
+.hero{background:var(--hero);color:var(--hero-ink);padding-bottom:clamp(20px,3vw,32px)}
+.hero p{color:var(--hero-soft);font-weight:500;max-width:60ch;margin-top:8px}
+.tabs{display:flex;gap:6px;margin-bottom:18px;flex-wrap:wrap}
+.tabs a{color:var(--hero-ink);text-decoration:none;font-weight:700;padding:8px 16px;border-radius:99px;border:1.5px solid color-mix(in srgb,var(--hero-ink) 35%,transparent);min-height:40px;display:inline-flex;align-items:center}
+.tabs a[aria-current]{background:var(--hero-ink);color:var(--hero);border-color:var(--hero-ink)}
+.note{font-size:13px;color:var(--soft)}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:clamp(16px,2.4vw,24px)}
+.grid2{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(20px,3vw,40px);align-items:start}
+@media(max-width:860px){.grid2{grid-template-columns:minmax(0,1fr)}}
+fieldset{border:0;padding:0;margin:0 0 16px}
+legend{font-weight:700;font-size:15px;margin-bottom:8px;padding:0}
+.seg{display:flex;flex-wrap:wrap;gap:6px}
+.seg label{position:relative}
+.seg input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
+.seg span{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border:1.5px solid var(--line);border-radius:12px;background:var(--bg);font-weight:600;font-size:15px}
+.seg input:checked+span{border-color:var(--btn);background:color-mix(in srgb,var(--btn) 12%,var(--bg));color:var(--ink);box-shadow:inset 0 0 0 1px var(--btn)}
+.seg input:focus-visible+span{outline:3px solid var(--btn);outline-offset:2px}
+button,select,input{font:inherit;color:var(--ink)}
+button{font-weight:700;font-size:15px;min-height:44px;border-radius:12px;padding:0 16px;cursor:pointer;border:1.5px solid var(--line);background:var(--bg)}
+button:hover{border-color:var(--ink)}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid var(--btn);outline-offset:2px}
+button.go{background:var(--btn);border-color:var(--btn);color:#fff}
+select,input[type=number]{font-size:16px;background:var(--bg);border:1.5px solid var(--line);border-radius:12px;padding:10px 12px}
+.today{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px 16px;background:var(--hero);color:var(--hero-ink);border-radius:16px;padding:14px 18px;margin-bottom:16px}
+.today b{font-size:18px}
+.today button{background:var(--hero-ink);border-color:var(--hero-ink);color:var(--hero)}
+.days{display:grid;gap:14px}
+.day{border:1px solid var(--line);border-radius:16px;overflow:hidden;background:var(--bg)}
+.day header{display:flex;justify-content:space-between;align-items:baseline;gap:8px;padding:12px 16px;background:var(--panel);border-bottom:1px solid var(--line);flex-wrap:wrap}
+.day header span{font-size:14px;color:var(--soft)}
+.ex{display:grid;grid-template-columns:72px minmax(0,1fr) auto;gap:12px;align-items:center;padding:8px 12px 8px 8px;border-bottom:1px solid var(--line)}
+.ex:last-child{border-bottom:0}
+.ex img,.thumb{width:72px;height:56px;border-radius:10px;background:var(--panel);object-fit:cover;display:block}
+.ex b{display:block;font-weight:700;overflow-wrap:anywhere}
+.ex small{display:block;font-size:14px;color:var(--soft)}
+.ex button{min-height:40px;font-size:14px;padding:0 12px}
+.fin{padding:10px 16px;font-size:14px;background:color-mix(in srgb,var(--hot) 10%,var(--bg));border-top:1px solid var(--line)}
+.log .ex{grid-template-columns:72px minmax(0,1fr) auto auto auto}
+.log input[type=number]{width:76px;padding:8px}
+.log .chk{display:flex;align-items:center;gap:6px;font-size:14px;font-weight:700}
+.log .chk input{width:22px;height:22px;accent-color:var(--btn)}
+@media(max-width:620px){.log .ex{grid-template-columns:64px minmax(0,1fr)}.log .ex .f{grid-column:2;display:flex;gap:8px;flex-wrap:wrap;align-items:center}.ex img{width:64px;height:50px}}
+@media(min-width:621px){.log .ex .f{display:contents}}
+.hist{list-style:none;padding:0;margin:14px 0 0;display:grid;gap:6px}
+.hist li{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 12px;border-bottom:1px solid var(--line);padding:8px 0;font-size:15px}
+.hist span{color:var(--soft)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:14px 0}
+.chips button{min-height:40px;border-radius:99px;font-size:14px}
+.chips button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.lib{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,190px),1fr));gap:12px}
+.lc{display:grid;gap:6px;text-align:left;padding:8px 8px 12px;border-radius:16px;min-height:0;font-weight:500}
+.lc img,.lc .thumb{width:100%;height:auto;aspect-ratio:4/3;border-radius:10px}
+.lc b{font-weight:700;font-size:15px}
+.tag{font-size:12px;font-weight:700;color:var(--soft)}
+.safe{background:var(--panel);border-radius:14px;padding:14px 16px;font-size:14px;color:var(--soft);margin-top:24px}
+footer{border-top:1px solid var(--line);font-size:14px;color:var(--soft)}
+footer .in{display:grid;gap:6px}
+.foot{display:flex;flex-wrap:wrap;gap:4px 18px}
+.foot a{color:var(--ink);font-weight:700;text-decoration:none;padding:8px 0}
+dialog{border:0;padding:0;border-radius:20px;width:min(980px,calc(100vw - 24px));max-height:calc(100dvh - 24px);background:var(--bg);color:var(--ink);box-shadow:0 20px 60px rgba(0,0,0,.35)}
+dialog::backdrop{background:rgba(30,12,4,.6)}
+.vh{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 16px 14px 20px;border-bottom:1px solid var(--line);position:sticky;top:0;background:var(--bg);z-index:2}
+.vh button{min-width:44px;padding:0;font-size:22px}
+.vb{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:20px;padding:16px 20px 20px}
+@media(max-width:760px){.vb{grid-template-columns:minmax(0,1fr)}}
+.stage{position:relative;height:clamp(280px,46vh,440px);border-radius:16px;background:linear-gradient(light-dark(#fff1e6,#2a1a12),light-dark(#ffffff,#140e0b));overflow:hidden;touch-action:pan-y}
+.stage canvas{position:absolute;inset:0;width:100%;height:100%;cursor:grab}
+.stage .hint{position:absolute;left:12px;bottom:10px;font-size:13px;color:var(--soft);pointer-events:none}
+.stage .fail{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:20px;color:var(--soft)}
+.ctl{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.ctl button{min-height:40px;font-size:14px;padding:0 12px}
+.ctl button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.info h3{margin-top:14px}
+.info h3:first-child{margin-top:0}
+.info ol,.info ul{margin:6px 0 0;padding-left:20px}
+.info li{margin:4px 0}
+.mus{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.mus span{font-size:13px;font-weight:700;border-radius:99px;padding:3px 10px;background:color-mix(in srgb,var(--hot) 14%,transparent);color:light-dark(#b54708,#ffb072)}
+.rx{margin-top:12px;font-weight:700;background:var(--panel);border-radius:12px;padding:10px 12px}
+input[type=text]{font-size:16px;background:var(--bg);border:1.5px solid var(--line);border-radius:12px;padding:8px 12px}
+button:disabled{opacity:.4;cursor:default}
+button:disabled:hover{border-color:var(--line)}
+.day header.ch{align-items:center;gap:8px}
+.ch select{padding:8px 10px;font-weight:700}
+.ch input{flex:1 1 140px;font-weight:700}
+.ch button{min-height:40px;font-size:14px;padding:0 12px}
+.ex.cx{grid-template-columns:72px minmax(0,1fr)}
+.cxin{display:flex;flex-wrap:wrap;gap:6px 10px;margin-top:6px}
+.cxin label{display:grid;gap:2px;font-size:13px;color:var(--soft);font-weight:600}
+.cxin input{width:92px;padding:6px 8px}
+.cxb{grid-column:1/-1;display:flex;gap:6px;justify-content:flex-end;flex-wrap:wrap}
+.cxb button{min-height:40px;min-width:44px;padding:0 10px;font-size:14px}
+.addx{display:flex;gap:8px;padding:10px 12px;flex-wrap:wrap;background:var(--panel);border-top:1px solid var(--line)}
+.addx select{flex:1 1 200px;min-width:0}
+.empty{color:var(--soft);margin:0}
+#addDay{justify-self:start}
+.addv{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:14px;padding-top:12px;border-top:1px solid var(--line)}
+.addv label{font-weight:700;font-size:15px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.addv select{max-width:100%}
+
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header class="band hero">
+  <div class="in">
+    <nav class="tabs" aria-label="Secciones"><a href="../">Dieta</a><a href="./" aria-current="page">Rutinas</a></nav>
+    <h1>Tu rutina de ejercicio</h1>
+    <p>Elige dónde entrenas, tu objetivo y cuántos días puedes, y te preparo la semana. Cada ejercicio lo hace un muñeco en 3D para que veas cómo se hace.</p>
+  </div>
+</header>
+
+<main>
+  <section class="band">
+    <div class="in grid2">
+      <form class="card" id="opts" onsubmit="return false">
+        <h2 style="font-size:24px;margin-bottom:16px">Tus opciones</h2>
+        <fieldset><legend>¿Cómo quieres tu rutina?</legend><div class="seg" id="o-mode"></div></fieldset>
+        <div id="autoOpts">
+        <fieldset><legend>¿Dónde entrenas?</legend><div class="seg" id="o-place"></div></fieldset>
+        <fieldset><legend>Objetivo</legend><div class="seg" id="o-goal"></div></fieldset>
+        <fieldset><legend>Días por semana</legend><div class="seg" id="o-days"></div></fieldset>
+        <fieldset><legend>Tiempo por sesión</legend><div class="seg" id="o-time"></div></fieldset>
+        <fieldset><legend>Nivel</legend><div class="seg" id="o-level"></div></fieldset>
+        <fieldset style="margin:0"><legend>Cambiar los ejercicios</legend><div class="seg" id="o-rot"></div><p class="note" id="rotNote" style="margin-top:8px"></p></fieldset>
+        </div>
+        <div id="customOpts" hidden>
+          <p>Monta la rutina a tu medida: elige los días, los ejercicios, las series, las repeticiones y el descanso. Todo se edita a la derecha, en «Tu semana».</p>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px"><button type="button" id="cCopy">Copiar la rutina sugerida</button><button type="button" id="cBlank">Empezar en blanco</button></div>
+          <p class="note" style="margin-top:10px">Si prefieres que la web te la prepare y la vaya cambiando, elige «Prepárala tú».</p>
+        </div>
+        <p class="note" id="dietLink" style="margin-top:14px"></p>
+      </form>
+      <div>
+        <div class="today" id="today"></div>
+        <div class="row" style="display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap;margin-bottom:12px"><h2>Tu semana</h2><span class="note" id="planNote"></span></div>
+        <div class="days" id="days"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" id="entrenar" style="background:var(--panel);border-block:1px solid var(--line)">
+    <div class="in">
+      <div style="display:flex;justify-content:space-between;align-items:end;gap:12px;flex-wrap:wrap">
+        <div><h2>Apunta tu entreno</h2><p class="note" style="margin-top:6px">Escribe el peso y las repeticiones que has hecho en cada ejercicio. La próxima vez verás lo que hiciste.</p></div>
+        <label style="font-weight:700;font-size:15px">Sesión <select id="logDay" aria-label="Sesión a apuntar"></select></label>
+      </div>
+      <div class="day log" id="logList" style="margin-top:16px"></div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:12px"><button class="go" id="saveLog" type="button">Guardar entrenamiento</button><span class="note" id="logStatus" aria-live="polite"></span></div>
+      <ul class="hist" id="hist"></ul>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="in">
+      <h2>Todos los ejercicios</h2>
+      <p class="note" style="margin-top:6px">Toca uno para ver al muñeco hacerlo, cómo se hace paso a paso y los errores típicos.</p>
+      <div class="chips" id="filters"></div>
+      <div class="lib" id="lib"></div>
+      <p class="safe">Las rutinas son orientaciones generales para personas adultas sanas. Calienta 5-10 minutos antes de empezar, usa pesos con los que puedas hacer bien la técnica y para si notas dolor (no confundir con cansancio). Si tienes una lesión, una enfermedad o hace mucho que no haces ejercicio, consulta antes con un profesional.</p>
+    </div>
+  </section>
+</main>
+
+<footer class="band">
+  <div class="in">
+    <p>Tus opciones y entrenamientos se guardan solo en tu navegador: no se envían a ningún servidor.</p>
+    <nav class="foot" aria-label="Información legal"><a href="../sobre-nosotros.html">Sobre nosotros</a><a href="../contacto.html">Contacto</a><a href="../aviso-legal.html">Aviso legal</a><a href="../privacidad.html">Privacidad</a><a href="../cookies.html">Cookies</a></nav>
+    <p>© 2026 CalculaTuDieta</p>
+  </div>
+</footer>
+
+<dialog id="viewer" aria-labelledby="vTitle">
+  <div class="vh"><h2 id="vTitle" style="font-size:24px">Ejercicio</h2><button type="button" id="vClose" aria-label="Cerrar">×</button></div>
+  <div class="vb">
+    <div>
+      <div class="stage" id="stage"><span class="hint">Arrastra para girar el muñeco</span></div>
+      <div class="ctl">
+        <button type="button" id="cPlay" aria-pressed="false">Pausa</button>
+        <button type="button" id="cSlow" aria-pressed="false">Lento</button>
+        <button type="button" data-view="side">Lado</button>
+        <button type="button" data-view="front">Frente</button>
+        <button type="button" data-view="three">3/4</button>
+      </div>
+    </div>
+    <div class="info" id="vInfo"></div>
+  </div>
+</dialog>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+{
+const $ = id => document.getElementById(id);
+const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+
+// ---------- exercises ----------
+// eq: none | chair | db (mancuernas) | bar (barra) | bench | pull (barra de dominadas)
+// anim keys: t torso (0 = upright, + = leaning forward); limbs as angle from straight down (+ forward) or [angle, abduction]
+// th thigh, sh shin, fo foot, ua upper arm, fa forearm; L/R suffix for one side. floors: height each body part rests on.
+const EX = [
+ { id: "sentadilla", n: "Sentadilla", g: "pierna", p: ["squat"], eq: "none", lv: 1, hi: ["thigh", "pelvis"], m: ["Cuádriceps", "Glúteos", "Core"],
+   s: ["Pies a la anchura de los hombros, puntas un poco hacia fuera.", "Baja llevando la cadera atrás, como si te sentaras en una silla.", "Baja hasta que los muslos queden paralelos al suelo, con el pecho alto.", "Sube empujando el suelo con todo el pie."],
+   e: ["Juntar las rodillas hacia dentro al subir.", "Levantar los talones o curvar la espalda."], alt: "sentadilla_goblet",
+   a: { keys: [{ t: 4, ua: 70, fa: 75 }, { t: 38, th: 95, sh: -28, ua: 90, fa: 90 }] } },
+ { id: "zancada", n: "Zancada", g: "pierna", p: ["lunge"], eq: "none", lv: 1, hi: ["thigh", "pelvis"], m: ["Cuádriceps", "Glúteos"],
+   s: ["De pie, da un paso largo hacia delante.", "Baja hasta que la rodilla de atrás casi toque el suelo.", "La rodilla de delante queda encima del tobillo.", "Sube y cambia de pierna."],
+   e: ["Paso demasiado corto: la rodilla se va muy por delante del pie.", "Inclinar el tronco hacia delante."], alt: "sentadilla",
+   a: { anchor: "footL", keys: [{ t: 2, thL: 30, shL: -2, thR: -22, shR: -30, foR: 50 }, { t: 4, thL: 88, shL: -4, thR: -14, shR: -82, foR: 8 }] } },
+ { id: "bulgara", n: "Sentadilla búlgara", g: "pierna", p: ["lunge", "quad_iso"], eq: "chair", lv: 2, hi: ["thigh", "pelvis"], m: ["Cuádriceps", "Glúteos"],
+   s: ["Apoya el empeine de un pie en una silla detrás de ti.", "Con el otro pie adelantado, baja en vertical.", "Baja hasta que el muslo de delante quede casi horizontal.", "Sube empujando con la pierna de delante."],
+   e: ["Poner el pie de delante demasiado cerca de la silla.", "Dejar que la rodilla se vaya hacia dentro."], alt: "zancada",
+   a: { anchor: "footL", floors: { footR: 0.45 }, prop: "chairFootR", keys: [{ t: 8, thL: 22, shL: -8, thR: -25, shR: -68, foR: -95 }, { t: 12, thL: 85, shL: -12, thR: -8, shR: -95, foR: -100 }] } },
+ { id: "puente", n: "Puente de glúteo", g: "gluteo", p: ["glute", "hinge"], eq: "none", lv: 1, hi: ["pelvis"], m: ["Glúteos", "Isquiotibiales"],
+   s: ["Túmbate boca arriba con las rodillas dobladas y los pies apoyados.", "Aprieta los glúteos y sube la cadera.", "Arriba, hombros, cadera y rodillas quedan en línea.", "Baja despacio sin apoyar del todo."],
+   e: ["Arquear la zona lumbar en vez de usar el glúteo.", "Empujar con las puntas en lugar de con los talones."], alt: "hip_thrust",
+   a: { anchor: "footL", keys: [{ t: -90, th: 128, sh: 18, ua: 92, fa: 92 }, { t: -118, th: 98, sh: -4, ua: 120, fa: 120 }] } },
+ { id: "flexion_rodillas", n: "Flexiones con rodillas", g: "pecho", p: ["chest_press"], eq: "none", lv: 1, hi: ["torso", "ua"], m: ["Pecho", "Tríceps", "Hombros"],
+   s: ["Manos en el suelo algo más abiertas que los hombros y rodillas apoyadas.", "Cuerpo recto de rodillas a cabeza.", "Baja el pecho hacia el suelo doblando los codos.", "Empuja hasta estirar los brazos."],
+   e: ["Subir la cadera o hundirla.", "Abrir los codos en cruz."], alt: "flexion",
+   a: { anchor: "handL", keys: [{ t: 54, th: -54, sh: -100, fo: -170, ua: 2, fa: 2 }, { t: 72, th: -72, sh: -102, fo: -170, ua: [-55, 25], fa: 55 }] } },
+ { id: "flexion", n: "Flexiones", g: "pecho", p: ["chest_press"], eq: "none", lv: 2, hi: ["torso", "ua"], m: ["Pecho", "Tríceps", "Hombros", "Core"],
+   s: ["Manos bajo los hombros, algo más abiertas, y piernas estiradas.", "Cuerpo recto como una tabla.", "Baja hasta que el pecho casi toque el suelo.", "Empuja hasta estirar los brazos."],
+   e: ["Hundir la cadera o subirla.", "Bajar solo la cabeza en lugar del pecho."], alt: "flexion_rodillas",
+   a: { anchor: "handL", keys: [{ t: 75, th: -75, sh: -75, fo: -5, ua: 2, fa: 2 }, { t: 84, th: -84, sh: -84, fo: -5, ua: [-60, 25], fa: 45 }] } },
+ { id: "pica", n: "Flexión en pica", g: "hombro", p: ["sh_press"], eq: "none", lv: 2, hi: ["ua", "torso"], m: ["Hombros", "Tríceps"],
+   s: ["Desde flexión, sube la cadera hasta formar una V invertida.", "Baja la cabeza hacia el suelo doblando los codos.", "Empuja hasta estirar los brazos."],
+   e: ["Doblar mucho las piernas.", "Abrir los codos hacia fuera."], alt: "flexion_rodillas",
+   a: { anchor: "handL", keys: [{ t: 130, th: -42, sh: -42, fo: 20, ua: 48, fa: 48 }, { t: 145, th: -40, sh: -40, fo: 20, ua: [20, 20], fa: 75 }] } },
+ { id: "fondos_silla", n: "Fondos en silla", g: "brazos", p: ["tri"], eq: "chair", lv: 1, hi: ["ua", "fa"], m: ["Tríceps", "Hombros", "Pecho"],
+   s: ["De espaldas a una silla estable, apoya las manos en el borde.", "Piernas delante, talones en el suelo.", "Baja doblando los codos hasta unos 90 grados.", "Sube estirando los brazos."],
+   e: ["Abrir los codos hacia los lados.", "Bajar demasiado y forzar los hombros."], alt: "flexion_rodillas",
+   a: { anchor: "handL", floors: { handL: 0.45, handR: 0.45 }, prop: "chairHands", keys: [{ t: -2, th: 80, sh: 72, fo: 160, ua: -22, fa: -4 }, { t: 2, th: 92, sh: 55, fo: 150, ua: -72, fa: 8 }] } },
+ { id: "plancha", n: "Plancha", g: "core", p: ["core"], eq: "none", lv: 1, u: "time", hi: ["torso"], m: ["Abdomen", "Core", "Hombros"],
+   s: ["Apoya antebrazos y puntas de los pies.", "Codos debajo de los hombros.", "Mantén el cuerpo recto apretando abdomen y glúteos.", "Respira sin aguantar el aire."],
+   e: ["Dejar caer la cadera.", "Subir el culo para descansar."], alt: "crunch",
+   a: { anchor: "handL", dur: 2.4, keys: [{ t: 80, th: -80, sh: -80, fo: -5, ua: 2, fa: 92 }, { t: 82, th: -81, sh: -81, fo: -5, ua: 4, fa: 94 }] } },
+ { id: "crunch", n: "Crunch abdominal", g: "core", p: ["core"], eq: "none", lv: 1, hi: ["torso"], m: ["Abdomen"],
+   s: ["Túmbate boca arriba con las rodillas dobladas.", "Lleva los brazos estirados hacia las rodillas.", "Sube los hombros del suelo apretando el abdomen.", "Baja despacio."],
+   e: ["Tirar del cuello con las manos.", "Subir con impulso."], alt: "plancha",
+   a: { anchor: "pelvis", keys: [{ t: -90, th: 132, sh: 20, ua: 95, fa: 95 }, { t: -58, th: 132, sh: 20, ua: 105, fa: 105 }] } },
+ { id: "superman", n: "Superman", g: "espalda", p: ["row", "vpull", "rear"], eq: "none", lv: 1, hi: ["torso", "pelvis"], m: ["Lumbares", "Espalda", "Glúteos"],
+   s: ["Túmbate boca abajo con los brazos estirados hacia delante.", "Levanta a la vez brazos, pecho y piernas.", "Aguanta un segundo arriba.", "Baja despacio."],
+   e: ["Levantar la cabeza mirando al frente.", "Hacerlo con tirones."], alt: "remo_mancuernas",
+   a: { anchor: "pelvis", keys: [{ t: 90, th: -90, sh: -90, fo: -175, ua: 92, fa: 92 }, { t: 78, th: -101, sh: -101, fo: -175, ua: 104, fa: 104 }] } },
+ { id: "escaladores", n: "Escaladores", g: "cardio", p: ["cardio", "core"], eq: "none", lv: 1, u: "time", hi: ["thigh", "torso"], m: ["Core", "Piernas", "Cardio"],
+   s: ["Colócate en posición de flexión con los brazos estirados.", "Lleva una rodilla hacia el pecho.", "Cambia de pierna rápido, como si corrieras.", "Mantén la cadera baja."],
+   e: ["Subir mucho la cadera.", "Mover los hombros por delante de las manos."], alt: "saltos",
+   a: { anchor: "handL", dur: 0.9, keys: [{ t: 72, thL: 40, shL: -70, foL: 10, thR: -74, shR: -74, foR: -5, ua: 2, fa: 2 }, { t: 72, thR: 40, shR: -70, foR: 10, thL: -74, shL: -74, foL: -5, ua: 2, fa: 2 }] } },
+ { id: "saltos", n: "Saltos de tijera", g: "cardio", p: ["cardio"], eq: "none", lv: 1, u: "time", hi: ["thigh", "ua"], m: ["Cardio", "Piernas", "Hombros"],
+   s: ["De pie, piernas juntas y brazos pegados al cuerpo.", "Salta abriendo piernas y subiendo los brazos por los lados.", "Salta otra vez para volver al inicio.", "Aterriza suave, con las rodillas un poco flexionadas."],
+   e: ["Aterrizar con las piernas rígidas.", "Encoger los hombros."], alt: "escaladores",
+   a: { dur: 0.9, keys: [{ th: [0, 3], sh: [0, 3], ua: [0, 8], fa: [0, 10] }, { th: [0, 16], sh: [0, 16], ua: [0, 155], fa: [0, 168] }] } },
+ { id: "talones", n: "Elevación de talones", g: "pierna", p: ["calves"], eq: "none", lv: 1, hi: ["shin"], m: ["Gemelos"],
+   s: ["De pie, pies a la anchura de la cadera.", "Sube de puntillas todo lo que puedas.", "Aguanta un segundo arriba.", "Baja despacio."],
+   e: ["Rebotar abajo.", "Doblar las rodillas para ayudarte."], alt: "sentadilla",
+   a: { keys: [{ fo: 90, ua: [0, 10], fa: [0, 10] }, { fo: 30, ua: [0, 10], fa: [0, 10] }] } },
+ { id: "remo_mancuernas", n: "Remo inclinado con mancuernas", g: "espalda", p: ["row"], eq: "db", lv: 1, hi: ["torso", "ua"], m: ["Espalda", "Bíceps", "Hombro posterior"],
+   s: ["Con una mancuerna en cada mano (o garrafas de agua), inclina el tronco hacia delante.", "Rodillas un poco dobladas y espalda recta.", "Tira de los pesos hacia la cintura, llevando los codos atrás.", "Baja despacio."],
+   e: ["Redondear la espalda.", "Tirar con impulso del cuerpo."], alt: "superman",
+   a: { prop: "db2", keys: [{ t: 52, th: 18, sh: -12, ua: 2, fa: 2 }, { t: 52, th: 18, sh: -12, ua: [-55, 10], fa: 4 }] } },
+ { id: "sentadilla_goblet", n: "Sentadilla goblet", g: "pierna", p: ["squat"], eq: "db", lv: 1, hi: ["thigh", "pelvis"], m: ["Cuádriceps", "Glúteos", "Core"],
+   s: ["Sujeta una mancuerna en vertical pegada al pecho.", "Pies algo más abiertos que los hombros.", "Baja con el pecho alto, codos entre las rodillas.", "Sube empujando con todo el pie."],
+   e: ["Separar la mancuerna del pecho.", "Levantar los talones."], alt: "sentadilla",
+   a: { prop: "db1", keys: [{ t: 4, ua: [25, 12], fa: [165, -18] }, { t: 30, th: [95, 8], sh: [-28, 6], ua: [35, 14], fa: [168, -18] }] } },
+ { id: "pm_rumano", n: "Peso muerto rumano con mancuernas", g: "gluteo", p: ["hinge", "ham"], eq: "db", lv: 1, hi: ["pelvis", "thigh"], m: ["Isquiotibiales", "Glúteos", "Lumbares"],
+   s: ["De pie con una mancuerna en cada mano delante de los muslos.", "Lleva la cadera atrás con la espalda recta y las rodillas un poco dobladas.", "Baja los pesos pegados a las piernas hasta media tibia.", "Sube apretando los glúteos."],
+   e: ["Redondear la espalda.", "Doblar mucho las rodillas, como en una sentadilla."], alt: "puente",
+   a: { prop: "db2", keys: [{ t: 2, ua: 4, fa: 4 }, { t: 78, th: 16, sh: -6, ua: 2, fa: 2 }] } },
+ { id: "press_hombro_m", n: "Press de hombros con mancuernas", g: "hombro", p: ["sh_press"], eq: "db", lv: 1, hi: ["ua"], m: ["Hombros", "Tríceps"],
+   s: ["De pie, mancuernas a la altura de los hombros y codos abiertos.", "Empuja hacia arriba hasta estirar los brazos.", "Baja despacio hasta los hombros.", "Aprieta el abdomen para no arquear la espalda."],
+   e: ["Arquear la zona lumbar.", "Bajar los pesos por debajo de las orejas con impulso."], alt: "pica",
+   a: { prop: "db2", keys: [{ ua: [0, 85], fa: [180, 0] }, { ua: [0, 162], fa: [0, 172] }] } },
+ { id: "curl", n: "Curl de bíceps", g: "brazos", p: ["bi"], eq: "db", lv: 1, hi: ["fa", "ua"], m: ["Bíceps", "Antebrazos"],
+   s: ["De pie con una mancuerna en cada mano y los brazos estirados.", "Codos pegados al cuerpo.", "Sube los pesos doblando los codos.", "Baja despacio sin balancearte."],
+   e: ["Mover los codos hacia delante.", "Balancear el cuerpo para subir."], alt: "remo_mancuernas",
+   a: { prop: "db2", keys: [{ ua: [2, 8], fa: [6, 8] }, { ua: [10, 8], fa: [150, 6] }] } },
+ { id: "elevaciones", n: "Elevaciones laterales", g: "hombro", p: ["sh_lat"], eq: "db", lv: 1, hi: ["ua"], m: ["Hombros"],
+   s: ["De pie, una mancuerna ligera en cada mano.", "Sube los brazos por los lados hasta la altura de los hombros.", "Codos un poco doblados.", "Baja despacio."],
+   e: ["Subir los pesos por encima de los hombros.", "Encoger el cuello."], alt: "press_hombro_m",
+   a: { prop: "db2", keys: [{ ua: [0, 10], fa: [0, 14] }, { ua: [0, 86], fa: [0, 82] }] } },
+ { id: "triceps_m", n: "Extensión de tríceps con mancuerna", g: "brazos", p: ["tri"], eq: "db", lv: 1, hi: ["ua", "fa"], m: ["Tríceps"],
+   s: ["Sujeta una mancuerna con las dos manos por encima de la cabeza.", "Baja el peso detrás de la cabeza doblando los codos.", "Los codos apuntan al techo y no se abren.", "Estira los brazos para subir."],
+   e: ["Abrir los codos hacia fuera.", "Arquear la espalda."], alt: "fondos_silla",
+   a: { prop: "db1", keys: [{ ua: [172, -8], fa: [178, -10] }, { ua: [168, -10], fa: [-20, -8] }] } },
+ { id: "press_banca", n: "Press de banca", g: "pecho", p: ["chest_press"], eq: "bench", lv: 1, hi: ["torso", "ua"], m: ["Pecho", "Tríceps", "Hombros"],
+   s: ["Túmbate en el banco con los ojos debajo de la barra y los pies apoyados.", "Agarra la barra algo más abierta que los hombros.", "Baja la barra hasta la mitad del pecho.", "Empuja hasta estirar los brazos."],
+   e: ["Rebotar la barra en el pecho.", "Levantar la cadera del banco."], alt: "flexion",
+   a: { anchor: "pelvis", prop: "bench bar", floors: { pelvis: 0.44, chest: 0.44, head: 0.44, footL: 0, footR: 0 }, keys: [{ t: -90, th: 92, sh: -6, ua: 180, fa: 180 }, { t: -90, th: 92, sh: -6, ua: [0, 80], fa: [180, 0] }] } },
+ { id: "sentadilla_barra", n: "Sentadilla con barra", g: "pierna", p: ["squat"], eq: "bar", lv: 2, hi: ["thigh", "pelvis"], m: ["Cuádriceps", "Glúteos", "Core"],
+   s: ["Coloca la barra sobre la parte alta de la espalda, no en el cuello.", "Pies a la anchura de los hombros.", "Baja con la espalda recta hasta que los muslos queden paralelos al suelo.", "Sube empujando con todo el pie."],
+   e: ["Doblar la espalda hacia delante.", "Juntar las rodillas al subir."], alt: "sentadilla_goblet",
+   a: { prop: "barBack", keys: [{ t: 6, ua: [-30, 62], fa: [168, 32] }, { t: 40, th: 95, sh: -30, ua: [-36, 62], fa: [160, 34] }] } },
+ { id: "peso_muerto", n: "Peso muerto", g: "gluteo", p: ["hinge"], eq: "bar", lv: 2, hi: ["pelvis", "thigh", "torso"], m: ["Glúteos", "Isquiotibiales", "Espalda", "Cuádriceps"],
+   s: ["Pies debajo de la barra, a la anchura de la cadera.", "Agarra la barra con la espalda recta y el pecho alto.", "Sube estirando cadera y rodillas a la vez, con la barra pegada a las piernas.", "Baja controlando por el mismo camino."],
+   e: ["Redondear la espalda.", "Alejar la barra del cuerpo."], alt: "pm_rumano",
+   a: { prop: "bar", floors: { handL: 0.22, handR: 0.22, footL: 0, footR: 0 }, keys: [{ t: 55, th: 62, sh: -28, ua: [4, 6], fa: [4, 6] }, { t: 2, ua: [2, 6], fa: [2, 6] }] } },
+ { id: "hip_thrust", n: "Hip thrust con barra", g: "gluteo", p: ["glute"], eq: "bench", lv: 2, hi: ["pelvis"], m: ["Glúteos", "Isquiotibiales"],
+   s: ["Apoya la parte alta de la espalda en un banco y la barra sobre la cadera.", "Pies apoyados y rodillas dobladas.", "Sube la cadera hasta que el cuerpo quede recto de hombros a rodillas.", "Baja despacio."],
+   e: ["Arquear la lumbar arriba.", "Pies demasiado lejos o demasiado cerca."], alt: "puente",
+   a: { anchor: "footL", prop: "benchCross barHip", floors: { chest: 0.44, footL: 0, footR: 0, pelvis: -9 }, keys: [{ t: -60, th: 118, sh: -2, ua: 40, fa: 30 }, { t: -96, th: 96, sh: -2, ua: 60, fa: 40 }] } },
+ { id: "dominadas", n: "Dominadas", g: "espalda", p: ["vpull"], eq: "pull", lv: 2, hi: ["torso", "ua"], m: ["Espalda", "Bíceps"],
+   s: ["Cuélgate de la barra con las manos algo más abiertas que los hombros.", "Tira llevando los codos hacia abajo y atrás.", "Sube hasta que la barbilla pase la barra.", "Baja despacio hasta estirar los brazos."],
+   e: ["Balancearte para subir.", "Hacer medio recorrido."], alt: "remo_barra",
+   a: { anchor: "handL", hang: 2.3, prop: "pullbar", keys: [{ t: 0, th: 8, sh: -55, ua: [0, 158], fa: [0, 168] }, { t: -8, th: 18, sh: -60, ua: [0, 52], fa: [180, -12] }] } },
+ { id: "remo_barra", n: "Remo con barra", g: "espalda", p: ["row"], eq: "bar", lv: 2, hi: ["torso", "ua"], m: ["Espalda", "Bíceps", "Lumbares"],
+   s: ["Agarra la barra e inclina el tronco hacia delante con la espalda recta.", "Rodillas un poco dobladas.", "Tira de la barra hacia el ombligo.", "Baja despacio."],
+   e: ["Levantar el tronco para tirar.", "Redondear la espalda."], alt: "remo_mancuernas",
+   a: { prop: "bar", keys: [{ t: 50, th: 18, sh: -12, ua: 2, fa: 2 }, { t: 50, th: 18, sh: -12, ua: [-58, 8], fa: 6 }] } },
+ { id: "press_militar", n: "Press militar con barra", g: "hombro", p: ["sh_press"], eq: "bar", lv: 2, hi: ["ua"], m: ["Hombros", "Tríceps", "Core"],
+   s: ["De pie, barra apoyada delante de los hombros.", "Empuja la barra hacia arriba pasando cerca de la cara.", "Estira los brazos por encima de la cabeza.", "Baja controlando hasta los hombros."],
+   e: ["Arquear la espalda.", "Empujar la barra hacia delante en lugar de arriba."], alt: "press_hombro_m",
+   a: { prop: "bar", keys: [{ ua: [22, 38], fa: [172, 0] }, { ua: [172, 14], fa: [178, 4] }] } },
+ { id: "flexion_declinada", n: "Flexiones con pies en silla", g: "pecho", p: ["chest_incline"], eq: "chair", lv: 2, hi: ["torso", "ua"], m: ["Pecho alto", "Hombros", "Tríceps"],
+   s: ["Apoya las manos en el suelo y los pies en una silla detrás de ti.", "Cuerpo recto de pies a cabeza.", "Baja el pecho hacia el suelo doblando los codos.", "Empuja hasta estirar los brazos."],
+   e: ["Hundir la cadera.", "Poner las manos demasiado adelantadas."], alt: "flexion",
+   a: { anchor: "handL", floors: { footL: 0.45, footR: 0.45 }, prop: "chairFeet", keys: [{ t: 90, th: -90, sh: -90, fo: -5, ua: 2, fa: 2 }, { t: 100, th: -100, sh: -100, fo: -5, ua: [-60, 25], fa: 45 }] } },
+ { id: "flexion_diamante", n: "Flexiones diamante", g: "brazos", p: ["tri"], eq: "none", lv: 2, hi: ["ua", "fa"], m: ["Tríceps", "Pecho"],
+   s: ["En posición de flexión, junta las manos bajo el pecho formando un rombo con los dedos.", "Cuerpo recto.", "Baja doblando los codos pegados al cuerpo.", "Empuja hasta estirar los brazos."],
+   e: ["Abrir los codos hacia fuera.", "Hundir la cadera."], alt: "fondos_silla",
+   a: { anchor: "handL", keys: [{ t: 75, th: -75, sh: -75, fo: -5, ua: [2, -8], fa: [2, -10] }, { t: 84, th: -84, sh: -84, fo: -5, ua: [-60, 6], fa: [45, -14] }] } },
+ { id: "zancada_m", n: "Zancada con mancuernas", g: "pierna", p: ["lunge"], eq: "db", lv: 1, hi: ["thigh", "pelvis"], m: ["Cuádriceps", "Glúteos"],
+   s: ["De pie con una mancuerna en cada mano.", "Da un paso largo hacia delante.", "Baja hasta que la rodilla de atrás casi toque el suelo.", "Sube y cambia de pierna."],
+   e: ["Paso demasiado corto.", "Inclinar el tronco hacia delante."], alt: "zancada",
+   a: { anchor: "footL", prop: "db2", keys: [{ t: 2, thL: 30, shL: -2, thR: -22, shR: -30, foR: 50, ua: 2, fa: 2 }, { t: 4, thL: 88, shL: -4, thR: -14, shR: -82, foR: 8, ua: 2, fa: 2 }] } },
+ { id: "jalon", n: "Jalón al pecho", g: "espalda", p: ["vpull"], eq: "cable", lv: 1, hi: ["torso", "ua"], m: ["Dorsales", "Bíceps", "Espalda"],
+   s: ["Siéntate con los muslos bajo el rodillo y agarra la barra con las manos abiertas.", "Saca pecho e inclínate un poco hacia atrás.", "Tira de la barra hasta la parte alta del pecho llevando los codos hacia abajo.", "Sube despacio hasta estirar los brazos."],
+   e: ["Bajar la barra por detrás de la nuca.", "Balancearte hacia atrás para bajarla."], alt: "dominadas",
+   a: { anchor: "pelvis", floors: { pelvis: 0.48 }, only: ["pelvis"], prop: "seat cable", cable: [0, 2.45, 0.12], post: 0.9, handle: 1.0, keys: [{ t: -8, th: 88, sh: -4, ua: [-8, 158], fa: [-8, 168] }, { t: -20, th: 88, sh: -4, ua: [20, 40], fa: [170, -14] }] } },
+ { id: "remo_polea", n: "Remo en polea baja", g: "espalda", p: ["row"], eq: "cable", lv: 1, hi: ["torso", "ua"], m: ["Espalda media", "Dorsales", "Bíceps"],
+   s: ["Siéntate con los pies en los apoyos y las rodillas un poco dobladas.", "Agarra el maneral con la espalda recta.", "Tira hacia el ombligo llevando los codos atrás y juntando las escápulas.", "Estira los brazos despacio sin encorvarte."],
+   e: ["Mover el tronco adelante y atrás para tirar.", "Encoger los hombros."], alt: "remo_mancuernas",
+   a: { anchor: "pelvis", floors: { pelvis: 0.42 }, only: ["pelvis"], prop: "seat cable", cable: [0, 0.5, 1.25], handle: 0.22, keys: [{ t: 10, th: [82, 14], sh: [55, 6], fo: 150, ua: 84, fa: 88 }, { t: -6, th: [82, 14], sh: [55, 6], fo: 150, ua: -45, fa: 88 }] } },
+ { id: "triceps_polea", n: "Extensión de tríceps en polea", g: "brazos", p: ["tri"], eq: "cable", lv: 1, hi: ["fa", "ua"], m: ["Tríceps"],
+   s: ["De pie frente a la polea alta, agarra la barra o la cuerda.", "Codos pegados al cuerpo.", "Empuja hacia abajo hasta estirar los brazos.", "Sube despacio sin mover los codos."],
+   e: ["Separar los codos del cuerpo.", "Echar el peso del cuerpo encima."], alt: "triceps_m",
+   a: { prop: "cable", cable: [0, 2.1, 0.55], handle: 0.25, keys: [{ t: 10, ua: [12, 8], fa: [100, 4] }, { t: 10, ua: [10, 8], fa: [6, 4] }] } },
+ { id: "curl_barra", n: "Curl de bíceps con barra", g: "brazos", p: ["bi"], eq: "bar", lv: 1, hi: ["fa", "ua"], m: ["Bíceps", "Antebrazos"],
+   s: ["De pie, agarra la barra con las palmas hacia delante.", "Codos pegados al cuerpo.", "Sube la barra doblando los codos.", "Baja despacio sin balancearte."],
+   e: ["Balancear la espalda.", "Adelantar los codos."], alt: "curl",
+   a: { prop: "barShort", keys: [{ ua: [3, 10], fa: [5, 10] }, { ua: [10, 10], fa: [150, 8] }] } },
+ { id: "prensa", n: "Prensa de piernas", g: "pierna", p: ["quad_machine", "squat"], eq: "machine", lv: 1, hi: ["thigh", "pelvis"], m: ["Cuádriceps", "Glúteos"],
+   s: ["Siéntate con la espalda apoyada y los pies en la plataforma, a la anchura de los hombros.", "Quita los seguros y baja doblando las rodillas.", "Baja hasta que las rodillas formen unos 90 grados.", "Empuja sin llegar a bloquear las rodillas."],
+   e: ["Despegar la zona lumbar del respaldo.", "Bloquear las rodillas arriba."], alt: "sentadilla_goblet",
+   a: { anchor: "pelvis", floors: { pelvis: 0.45 }, only: ["pelvis"], prop: "seat back legpress", keys: [{ t: -55, th: 165, sh: 75, fo: 210, ua: 25, fa: 60 }, { t: -55, th: 128, sh: 122, fo: 210, ua: 25, fa: 60 }] } },
+ { id: "ext_cuad", n: "Extensión de cuádriceps", g: "pierna", p: ["quad_iso"], eq: "machine", lv: 1, hi: ["thigh"], m: ["Cuádriceps"],
+   s: ["Siéntate con la espalda apoyada y el rodillo delante de los tobillos.", "Agarra las asas del asiento.", "Estira las piernas hasta arriba.", "Baja despacio."],
+   e: ["Subir con impulso.", "Levantar la cadera del asiento."], alt: "bulgara",
+   a: { anchor: "pelvis", floors: { pelvis: 0.5 }, only: ["pelvis"], prop: "seat back pad", keys: [{ t: -12, th: 88, sh: -2, fo: 90, ua: 12, fa: 40 }, { t: -12, th: 90, sh: 84, fo: 170, ua: 12, fa: 40 }] } },
+ { id: "curl_fem", n: "Curl femoral tumbado", g: "gluteo", p: ["ham"], eq: "machine", lv: 1, hi: ["thigh"], m: ["Isquiotibiales"],
+   s: ["Túmbate boca abajo con el rodillo detrás de los tobillos.", "Agarra las asas delanteras.", "Dobla las rodillas llevando los talones hacia el culo.", "Baja despacio."],
+   e: ["Levantar la cadera del banco.", "Bajar de golpe."], alt: "pm_rumano",
+   a: { anchor: "pelvis", floors: { pelvis: 0.6, chest: 0.6 }, only: ["pelvis", "chest"], prop: "benchUnder padBack", keys: [{ t: 90, th: -92, sh: -92, fo: -170, ua: 100, fa: 40 }, { t: 90, th: -92, sh: -165, fo: -230, ua: 100, fa: 40 }] } },
+ { id: "press_maquina", n: "Press de pecho en máquina", g: "pecho", p: ["chest_press"], eq: "machine", lv: 1, hi: ["torso", "ua"], m: ["Pecho", "Tríceps", "Hombros"],
+   s: ["Ajusta el asiento para que las asas queden a la altura del pecho.", "Espalda apoyada en el respaldo.", "Empuja hacia delante hasta estirar los brazos.", "Vuelve despacio sin dejar caer el peso."],
+   e: ["Despegar la espalda del respaldo.", "Subir los hombros hacia las orejas."], alt: "press_banca",
+   a: { anchor: "pelvis", floors: { pelvis: 0.5 }, only: ["pelvis"], prop: "seat back handles", keys: [{ t: -8, th: 88, sh: -4, ua: [-15, 62], fa: [90, 0] }, { t: -8, th: 88, sh: -4, ua: [88, 14], fa: [90, 8] }] } },
+ { id: "contractora", n: "Contractora (aperturas en máquina)", g: "pecho", p: ["chest_fly"], eq: "machine", lv: 1, hi: ["torso"], m: ["Pecho"],
+   s: ["Siéntate con la espalda apoyada y los brazos abiertos en las almohadillas o asas.", "Codos un poco por debajo de los hombros.", "Junta los brazos delante del pecho.", "Abre despacio hasta notar el estiramiento."],
+   e: ["Abrir demasiado hacia atrás.", "Despegar la espalda."], alt: "aperturas_m",
+   a: { anchor: "pelvis", floors: { pelvis: 0.5 }, only: ["pelvis"], prop: "seat back handles", keys: [{ t: -6, th: 88, sh: -4, ua: [90, 80], fa: [176, 0] }, { t: -6, th: 88, sh: -4, ua: [90, 14], fa: [176, 0] }] } },
+ { id: "press_incl_m", n: "Press inclinado con mancuernas", g: "pecho", p: ["chest_incline"], eq: "bench", lv: 1, hi: ["torso", "ua"], m: ["Pecho alto", "Hombros", "Tríceps"],
+   s: ["Pon el banco inclinado a unos 30-45 grados.", "Mancuernas a los lados del pecho.", "Empuja hacia arriba hasta estirar los brazos.", "Baja despacio hasta el pecho."],
+   e: ["Inclinar demasiado el banco (trabaja más el hombro).", "Rebotar abajo."], alt: "flexion_declinada",
+   a: { anchor: "pelvis", floors: { pelvis: 0.5 }, only: ["pelvis"], prop: "seat back db2", keys: [{ t: -45, th: 85, sh: -8, ua: [-30, 65], fa: [180, 0] }, { t: -45, th: 85, sh: -8, ua: [140, 8], fa: [140, 4] }] } },
+ { id: "aperturas_m", n: "Aperturas con mancuernas", g: "pecho", p: ["chest_fly"], eq: "bench", lv: 1, hi: ["torso"], m: ["Pecho"],
+   s: ["Túmbate en el banco con una mancuerna en cada mano encima del pecho.", "Codos un poco doblados.", "Abre los brazos hacia los lados hasta notar el estiramiento.", "Vuelve a juntarlos arriba."],
+   e: ["Bajar demasiado los brazos.", "Estirar del todo los codos."], alt: "contractora",
+   a: { anchor: "pelvis", prop: "bench db2", floors: { pelvis: 0.44, chest: 0.44, head: 0.44, footL: 0, footR: 0 }, keys: [{ t: -90, th: 92, sh: -6, ua: [10, 78], fa: [30, 70] }, { t: -90, th: 92, sh: -6, ua: [180, 10], fa: [180, 6] }] } },
+ { id: "fondos_par", n: "Fondos en paralelas", g: "pecho", p: ["tri", "chest_press"], eq: "dip", lv: 2, hi: ["ua", "torso"], m: ["Tríceps", "Pecho", "Hombros"],
+   s: ["Sujétate en las paralelas con los brazos estirados.", "Dobla las rodillas e inclina un poco el tronco hacia delante.", "Baja doblando los codos hasta unos 90 grados.", "Sube empujando hasta estirar los brazos."],
+   e: ["Bajar demasiado y forzar el hombro.", "Balancear las piernas."], alt: "fondos_silla",
+   a: { anchor: "handL", hang: 1.25, prop: "parallels", keys: [{ t: 12, th: 12, sh: -75, fo: 20, ua: -4, fa: -2 }, { t: 22, th: 20, sh: -80, fo: 20, ua: -72, fa: 6 }] } },
+ { id: "press_frances", n: "Press francés", g: "brazos", p: ["tri"], eq: "bench", lv: 2, hi: ["ua", "fa"], m: ["Tríceps"],
+   s: ["Túmbate en el banco con la barra encima de la cara y los brazos estirados.", "Baja la barra hacia la frente doblando solo los codos.", "Los codos apuntan al techo y no se abren.", "Estira los brazos para subir."],
+   e: ["Abrir los codos.", "Mover los hombros en vez de los codos."], alt: "triceps_polea",
+   a: { anchor: "pelvis", prop: "bench barShort", floors: { pelvis: 0.44, chest: 0.44, head: 0.44, footL: 0, footR: 0 }, keys: [{ t: -90, th: 92, sh: -6, ua: 190, fa: 190 }, { t: -90, th: 92, sh: -6, ua: 196, fa: 262 }] } },
+ { id: "face_pull", n: "Face pull en polea", g: "hombro", p: ["rear"], eq: "cable", lv: 1, hi: ["ua", "torso"], m: ["Hombro posterior", "Espalda alta"],
+   s: ["Coloca la polea a la altura de la cara con una cuerda.", "Tira de la cuerda hacia la cara separando las manos.", "Los codos quedan altos, a la altura de los hombros.", "Vuelve despacio."],
+   e: ["Tirar con la zona lumbar.", "Bajar los codos."], alt: "superman",
+   a: { prop: "cable", cable: [0, 1.75, 1.0], handle: 0.2, keys: [{ t: -4, ua: [86, 12], fa: [88, 8] }, { t: -4, ua: [95, 72], fa: [175, -25] }] } },
+ { id: "elev_piernas", n: "Elevación de piernas colgado", g: "core", p: ["core"], eq: "pull", lv: 2, hi: ["torso", "thigh"], m: ["Abdomen", "Flexores de cadera"],
+   s: ["Cuélgate de la barra con los brazos estirados.", "Sube las piernas hasta la horizontal sin balancearte.", "Aguanta un instante arriba.", "Baja despacio."],
+   e: ["Balancearte para subir.", "Bajar de golpe."], alt: "crunch",
+   a: { anchor: "handL", hang: 2.3, prop: "pullbar", keys: [{ t: 0, th: 4, sh: 2, ua: [0, 160], fa: [0, 168] }, { t: -6, th: 92, sh: 88, ua: [0, 160], fa: [0, 168] }] } },
+ { id: "cinta", n: "Cinta de correr", g: "cardio", p: ["cardio"], eq: "cardio", lv: 1, u: "time", hi: ["thigh", "shin"], m: ["Cardio", "Piernas"],
+   s: ["Empieza caminando 2-3 minutos para calentar.", "Sube la velocidad hasta un ritmo que te deje hablar con frases cortas.", "Para quemar más sin correr, sube la inclinación y camina rápido.", "Acaba bajando el ritmo 2 minutos."],
+   e: ["Ir agarrado a la barra todo el rato.", "Empezar demasiado rápido."], alt: "saltos",
+   a: { dur: 0.42, cont: 1, prop: "treadmill", floors: { footL: 0.12, footR: 0.12 }, keys: [{ t: 8, thL: 35, shL: -25, thR: -25, shR: -75, foR: 40, uaL: -35, faL: 55, uaR: 35, faR: 110 }, { t: 8, thR: 35, shR: -25, thL: -25, shL: -75, foL: 40, uaR: -35, faR: 55, uaL: 35, faL: 110 }] } },
+ { id: "bici", n: "Bicicleta estática", g: "cardio", p: ["cardio"], eq: "cardio", lv: 1, u: "time", hi: ["thigh"], m: ["Cardio", "Cuádriceps"],
+   s: ["Ajusta el sillín a la altura de la cadera.", "Pedalea con la rodilla casi estirada abajo.", "Mantén un ritmo que te deje hablar, o alterna 30 s rápido y 1 minuto suave.", "Espalda recta y hombros relajados."],
+   e: ["Sillín demasiado bajo.", "Balancear la cadera."], alt: "cinta",
+   a: { anchor: "pelvis", floors: { pelvis: 0.78 }, only: ["pelvis"], dur: 0.5, cont: 1, prop: "bike", keys: [{ t: 28, thL: 85, shL: -10, thR: 30, shR: 15, fo: 100, ua: 62, fa: 72 }, { t: 28, thR: 85, shR: -10, thL: 30, shL: 15, fo: 100, ua: 62, fa: 72 }] } },
+ { id: "flexion_inclinada", n: "Flexiones con manos en silla", g: "pecho", p: ["chest_press"], eq: "chair", lv: 1, hi: ["torso", "ua"], m: ["Pecho", "Tríceps", "Hombros"],
+   s: ["Apoya las manos en el borde de una silla estable (o en la pared si te cuesta).", "Lleva los pies atrás hasta que el cuerpo quede recto.", "Baja el pecho hacia la silla doblando los codos.", "Empuja hasta estirar los brazos."],
+   e: ["Hundir la cadera.", "Usar una silla que se mueva."], alt: "flexion_rodillas",
+   a: { anchor: "handL", floors: { handL: 0.45, handR: 0.45 }, prop: "chairHandsF", keys: [{ t: 50, th: -50, sh: -50, fo: -5, ua: 2, fa: 2 }, { t: 62, th: -62, sh: -62, fo: -5, ua: [-60, 25], fa: 45 }] } },
+ { id: "elevacion_y", n: "Elevaciones en Y tumbado", g: "hombro", p: ["rear", "sh_lat"], eq: "none", lv: 1, hi: ["ua", "torso"], m: ["Hombro posterior", "Espalda alta"],
+   s: ["Túmbate boca abajo con los brazos estirados por delante formando una Y.", "Pulgares hacia arriba.", "Levanta los brazos del suelo juntando las escápulas.", "Aguanta un segundo y baja despacio."],
+   e: ["Levantar el pecho con la zona lumbar.", "Encoger los hombros hacia las orejas."], alt: "superman",
+   a: { anchor: "pelvis", keys: [{ t: 90, th: -90, sh: -90, fo: -175, ua: [92, 35], fa: [92, 35] }, { t: 86, th: -90, sh: -90, fo: -175, ua: [114, 35], fa: [114, 35] }] } }
+];
+const byId = Object.fromEntries(EX.map(e => [e.id, e]));
+const GROUPS = { pierna: "Pierna", gluteo: "Glúteo", pecho: "Pecho", espalda: "Espalda", hombro: "Hombro", brazos: "Brazos", core: "Core", cardio: "Cardio" };
+const EQ = { none: "Sin material", chair: "Silla", db: "Mancuernas", bar: "Barra", bench: "Banco", pull: "Barra de dominadas", cable: "Polea", machine: "Máquina", dip: "Paralelas", cardio: "Máquina de cardio" };
+
+// ---------- options ----------
+const OPT = {
+  mode: [["auto", "Prepárala tú"], ["custom", "La hago yo"]],
+  rot: [["0", "Nunca"], ["1", "Cada semana"], ["2", "Cada 2 semanas"], ["4", "Cada mes"]],
+  place: [["casa", "Casa sin material"], ["casa_m", "Casa con mancuernas"], ["gym", "Gimnasio"]],
+  goal: [["ganar", "Ganar músculo"], ["perder", "Perder grasa"], ["fuerza", "Fuerza"], ["forma", "Estar en forma"]],
+  days: [["2", "2"], ["3", "3"], ["4", "4"], ["5", "5"], ["6", "6"]],
+  time: [["30", "30 min"], ["45", "45 min"], ["60", "1 hora"], ["90", "1 h 30"]],
+  level: [["1", "Principiante"], ["2", "Intermedio"], ["3", "Avanzado"]]
+};
+const KEY = "ctd-rutina-v1";
+let R;
+try { R = JSON.parse(localStorage.getItem(KEY)); } catch (e) { R = null; }
+let diet = null;
+try { diet = JSON.parse(localStorage.getItem("platoclaro-v1")); } catch (e) { diet = null; }
+if (!R || !R.opts) {
+  const dg = diet && diet.profile && diet.profile.goal;
+  R = { opts: { place: "casa", goal: { perder: "perder", ganar: "ganar", rendimiento: "fuerza", mantener: "forma" }[dg] || "ganar", days: "3", time: "45", level: "1" }, log: [] };
+}
+R.opts.mode = R.opts.mode || "auto"; R.opts.rot = R.opts.rot || "0"; if (!R.custom || !Array.isArray(R.custom.days)) R.custom = { days: [] };
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(R)); } catch (e) {} };
+for (const k in OPT) $("o-" + k).innerHTML = OPT[k].map(([v, l]) => `<label><input type="radio" name="${k}" id="o-${k}-${v}" value="${v}"${R.opts[k] === v ? " checked" : ""}><span>${l}</span></label>`).join("");
+$("dietLink").innerHTML = diet && diet.profile && diet.profile.goal ? "He elegido el objetivo que pusiste en la calculadora de dieta. Los días que entrenas, la dieta te lo recordará." : "Si usas también la <a href=\"../\">calculadora de dieta</a>, las dos se combinan: la dieta sabrá qué días entrenas.";
+
+// ---------- routine generator ----------
+const AVAIL = { casa: ["none", "chair"], casa_m: ["none", "chair", "db"], gym: ["none", "chair", "db", "bar", "bench", "pull", "cable", "machine", "dip", "cardio"] };
+const PREF = { casa: { none: 2, chair: 2 }, casa_m: { db: 3, none: 2, chair: 2 }, gym: { bar: 4, bench: 4, pull: 4, cable: 4, machine: 4, dip: 3, cardio: 4, db: 3, none: 1, chair: 1 } };
+// one session per muscle group: [name, slots by priority]
+const SES = {
+  sup: ["Tren superior", ["chest_press", "row", "sh_press", "vpull", "chest_incline", "tri", "bi", "sh_lat"]],
+  inf: ["Tren inferior y abdomen", ["squat", "hinge", "lunge", "quad_iso", "ham", "calves", "core", "core"]],
+  full: ["Cuerpo completo y cardio", ["squat", "chest_press", "row", "hinge", "cardio", "sh_press", "core", "bi"]],
+  pt: ["Pecho y tríceps", ["chest_press", "chest_incline", "chest_fly", "tri", "tri", "chest_press", "core", "tri"]],
+  eb: ["Espalda y bíceps", ["vpull", "row", "row", "rear", "bi", "bi", "core", "vpull"]],
+  pg: ["Pierna y glúteo", ["squat", "quad_machine", "hinge", "lunge", "quad_iso", "ham", "glute", "calves"]],
+  hac: ["Hombro, abdomen y cardio", ["sh_press", "sh_lat", "rear", "core", "core", "cardio", "sh_press", "core"]],
+  cuad: ["Pierna (cuádriceps)", ["squat", "quad_machine", "lunge", "quad_iso", "calves", "core", "squat", "core"]],
+  gf: ["Glúteo, femoral y cardio", ["hinge", "glute", "ham", "lunge", "cardio", "core", "glute", "calves"]],
+  pecho: ["Pecho", ["chest_press", "chest_incline", "chest_fly", "chest_press", "core", "chest_incline", "core", "chest_fly"]],
+  esp: ["Espalda", ["vpull", "row", "row", "rear", "hinge", "vpull", "core", "rear"]],
+  ha: ["Hombro y abdomen", ["sh_press", "sh_lat", "rear", "sh_press", "core", "core", "sh_lat", "core"]],
+  bra: ["Brazos", ["bi", "tri", "bi", "tri", "bi", "tri", "core", "core"]]
+};
+const SPLITS = { 2: ["sup", "inf"], 3: ["sup", "inf", "full"], 4: ["pt", "eb", "pg", "hac"], 5: ["pt", "eb", "cuad", "ha", "gf"], 6: ["pecho", "esp", "cuad", "ha", "bra", "gf"] };
+const FALL = { chest_incline: ["chest_press"], chest_fly: ["chest_incline", "chest_press"], quad_machine: ["squat", "lunge"], quad_iso: ["lunge", "squat"], ham: ["hinge", "glute"], glute: ["hinge"], hinge: ["glute"], rear: ["row"], vpull: ["row"], bi: ["row"], tri: ["chest_press"], sh_lat: ["sh_press", "rear"], calves: ["core"], cardio: ["core"], sh_press: ["chest_incline", "chest_press"], row: ["rear"] };
+const ISO = new Set(["chest_fly", "quad_iso", "ham", "tri", "bi", "sh_lat", "rear", "calves"]);
+const WEEK = { 2: [1, 4], 3: [1, 3, 5], 4: [1, 2, 4, 5], 5: [1, 2, 3, 4, 5], 6: [1, 2, 3, 4, 5, 6] };
+const DAYN = ["Domingo", "Lunes", "Martes", "Miércoles", "Jueves", "Viernes", "Sábado"];
+const COUNT = { 30: 4, 45: 5, 60: 6, 90: 8 };
+function rx(ex, o, slot, k) {
+  const lv = +o.level;
+  if (ex.eq === "cardio") return { sets: 1, reps: (o.goal === "perder" ? 20 : 12) + " min", rest: 0 };
+  if (ex.u === "time") { const s = o.goal === "perder" ? 40 : lv === 1 ? 25 : lv === 2 ? 35 : 45; return { sets: 3, reps: s + " s", rest: o.goal === "perder" ? 30 : 45 }; }
+  const iso = ISO.has(slot);
+  if (o.goal === "fuerza") return k < 2 && !iso && ex.eq !== "none" && ex.eq !== "chair" ? { sets: lv === 1 ? 4 : 5, reps: "5", rest: 150 } : { sets: 3, reps: iso ? "10-12" : "6-8", rest: iso ? 75 : 120 };
+  if (o.goal === "perder") return { sets: 3, reps: iso ? "15" : "12-15", rest: 45 };
+  if (o.goal === "forma") return { sets: lv === 1 ? 2 : 3, reps: iso ? "12-15" : "10-12", rest: 60 };
+  return { sets: lv === 1 ? 3 : 4, reps: iso ? "10-15" : lv === 3 ? "6-10" : "8-12", rest: iso ? 60 : 90 };
+}
+// exercises can change every week, every 2 weeks or every calendar month
+const EPOCH = new Date(2026, 0, 5); // a Monday
+function rotInfo(rot) {
+  const now = new Date(); now.setHours(0, 0, 0, 0);
+  if (rot === "0") return { p: 0, next: null };
+  if (rot === "4") return { p: now.getFullYear() * 12 + now.getMonth(), next: new Date(now.getFullYear(), now.getMonth() + 1, 1) };
+  const k = +rot, wk = Math.floor(Math.round((now - EPOCH) / 864e5) / 7), p = Math.floor(wk / k);
+  return { p: p + 1, next: new Date(EPOCH.getFullYear(), EPOCH.getMonth(), EPOCH.getDate() + (p + 1) * k * 7) };
+}
+const MESES = ["enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", "agosto", "septiembre", "octubre", "noviembre", "diciembre"];
+const fmtDay = d => `${DAYN[d.getDay()].toLowerCase()} ${d.getDate()} de ${MESES[d.getMonth()]}`;
+function makePlan(o) {
+  const n = COUNT[o.time], av = AVAIL[o.place], pref = PREF[o.place], rp = rotInfo(o.rot || "0").p;
+  return SPLITS[o.days].map((key, di) => {
+    const [name, slots] = SES[key], used = new Set(), items = [], seen = {};
+    for (const slot of [...slots, "core", "cardio", "core"]) {
+      if (items.length >= n) break;
+      seen[slot] = (seen[slot] || 0) + 1;
+      const ok = e => av.includes(e.eq) && e.lv <= +o.level && !used.has(e.id);
+      let cands = EX.filter(e => e.p.includes(slot) && ok(e));
+      for (const f of FALL[slot] || []) { if (cands.length) break; cands = EX.filter(e => e.p.includes(f) && ok(e)); }
+      if (!cands.length) continue;
+      cands.sort((a, b) => (pref[b.eq] || 0) - (pref[a.eq] || 0) || b.lv - a.lv);
+      const best = pref[cands[0].eq] || 0, top = cands.filter(c => (pref[c.eq] || 0) === best);
+      let ex = top[(di + seen[slot] - 1) % top.length];
+      if (rp) { const pool = cands.filter(c => (pref[c.eq] || 0) >= best - 1); let hs = 0; for (const ch of slot) hs = (hs * 31 + ch.charCodeAt(0)) | 0; ex = pool[((Math.imul(rp, 2654435761) ^ Math.imul(di + 1, 40503) ^ Math.imul(seen[slot], 69069) ^ hs) >>> 0) % pool.length]; }
+      used.add(ex.id);
+      items.push({ id: ex.id, ...rx(ex, o, slot, items.length) });
+    }
+    return { name, items, finisher: o.goal === "perder" && !items.some(it => byId[it.id].g === "cardio") };
+  });
+}
+function plan() { return R.opts.mode === "custom" ? R.custom.days : makePlan(R.opts); }
+function weekdays() { return R.opts.mode === "custom" ? R.custom.days.map(d => d.wd) : WEEK[R.opts.days]; }
+function todayIdx() { return weekdays().indexOf(new Date().getDay()); }
+function rxText(it) { if (/min$/.test(it.reps)) return String(it.reps).replace(" ", "\u00a0") + " a ritmo cómodo"; return `${it.sets}\u00a0×\u00a0${String(it.reps).replace(" ", "\u00a0")}${/s$/.test(it.reps) ? "" : "\u00a0rep."} · descanso ${it.rest >= 120 ? (it.rest / 60).toString().replace(".", ",") + "\u00a0min" : it.rest + "\u00a0s"}`; }
+
+// ---------- rendering of plan, log, library ----------
+const thumbs = {};
+const img = (id, cls) => `<img class="${cls || ""}" data-thumb="${id}" alt="" ${thumbs[id] ? `src="${thumbs[id]}"` : ""} width="72" height="56">`;
+function exOptions() {
+  return `<option value="">Elige un ejercicio…</option>` + Object.entries(GROUPS).map(([g, l]) => `<optgroup label="${l}">${EX.filter(e => e.g === g).sort((a, b) => a.n.localeCompare(b.n, "es")).map(e => `<option value="${e.id}">${esc(e.n)} · ${EQ[e.eq]}</option>`).join("")}</optgroup>`).join("");
+}
+function newItem(id) {
+  const ex = byId[id];
+  if (ex.eq === "cardio") return { id, sets: 1, reps: "15 min", rest: 0 };
+  if (ex.u === "time") return { id, sets: 3, reps: "30 s", rest: 45 };
+  return { id, sets: 3, reps: "10-12", rest: 75 };
+}
+function customDay(d, i) {
+  const wd = [1, 2, 3, 4, 5, 6, 0].map(n => `<option value="${n}"${n === d.wd ? " selected" : ""}>${DAYN[n]}</option>`).join("");
+  return `<article class="day"><header class="ch"><select data-cd="${i}" data-k="wd" aria-label="Día de la semana">${wd}</select><input type="text" data-cd="${i}" data-k="name" value="${esc(d.name)}" maxlength="40" aria-label="Nombre de la sesión del ${DAYN[d.wd].toLowerCase()}"><button type="button" data-delday="${i}">Quitar día</button></header>
+    ${d.items.map((it, j) => { const ex = byId[it.id]; if (!ex) return ""; const k = `${i}.${j}`; return `<div class="ex cx">${img(it.id)}<div><b>${esc(ex.n)}</b>
+      <div class="cxin"><label>Series<input type="number" min="1" max="20" inputmode="numeric" data-ci="${k}" data-k="sets" value="${esc(it.sets)}"></label><label>Repeticiones<input type="text" data-ci="${k}" data-k="reps" value="${esc(it.reps)}" maxlength="12"></label><label>Descanso (s)<input type="number" min="0" max="600" step="15" inputmode="numeric" data-ci="${k}" data-k="rest" value="${esc(it.rest)}"></label></div></div>
+      <div class="cxb"><button type="button" data-see="${it.id}" data-rx="${esc(rxText(it))}">Ver</button><button type="button" data-mv="${k}.-1" aria-label="Subir ${esc(ex.n)}"${j === 0 ? " disabled" : ""}>↑</button><button type="button" data-mv="${k}.1" aria-label="Bajar ${esc(ex.n)}"${j === d.items.length - 1 ? " disabled" : ""}>↓</button><button type="button" data-rm="${k}" aria-label="Quitar ${esc(ex.n)}">Quitar</button></div></div>`; }).join("")}
+    <div class="addx"><select id="add-${i}" aria-label="Ejercicio para añadir al ${DAYN[d.wd].toLowerCase()}">${exOptions()}</select><button type="button" data-add="${i}">Añadir</button></div></article>`;
+}
+function renderToday() {
+  const P = plan(), ti = todayIdx(), d = ti >= 0 ? P[ti] : null;
+  $("today").innerHTML = d && d.items.length ? `<div><span>Hoy, ${DAYN[new Date().getDay()].toLowerCase()}, toca</span><br><b>${esc(d.name)}</b></div><button type="button" data-go="${ti}">Entrenar ahora</button>`
+    : `<div><span>Hoy toca</span><br><b>Descanso</b></div><span class="note" style="color:var(--hero-soft)">Caminar o estirar te ayuda a recuperar.</span>`;
+  R.names = P.map(x => x.name); R.weekdays = weekdays(); save();
+}
+function renderPlan() {
+  const custom = R.opts.mode === "custom", P = plan(), w = weekdays();
+  $("autoOpts").hidden = custom; $("customOpts").hidden = !custom;
+  const ri = rotInfo(R.opts.rot);
+  $("rotNote").textContent = ri.next ? `Te cambiaré parte de los ejercicios el ${fmtDay(ri.next)}. Tus registros se guardan igual.` : "Los ejercicios se mantienen hasta que cambies alguna opción.";
+  $("planNote").textContent = !P.length ? "" : custom ? `${P.length} ${P.length === 1 ? "día" : "días"} · hecha por ti` : `${P.length} sesiones · ${P[0].items.length} ejercicios cada una`;
+  renderToday();
+  if (custom) {
+    $("days").innerHTML = (P.length ? P.map(customDay).join("") : `<p class="empty">Todavía no tienes días. Añade el primero y elige sus ejercicios.</p>`) + `<button type="button" class="go" id="addDay">+ Añadir día</button>`;
+    return;
+  }
+  $("days").innerHTML = P.map((d, i) => `<article class="day"><header><h3>${DAYN[w[i]]} · ${esc(d.name)}</h3><span>${d.items.length} ejercicios</span></header>
+    ${d.items.map(it => `<div class="ex">${img(it.id)}<div><b>${esc(byId[it.id].n)}</b><small>${esc(rxText(it))}</small></div><button type="button" data-see="${it.id}" data-rx="${esc(rxText(it))}">Ver</button></div>`).join("")}
+    ${d.finisher ? `<div class="fin"><b>Para acabar:</b> ${R.opts.place === "gym" ? "15 minutos de cinta inclinada o bici a un ritmo que te deje hablar." : "6 minutos alternando 30 s de saltos de tijera o escaladores y 30 s de descanso."}</div>` : ""}</article>`).join("");
+}
+function lastFor(id) {
+  for (const s of R.log) { const it = s.items.find(x => x.id === id && (x.kg || x.reps)); if (it) return it; }
+  return null;
+}
+function renderLog() {
+  const P = plan(), w = weekdays(), ti = todayIdx();
+  const sel = $("logDay");
+  const DIA0 = ["dom", "lun", "mar", "mié", "jue", "vie", "sáb"], MES0 = ["ene", "feb", "mar", "abr", "may", "jun", "jul", "ago", "sep", "oct", "nov", "dic"];
+  $("hist").innerHTML = R.log.slice(0, 10).map(s => { const [y, m, dd] = s.date.split("-").map(Number), dt = new Date(y, m - 1, dd); return `<li><b>${DIA0[dt.getDay()]} ${dd} ${MES0[m - 1]} · ${esc(s.day)}</b><span>${s.items.filter(x => x.done).length} de ${s.items.length} ejercicios hechos</span></li>`; }).join("");
+  if (!P.length) { sel.innerHTML = ""; $("logList").innerHTML = `<p class="empty" style="padding:14px 16px">Añade días a tu rutina para poder apuntar tus entrenos.</p>`; return; }
+  const cur = sel.value !== "" && +sel.value < P.length ? +sel.value : (ti >= 0 ? ti : 0);
+  sel.innerHTML = P.map((d, i) => `<option value="${i}"${i === cur ? " selected" : ""}>${DAYN[w[i]]} · ${esc(d.name)}</option>`).join("");
+  const d = P[cur];
+  if (!d.items.length) { $("logList").innerHTML = `<p class="empty" style="padding:14px 16px">Este día todavía no tiene ejercicios.</p>`; return; }
+  $("logList").innerHTML = d.items.map((it, i) => {
+    const l = lastFor(it.id), ex = byId[it.id];
+    const lastTxt = l ? `Última vez: ${l.kg ? l.kg + " kg × " : ""}${l.reps || "?"}` : "Primera vez";
+    return `<div class="ex">${img(it.id)}<div><b>${esc(ex.n)}</b><small>${esc(rxText(it))} · ${esc(lastTxt)}</small></div>
+      <div class="f">${ex.eq === "none" || ex.eq === "chair" || ex.u === "time" ? `<span></span>` : `<input type="number" min="0" step="0.5" inputmode="decimal" id="kg-${i}" placeholder="kg" aria-label="Kilos en ${esc(ex.n)}" value="${l && l.kg ? l.kg : ""}">`}
+      <input type="number" min="0" inputmode="numeric" id="rp-${i}" placeholder="${ex.eq === "cardio" ? "min" : ex.u === "time" ? "seg" : "rep"}" aria-label="Repeticiones en ${esc(ex.n)}">
+      <label class="chk"><input type="checkbox" id="ok-${i}">Hecho</label></div></div>`;
+  }).join("");
+  const DIA = ["dom", "lun", "mar", "mié", "jue", "vie", "sáb"], MES = ["ene", "feb", "mar", "abr", "may", "jun", "jul", "ago", "sep", "oct", "nov", "dic"];
+  $("hist").innerHTML = R.log.slice(0, 10).map(s => { const [y, m, dd] = s.date.split("-").map(Number), dt = new Date(y, m - 1, dd); return `<li><b>${DIA[dt.getDay()]} ${dd} ${MES[m - 1]} · ${esc(s.day)}</b><span>${s.items.filter(x => x.done).length} de ${s.items.length} ejercicios hechos</span></li>`; }).join("");
+}
+let filt = "todos";
+function renderLib() {
+  $("filters").innerHTML = [["todos", "Todos"], ...Object.entries(GROUPS)].map(([k, l]) => `<button type="button" data-f="${k}" aria-pressed="${filt === k}">${l}</button>`).join("");
+  const list = EX.filter(e => filt === "todos" || e.g === filt);
+  $("lib").innerHTML = list.map(e => `<button class="lc" type="button" data-see="${e.id}">${img(e.id)}<b>${esc(e.n)}</b><span class="tag">${EQ[e.eq]} · ${["", "Principiante", "Intermedio", "Avanzado"][e.lv]}</span></button>`).join("");
+}
+function fillThumbs() { for (const el of document.querySelectorAll("img[data-thumb]")) { const t = thumbs[el.dataset.thumb]; if (t && el.getAttribute("src") !== t) el.src = t; } }
+function renderAll() { renderPlan(); renderLog(); renderLib(); fillThumbs(); }
+
+// ---------- events ----------
+function copySuggested() {
+  const w = WEEK[R.opts.days];
+  R.custom.days = makePlan(R.opts).map((d, i) => ({ wd: w[i], name: d.name, items: d.items.map(it => ({ id: it.id, sets: it.sets, reps: it.reps, rest: it.rest })) }));
+}
+const sortDays = () => R.custom.days.sort((a, b) => ((a.wd + 6) % 7) - ((b.wd + 6) % 7));
+$("opts").addEventListener("change", e => {
+  if (!e.target.name) return;
+  R.opts[e.target.name] = e.target.value; $("logDay").value = "";
+  if (e.target.name === "mode" && e.target.value === "custom" && !R.custom.days.length) copySuggested();
+  save(); renderAll();
+});
+$("cCopy").addEventListener("click", () => {
+  if (R.custom.days.some(d => d.items.length) && !confirm("Se cambiará tu rutina por la sugerida con tus opciones de «Prepárala tú». ¿Seguir?")) return;
+  copySuggested(); $("logDay").value = ""; save(); renderAll();
+});
+$("cBlank").addEventListener("click", () => {
+  if (R.custom.days.some(d => d.items.length) && !confirm("Se borrarán todos los días y ejercicios de tu rutina. ¿Seguir?")) return;
+  R.custom.days = []; $("logDay").value = ""; save(); renderAll();
+});
+// editing a custom routine: typing saves at once; the page only redraws on structural changes
+$("days").addEventListener("input", e => {
+  const t = e.target;
+  if (t.dataset.ci) {
+    const [i, j] = t.dataset.ci.split(".").map(Number), it = R.custom.days[i] && R.custom.days[i].items[j]; if (!it) return;
+    if (t.dataset.k === "reps") it.reps = t.value.trim() || "10";
+    else it[t.dataset.k] = Math.max(t.dataset.k === "sets" ? 1 : 0, parseInt(t.value, 10) || 0);
+    save();
+  } else if (t.dataset.k === "name" && t.dataset.cd) { R.custom.days[+t.dataset.cd].name = t.value.trim() || "Mi entreno"; save(); }
+});
+$("days").addEventListener("change", e => {
+  const t = e.target;
+  if (t.dataset.k === "wd") { R.custom.days[+t.dataset.cd].wd = +t.value; sortDays(); $("logDay").value = ""; save(); renderAll(); }
+  else if (t.dataset.ci || t.dataset.k === "name") { renderToday(); renderLog(); fillThumbs(); }
+});
+document.addEventListener("click", e => {
+  const D = R.custom.days, t = e.target;
+  const mv = t.closest("[data-mv]");
+  if (mv) { const [i, j, s] = mv.dataset.mv.split(".").map(Number), a = D[i].items; if (a[j + s]) { [a[j], a[j + s]] = [a[j + s], a[j]]; save(); renderAll(); const b = document.querySelector(`[data-mv="${i}.${j + s}.${s}"]`) || document.querySelector(`[data-mv="${i}.${j + s}.${-s}"]`); if (b) b.focus(); } return; }
+  const rm = t.closest("[data-rm]");
+  if (rm) { const [i, j] = rm.dataset.rm.split(".").map(Number); D[i].items.splice(j, 1); save(); renderAll(); return; }
+  const ad = t.closest("[data-add]");
+  if (ad) { const i = +ad.dataset.add, sel = $("add-" + i); if (!sel.value) { sel.focus(); return; } D[i].items.push(newItem(sel.value)); save(); renderAll(); const s2 = $("add-" + i); if (s2) s2.focus(); return; }
+  const dd = t.closest("[data-delday]");
+  if (dd) { const i = +dd.dataset.delday; if (D[i].items.length && !confirm(`¿Quitar el ${DAYN[D[i].wd].toLowerCase()} y sus ejercicios?`)) return; D.splice(i, 1); $("logDay").value = ""; save(); renderAll(); return; }
+  if (t.closest("#addDay")) { const used = new Set(D.map(d => d.wd)), wd = [1, 2, 3, 4, 5, 6, 0].find(n => !used.has(n)); D.push({ wd: wd === undefined ? 1 : wd, name: "Nuevo entreno", items: [] }); sortDays(); save(); renderAll(); return; }
+  const av = t.closest("[data-addv]");
+  if (av) { const i = +$("vAddDay").value, d = D[i]; if (!d) return; d.items.push(newItem(av.dataset.addv)); save(); renderAll(); $("vAddMsg").textContent = `Añadido al ${DAYN[d.wd].toLowerCase()} (${d.name}).`; }
+});
+
+$("logDay").addEventListener("change", () => { renderLog(); fillThumbs(); });
+$("filters").addEventListener("click", e => { const b = e.target.closest("[data-f]"); if (b) { filt = b.dataset.f; renderLib(); fillThumbs(); } });
+document.addEventListener("click", e => {
+  const s = e.target.closest("[data-see]"); if (s) openViewer(s.dataset.see, s.dataset.rx);
+  const g = e.target.closest("[data-go]"); if (g) { $("logDay").value = g.dataset.go; renderLog(); fillThumbs(); $("entrenar").scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" }); }
+});
+const today = () => { const d = new Date(); return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"); };
+$("saveLog").addEventListener("click", () => {
+  const P = plan(), di = +$("logDay").value, d = P[di];
+  if (!d || !d.items.length) return;
+  const items = d.items.map((it, i) => ({ id: it.id, kg: $("kg-" + i) ? parseFloat($("kg-" + i).value) || 0 : 0, reps: parseInt($("rp-" + i).value) || 0, done: $("ok-" + i).checked }));
+  if (!items.some(x => x.done || x.reps || x.kg)) { $("logStatus").textContent = "Marca al menos un ejercicio como hecho."; return; }
+  R.log.unshift({ date: today(), day: d.name, items }); R.log = R.log.slice(0, 120); save();
+  $("logStatus").textContent = "Guardado. ¡Buen trabajo!"; renderLog(); fillThumbs();
+});
+
+// ---------- 3D mannequin ----------
+const D2R = Math.PI / 180;
+function full(k) {
+  const g = (n, d) => { const v = k[n] !== undefined ? k[n] : d; return Array.isArray(v) ? [v[0], v[1]] : [v, null]; };
+  const side = (base, s, defB) => { const own = k[base + s], both = k[base]; const v = own !== undefined ? own : both !== undefined ? both : 0; return Array.isArray(v) ? [v[0], v[1]] : [v, defB]; };
+  const o = { t: k.t || 0 };
+  for (const s of ["L", "R"]) { o["th" + s] = side("th", s, 3); o["sh" + s] = side("sh", s, 3); o["ua" + s] = side("ua", s, 7); o["fa" + s] = side("fa", s, 7); const f = k["fo" + s] !== undefined ? k["fo" + s] : k.fo !== undefined ? k.fo : 90; o["fo" + s] = [f, 0]; }
+  return o;
+}
+function mix(a, b, t) { const o = { t: a.t + (b.t - a.t) * t }; for (const k in a) if (k !== "t") o[k] = [a[k][0] + (b[k][0] - a[k][0]) * t, a[k][1] + (b[k][1] - a[k][1]) * t]; return o; }
+function dir(a, b, s) { const A = a * D2R, B = b * D2R; return [s * Math.sin(B), -Math.cos(A) * Math.cos(B), Math.sin(A) * Math.cos(B)]; }
+const add = (p, d, l) => [p[0] + d[0] * l, p[1] + d[1] * l, p[2] + d[2] * l];
+const L = { torso: 0.52, thigh: 0.44, shin: 0.44, ua: 0.30, fa: 0.27 };
+function solve(pose, ex) {
+  const a = ex.a, P = [0, 0, 0], td = [0, Math.cos(pose.t * D2R), Math.sin(pose.t * D2R)];
+  const pts = { pelvis: P }, neck = add(P, td, L.torso);
+  pts.neck = neck; pts.head = add(neck, td, 0.17); pts.chest = add(P, td, 0.36);
+  for (const [S, s] of [["L", 1], ["R", -1]]) {
+    const hip = [s * 0.1, 0, 0], knee = add(hip, dir(pose["th" + S][0], pose["th" + S][1], s), L.thigh), ankle = add(knee, dir(pose["sh" + S][0], pose["sh" + S][1], s), L.shin);
+    const fd = dir(pose["fo" + S][0], 0, s), nrm = [0, -fd[2], fd[1]];
+    pts["hip" + S] = hip; pts["knee" + S] = knee; pts["ankle" + S] = ankle; pts["fd" + S] = fd;
+    pts["toe" + S] = add(add(ankle, fd, 0.17), nrm, 0.03); pts["heel" + S] = add(ankle, nrm, 0.07);
+    const sh = add(add(neck, td, -0.04), [s, 0, 0], 0.19), el = add(sh, dir(pose["ua" + S][0], pose["ua" + S][1], s), L.ua), fdir = dir(pose["fa" + S][0], pose["fa" + S][1], s), wr = add(el, fdir, L.fa);
+    pts["sh" + S] = sh; pts["el" + S] = el; pts["wr" + S] = wr; pts["hand" + S] = add(wr, fdir, 0.05);
+  }
+  // contact points: [name, radius, part]
+  const C = [["head", 0.11, "head"], ["pelvis", 0.12, "pelvis"], ["chest", 0.11, "chest"], ["kneeL", 0.06, "kneeL"], ["kneeR", 0.06, "kneeR"], ["elL", 0.05, "elL"], ["elR", 0.05, "elR"], ["handL", 0.045, "handL"], ["handR", 0.045, "handR"], ["toeL", 0.02, "footL"], ["toeR", 0.02, "footR"], ["heelL", 0, "footL"], ["heelR", 0, "footR"]];
+  const fl = a.floors || {};
+  let dy;
+  if (a.hang) dy = a.hang - Math.max(pts.handL[1], pts.handR[1]);
+  else { dy = -Infinity; for (const [n, r, part] of C) { if (a.only && !a.only.includes(part)) continue; const f = fl[part] !== undefined ? fl[part] : 0; if (f < -1) continue; dy = Math.max(dy, f - (pts[n][1] - r)); } }
+  const an = a.anchor || "foot", az = an === "foot" ? (pts.ankleL[2] + pts.ankleR[2]) / 2 : an === "footL" ? pts.ankleL[2] : an === "handL" ? (pts.handL[2] + pts.handR[2]) / 2 : pts.pelvis[2];
+  for (const k in pts) if (!/^fd/.test(k)) { pts[k] = [pts[k][0], pts[k][1] + dy, pts[k][2] - az]; }
+  return pts;
+}
+let three = null;
+function initThree() {
+  if (three || !window.THREE) return three;
+  const T = window.THREE;
+  const scene = new T.Scene();
+  const cam = new T.PerspectiveCamera(36, 1, 0.1, 50);
+  scene.add(new T.HemisphereLight(0xfff8f0, 0xb8987a, 0.62));
+  const fill = new T.DirectionalLight(0xffe6d0, 0.32); fill.position.set(-3, 2.2, 1.5); scene.add(fill);
+  const rim = new T.DirectionalLight(0xffffff, 0.4); rim.position.set(-1, 3, -4); scene.add(rim);
+  const sun = new T.DirectionalLight(0xffffff, 0.82); sun.position.set(2.5, 5, 3); sun.castShadow = true; sun.shadow.mapSize.set(2048, 2048); sun.shadow.bias = -0.0004; sun.shadow.normalBias = 0.015;
+  Object.assign(sun.shadow.camera, { left: -2.5, right: 2.5, top: 3, bottom: -2.5 }); scene.add(sun);
+  const floor = new T.Mesh(new T.CircleGeometry(4, 48), new T.ShadowMaterial({ opacity: 0.2 }));
+  floor.rotation.x = -Math.PI / 2; floor.receiveShadow = true; scene.add(floor);
+  const mat = new T.Mesh(new T.CircleGeometry(1.15, 48), new T.MeshStandardMaterial({ color: 0xea580c, transparent: true, opacity: 0.1, roughness: 1 }));
+  mat.rotation.x = -Math.PI / 2; mat.position.y = 0.001; scene.add(mat);
+  const wood = new T.MeshStandardMaterial({ color: 0xe9d2b0, roughness: 0.48 }), joint = new T.MeshStandardMaterial({ color: 0xc9a173, roughness: 0.42 }), hot = new T.MeshStandardMaterial({ color: 0xff6d1a, roughness: 0.42 });
+  const shoe = new T.MeshStandardMaterial({ color: 0x2f2b28, roughness: 0.7 }), eye = new T.MeshStandardMaterial({ color: 0x3a2716, roughness: 0.3 });
+  const body = new T.Group(); scene.add(body);
+  // smooth wooden-mannequin shapes: lathe profiles (radius, height) from the near joint (-0.5) to the far one (+0.5)
+  const lathe = pts => new T.LatheGeometry(pts.map(([r, y]) => new T.Vector2(r, y)), 28);
+  const limb = (r0, rm, at, r1) => lathe([[0.001, -0.5], [r0 * 0.75, -0.497], [r0, -0.44], [rm, at], [r1, 0.42], [r1 * 0.75, 0.497], [0.001, 0.5]]);
+  const mesh = (g, m) => { const o = new T.Mesh(g, m || wood); o.castShadow = true; o.receiveShadow = true; body.add(o); return o; };
+  const sph = (r, m) => mesh(new T.SphereGeometry(r, 24, 18), m || joint);
+  const M = {
+    torso: mesh(lathe([[0.001, -0.5], [0.1, -0.49], [0.125, -0.42], [0.114, -0.18], [0.138, 0.06], [0.162, 0.27], [0.156, 0.39], [0.122, 0.47], [0.06, 0.5], [0.001, 0.5]])),
+    pelvis: sph(0.13, wood), head: sph(0.105, wood), neck: mesh(new T.CylinderGeometry(0.042, 0.05, 1, 16)),
+    eyeL: sph(0.013, eye), eyeR: sph(0.013, eye)
+  };
+  M.pelvis.scale.set(1.22, 0.78, 0.86); M.head.scale.set(0.92, 1.1, 1);
+  const G = { thigh: limb(0.084, 0.08, -0.18, 0.056), shin: limb(0.058, 0.063, -0.28, 0.04), ua: limb(0.06, 0.058, -0.2, 0.044), fa: limb(0.05, 0.049, -0.3, 0.034), hand: new T.SphereGeometry(0.05, 18, 14), foot: new T.SphereGeometry(0.5, 24, 16) };
+  for (const S of ["L", "R"]) {
+    M["thigh" + S] = mesh(G.thigh); M["shin" + S] = mesh(G.shin); M["ua" + S] = mesh(G.ua); M["fa" + S] = mesh(G.fa);
+    M["kneeJ" + S] = sph(0.06); M["hipJ" + S] = sph(0.078); M["elJ" + S] = sph(0.05); M["shJ" + S] = sph(0.068); M["ankJ" + S] = sph(0.043); M["wrJ" + S] = sph(0.036);
+    M["hand" + S] = mesh(G.hand); M["hand" + S].scale.set(0.8, 1.25, 0.55);
+    M["foot" + S] = mesh(G.foot, shoe); M["foot" + S].scale.set(0.1, 0.075, 0.25);
+  }
+  const props = new T.Group(); scene.add(props);
+  const metal = new T.MeshStandardMaterial({ color: 0x3a4540, metalness: 0.6, roughness: 0.35 }), plate = new T.MeshStandardMaterial({ color: 0x1c2420, roughness: 0.7 }), pad = new T.MeshStandardMaterial({ color: 0x2b2522, roughness: 0.8 });
+  three = { T, scene, cam, M, body, props, wood, hot, metal, plate, pad, renderer: null, canvas: null };
+  return three;
+}
+const UP = [0, 1, 0];
+function placeSeg(m, p1, p2, sx = 1, sz = 1) {
+  const T = three.T, a = new T.Vector3(...p1), b = new T.Vector3(...p2), d = b.clone().sub(a), len = d.length();
+  m.position.copy(a).add(b).multiplyScalar(0.5); m.scale.set(sx, Math.max(len, 0.001), sz);
+  m.quaternion.setFromUnitVectors(new T.Vector3(0, 1, 0), d.normalize());
+}
+function buildProps(ex) {
+  const { T, props, metal, plate, pad } = three;
+  while (props.children.length) props.remove(props.children[0]);
+  const list = (ex.a.prop || "").split(" ").filter(Boolean), out = {};
+  const mk = (geo, mat) => { const m = new T.Mesh(geo, mat); m.castShadow = true; m.receiveShadow = true; return m; };
+  const put = m => { props.add(m); return m; };
+  const barbell = (len, r) => { const g = new T.Group(); const bar = mk(new T.CylinderGeometry(0.015, 0.015, len, 10), metal); bar.rotation.z = Math.PI / 2; g.add(bar); for (const x of [-(len / 2 - 0.18), len / 2 - 0.18]) { const p = mk(new T.CylinderGeometry(r, r, 0.05, 28), plate); p.rotation.z = Math.PI / 2; p.position.x = x; g.add(p); } return put(g); };
+  const dumb = vertical => { const g = new T.Group(); const bar = mk(new T.CylinderGeometry(0.014, 0.014, 0.26, 8), metal); bar.rotation.z = Math.PI / 2; g.add(bar); for (const x of [-0.1, 0.1]) { const p = mk(new T.CylinderGeometry(0.055, 0.055, 0.06, 18), plate); p.rotation.z = Math.PI / 2; p.position.x = x; g.add(p); } if (vertical) g.rotation.z = Math.PI / 2; return put(g); };
+  const box = mat => put(mk(new T.BoxGeometry(1, 1, 1), mat));
+  const rod = (r, mat) => put(mk(new T.CylinderGeometry(r, r, 1, 12), mat));
+  for (const p of list) {
+    if (p === "bar" || p === "barBack" || p === "barHip") out.bar = barbell(1.8, 0.22);
+    if (p === "barShort") out.bar = barbell(1.2, 0.12);
+    if (p === "db2") { out.dbL = dumb(); out.dbR = dumb(); }
+    if (p === "db1") out.db1 = dumb(true);
+    if (p === "bench") { const b = mk(new T.BoxGeometry(0.32, 0.06, 1.15), pad); b.position.set(0, 0.41, -0.32); put(b); const leg = mk(new T.BoxGeometry(0.22, 0.38, 0.9), metal); leg.position.set(0, 0.19, -0.32); put(leg); }
+    if (p === "benchCross") out.benchCross = put(mk(new T.BoxGeometry(1.1, 0.42, 0.36), pad));
+    if (/^chair/.test(p)) { const c = new T.Group(); const seat = mk(new T.BoxGeometry(0.45, 0.05, 0.42), pad); seat.position.y = 0.425; c.add(seat); for (const [x, z] of [[-0.19, -0.18], [0.19, -0.18], [-0.19, 0.18], [0.19, 0.18]]) { const l = mk(new T.BoxGeometry(0.035, 0.4, 0.035), metal); l.position.set(x, 0.2, z); c.add(l); } out.chair = put(c); out.chairMode = p; }
+    if (p === "pullbar") { const g = new T.Group(); const bar = mk(new T.CylinderGeometry(0.018, 0.018, 1.4, 10), metal); bar.rotation.z = Math.PI / 2; bar.position.y = ex.a.hang; g.add(bar); for (const x of [-0.7, 0.7]) { const post = mk(new T.CylinderGeometry(0.03, 0.03, ex.a.hang, 10), metal); post.position.set(x, ex.a.hang / 2, 0); g.add(post); } put(g); }
+    if (p === "seat") { out.seat = box(pad); out.seatPost = rod(0.035, metal); }
+    if (p === "back") out.back = put(mk(new T.BoxGeometry(0.42, 0.62, 0.07), pad));
+    if (p === "cable") {
+      const [x, y, z] = ex.a.cable, H = Math.max(y + 0.15, 1.3), pz = ex.a.post || Math.max(z + 0.1, 0.45);
+      const post = mk(new T.BoxGeometry(0.12, H, 0.12), metal); post.position.set(x, H / 2, pz); put(post);
+      if (pz > z + 0.11) { const beam = mk(new T.BoxGeometry(0.08, 0.08, pz - z), metal); beam.position.set(x, y + 0.07, (pz + z) / 2); put(beam); }
+      const wheel = mk(new T.CylinderGeometry(0.06, 0.06, 0.03, 16), plate); wheel.rotation.z = Math.PI / 2; wheel.position.set(x, y, z); put(wheel);
+      out.wire = rod(0.005, metal); out.handle = rod(0.014, metal); out.handle.rotation.z = Math.PI / 2;
+    }
+    if (p === "legpress") out.plat = put(mk(new T.BoxGeometry(0.6, 0.04, 0.42), metal));
+    if (p === "pad" || p === "padBack") { out.pad = rod(0.05, pad); out.pad.rotation.z = Math.PI / 2; out.pad.scale.y = 0.36; out.padSide = p === "pad" ? 1 : -1; }
+    if (p === "benchUnder") { out.bu = box(pad); out.buLeg = box(metal); }
+    if (p === "handles") { out.hL = rod(0.018, metal); out.hR = rod(0.018, metal); out.hL.scale.y = out.hR.scale.y = 0.16; }
+    if (p === "parallels") { out.parL = rod(0.022, metal); out.parR = rod(0.022, metal); out.parL.rotation.x = out.parR.rotation.x = Math.PI / 2; out.parL.scale.y = out.parR.scale.y = 0.9; out.pp = [0, 1, 2, 3].map(() => rod(0.025, metal)); }
+    if (p === "treadmill") { const d = mk(new T.BoxGeometry(0.75, 0.12, 1.7), pad); d.position.set(0, 0.06, -0.1); put(d); for (const x of [-0.33, 0.33]) { const s = mk(new T.BoxGeometry(0.05, 1.1, 0.05), metal); s.position.set(x, 0.6, 0.72); put(s); } const c = mk(new T.BoxGeometry(0.75, 0.22, 0.12), plate); c.position.set(0, 1.15, 0.72); put(c); }
+    if (p === "bike") { const w = mk(new T.CylinderGeometry(0.22, 0.22, 0.06, 28), plate); w.rotation.z = Math.PI / 2; w.position.set(0, 0.32, 0.62); put(w); const base = mk(new T.BoxGeometry(0.5, 0.05, 1.1), metal); base.position.set(0, 0.025, 0.25); put(base); out.saddle = box(pad); out.sPost = rod(0.03, metal); out.hb = rod(0.018, metal); out.hb.rotation.z = Math.PI / 2; out.hb.scale.y = 0.45; out.hPost = rod(0.03, metal); }
+  }
+  return out;
+}
+let PR = {};
+function pose(ex, pts) {
+  const { M, wood, hot } = three, hi = new Set(ex.hi || []), TT = three.T, VV = (x, y, z) => new TT.Vector3(x, y, z);
+  placeSeg(M.torso, pts.pelvis, pts.neck, 1.05, 0.72); placeSeg(M.neck, pts.neck, pts.head);
+  const td = [pts.neck[0] - pts.pelvis[0], pts.neck[1] - pts.pelvis[1], pts.neck[2] - pts.pelvis[2]], tn = VV(...td).normalize(), fr = VV(0, -tn.z, tn.y);
+  const tq = new TT.Quaternion().setFromUnitVectors(VV(0, 1, 0), tn);
+  M.pelvis.position.set(...pts.pelvis); M.pelvis.quaternion.copy(tq); M.head.position.set(...pts.head); M.head.quaternion.copy(tq);
+  for (const [k, s] of [["eyeL", 1], ["eyeR", -1]]) M[k].position.set(pts.head[0] + s * 0.036, pts.head[1] + fr.y * 0.094 + tn.y * 0.024, pts.head[2] + fr.z * 0.094 + tn.z * 0.024);
+  M.torso.material = hi.has("torso") ? hot : wood; M.pelvis.material = hi.has("pelvis") ? hot : wood;
+  for (const S of ["L", "R"]) {
+    placeSeg(M["thigh" + S], pts["hip" + S], pts["knee" + S]); placeSeg(M["shin" + S], pts["knee" + S], pts["ankle" + S]);
+    placeSeg(M["ua" + S], pts["sh" + S], pts["el" + S]); placeSeg(M["fa" + S], pts["el" + S], pts["wr" + S]);
+    for (const [j, q] of [["kneeJ", "knee"], ["hipJ", "hip"], ["elJ", "el"], ["shJ", "sh"], ["ankJ", "ankle"], ["wrJ", "wr"]]) M[j + S].position.set(...pts[q + S]);
+    const w = pts["wr" + S], e = pts["el" + S], hd = VV(w[0] - e[0], w[1] - e[1], w[2] - e[2]).normalize();
+    M["hand" + S].position.set(...pts["hand" + S]); M["hand" + S].quaternion.setFromUnitVectors(VV(0, 1, 0), hd);
+    const fd = pts["fd" + S], f = M["foot" + S], c = add(add(pts["ankle" + S], fd, 0.08), [0, -fd[2], fd[1]], 0.035);
+    f.position.set(...c); f.quaternion.setFromUnitVectors(VV(0, 0, 1), VV(...fd));
+    M["thigh" + S].material = hi.has("thigh") ? hot : wood; M["shin" + S].material = hi.has("shin") ? hot : wood; M["ua" + S].material = hi.has("ua") ? hot : wood; M["fa" + S].material = hi.has("fa") ? hot : wood;
+  }
+  const mid = (a, b) => [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2, (a[2] + b[2]) / 2], T = three.T, V = (x, y, z) => new T.Vector3(x, y, z);
+  const hm = mid(pts.handL, pts.handR);
+  if (PR.bar) { if (/barHip/.test(ex.a.prop)) PR.bar.position.set(pts.pelvis[0], pts.pelvis[1] + 0.17, pts.pelvis[2] + 0.02); else PR.bar.position.set(0, hm[1], hm[2]); }
+  if (PR.dbL) { PR.dbL.position.set(...pts.handL); PR.dbR.position.set(...pts.handR); }
+  if (PR.db1) PR.db1.position.set(0, hm[1] + 0.02, hm[2]);
+  if (PR.chair) { if (PR.chairMode === "chairFootR") PR.chair.position.set(pts.toeR[0], 0, pts.ankleR[2] - 0.05); else if (PR.chairMode === "chairHandsF") PR.chair.position.set(0, 0, pts.handL[2] + 0.13); else if (PR.chairMode === "chairFeet") PR.chair.position.set(0, 0, (pts.toeL[2] + pts.toeR[2]) / 2 - 0.04); else PR.chair.position.set(0, 0, pts.handL[2] - 0.14); }
+  if (PR.benchCross) PR.benchCross.position.set(0, 0.21, pts.chest[2] - 0.02);
+  const tv = V(...td).normalize(), front = V(0, -tv.z, tv.y);
+  if (PR.seat) { const top = pts.pelvis[1] - 0.12; PR.seat.scale.set(0.46, 0.06, 0.44); PR.seat.position.set(0, top - 0.03, pts.pelvis[2] + 0.04); PR.seatPost.scale.y = Math.max(top - 0.06, 0.01); PR.seatPost.position.set(0, (top - 0.06) / 2, pts.pelvis[2] + 0.04); }
+  if (PR.back) { const m = mid(pts.pelvis, pts.neck); PR.back.position.set(m[0] - front.x * 0.2, m[1] - front.y * 0.2, m[2] - front.z * 0.2); PR.back.quaternion.setFromUnitVectors(V(0, 1, 0), tv); }
+  if (PR.wire) { placeSeg(PR.wire, ex.a.cable, hm); PR.handle.position.set(...hm); PR.handle.scale.y = ex.a.handle || 0.25; }
+  if (PR.plat) { const am = mid(pts.ankleL, pts.ankleR), hp = mid(pts.hipL, pts.hipR), ld = V(am[0] - hp[0], am[1] - hp[1], am[2] - hp[2]).normalize(); PR.plat.position.set(am[0] + ld.x * 0.1, am[1] + ld.y * 0.1, am[2] + ld.z * 0.1); PR.plat.quaternion.setFromUnitVectors(V(0, 1, 0), ld); }
+  if (PR.pad) { const am = mid(pts.ankleL, pts.ankleR), kn = mid(pts.kneeL, pts.kneeR), sd = V(am[0] - kn[0], am[1] - kn[1], am[2] - kn[2]).normalize(), s = PR.padSide; PR.pad.position.set(0, am[1] + sd.z * 0.09 * s, am[2] - sd.y * 0.09 * s); }
+  if (PR.bu) { const top = Math.min(pts.pelvis[1], pts.chest[1]) - 0.11, zc = pts.pelvis[2] + 0.2; PR.bu.scale.set(0.34, 0.06, 1.3); PR.bu.position.set(0, top - 0.03, zc); PR.buLeg.scale.set(0.12, top - 0.06, 0.5); PR.buLeg.position.set(0, (top - 0.06) / 2, zc); }
+  if (PR.hL) { PR.hL.position.set(...pts.handL); PR.hR.position.set(...pts.handR); }
+  if (PR.parL) { const y = ex.a.hang - 0.02, z = hm[2]; PR.parL.position.set(pts.handL[0], y, z); PR.parR.position.set(pts.handR[0], y, z); PR.pp.forEach((m, i) => { const x = i < 2 ? pts.handL[0] : pts.handR[0], zz = z + (i % 2 ? 0.4 : -0.4); m.scale.y = y; m.position.set(x, y / 2, zz); }); }
+  if (PR.saddle) { const top = pts.pelvis[1] - 0.12; PR.saddle.scale.set(0.2, 0.06, 0.28); PR.saddle.position.set(0, top - 0.03, pts.pelvis[2]); PR.sPost.scale.y = top - 0.06; PR.sPost.position.set(0, (top - 0.06) / 2, pts.pelvis[2]); PR.hb.position.set(0, hm[1], hm[2]); PR.hPost.scale.y = hm[1]; PR.hPost.position.set(0, hm[1] / 2, hm[2] + 0.03); }
+}
+// ---------- viewer ----------
+let cur = null, playing = true, slow = false, az = 58, auto = false, tStart = 0, raf = 0, frame = null;
+function ease(x) { return x < 0.5 ? 2 * x * x : 1 - (-2 * x + 2) ** 2 / 2; }
+function phase(ex, t) {
+  const d = (ex.a.dur || 1.8) * (slow ? 2.2 : 1), cyc = d * 2 + 0.7, u = (t % cyc);
+  if (ex.a.cont) { const v = t % (2 * d); return v < d ? ease(v / d) : 1 - ease((v - d) / d); }
+  if (u < 0.35) return 0; if (u < 0.35 + d) return ease((u - 0.35) / d); if (u < 0.7 + d) return 1; return 1 - ease((u - 0.7 - d) / d);
+}
+function frameFor(ex) {
+  const A = full(ex.a.keys[0]), B = full(ex.a.keys[1]), pA = solve(A, ex), pB = solve(B, ex);
+  let mn = [9, 9, 9], mx = [-9, -9, -9];
+  for (const p of [pA, pB]) for (const k in p) if (!/^fd/.test(k)) for (let i = 0; i < 3; i++) { mn[i] = Math.min(mn[i], p[k][i]); mx[i] = Math.max(mx[i], p[k][i]); }
+  mn[1] = Math.min(mn[1], 0); if (ex.a.hang) mx[1] = Math.max(mx[1], ex.a.hang + 0.1);
+  const c = [(mn[0] + mx[0]) / 2, (mn[1] + mx[1]) / 2, (mn[2] + mx[2]) / 2], size = Math.max(mx[1] - mn[1], (mx[2] - mn[2]) * 0.9, 1.1);
+  return { A, B, c, dist: size * 1.6 + 0.55 };
+}
+function setCam(W, H) {
+  const { cam } = three, r = az * D2R, d = frame.dist * (W / H < 0.9 ? 1.25 : 1);
+  cam.aspect = W / H; cam.updateProjectionMatrix();
+  cam.position.set(frame.c[0] + Math.sin(r) * d, frame.c[1] + d * 0.42, frame.c[2] + Math.cos(r) * d); cam.lookAt(frame.c[0], frame.c[1], frame.c[2]);
+}
+function ensureRenderer() {
+  if (three.renderer) return true;
+  try {
+    const rd = new three.T.WebGLRenderer({ antialias: true, alpha: true }); rd.setPixelRatio(Math.min(devicePixelRatio || 1, 2)); rd.shadowMap.enabled = true; rd.shadowMap.type = three.T.PCFSoftShadowMap;
+    three.renderer = rd; three.canvas = rd.domElement; $("stage").prepend(rd.domElement); bindDrag(rd.domElement); return true;
+  } catch (e) { return false; }
+}
+function loop(now) {
+  raf = requestAnimationFrame(loop);
+  const st = $("stage"), W = st.clientWidth, H = st.clientHeight; if (!W) return;
+  const rd = three.renderer; if (rd.domElement.width !== Math.round(W * rd.getPixelRatio())) rd.setSize(W, H, false);
+  if (playing) tStart += (now - (loop.last || now)) / 1000; loop.last = now;
+  if (auto) az += 0.25;
+  const p = solve(mix(frame.A, frame.B, phase(cur, tStart)), cur); pose(cur, p); setCam(W, H); rd.render(three.scene, three.cam);
+}
+function openViewer(id, rxTxt) {
+  const ex = byId[id]; if (!ex) return; cur = ex;
+  $("vTitle").textContent = ex.n;
+  const alt = byId[ex.alt];
+  $("vInfo").innerHTML = `<h3>Músculos que trabaja</h3><div class="mus">${ex.m.map(m => `<span>${esc(m)}</span>`).join("")}</div>
+    ${rxTxt ? `<p class="rx">En tu rutina: ${esc(rxTxt)}</p>` : ""}
+    <h3>Cómo se hace</h3><ol>${ex.s.map(s => `<li>${esc(s)}</li>`).join("")}</ol>
+    <h3>Errores típicos</h3><ul>${ex.e.map(s => `<li>${esc(s)}</li>`).join("")}</ul>
+    <p class="note" style="margin-top:12px">Material: ${EQ[ex.eq]}. En naranja, la zona que más trabaja.</p>
+    ${alt ? `<button type="button" data-see="${alt.id}" style="margin-top:12px">Alternativa: ${esc(alt.n)}</button>` : ""}
+    ${R.opts.mode === "custom" && R.custom.days.length ? `<div class="addv"><label>Añadir a <select id="vAddDay">${R.custom.days.map((d, i) => `<option value="${i}">${DAYN[d.wd]} · ${esc(d.name)}</option>`).join("")}</select></label><button type="button" class="go" data-addv="${ex.id}">Añadir a mi rutina</button><span class="note" id="vAddMsg" aria-live="polite"></span></div>` : ""}`;
+  const dlg = $("viewer"); if (!dlg.open) dlg.showModal();
+  const fail = $("stage").querySelector(".fail"); if (fail) fail.remove();
+  if (!initThree() || !ensureRenderer()) { $("stage").insertAdjacentHTML("beforeend", `<div class="fail">No se ha podido cargar el muñeco 3D en este navegador. Sigue los pasos de la derecha.</div>`); return; }
+  PR = buildProps(ex); frame = frameFor(ex); tStart = 0; az = /bar|bench/.test(ex.a.prop || "") ? 28 : 58;
+  cancelAnimationFrame(raf); loop.last = 0; raf = requestAnimationFrame(loop);
+}
+function closeViewer() { cancelAnimationFrame(raf); if ($("viewer").open) $("viewer").close(); }
+$("vClose").addEventListener("click", closeViewer);
+$("viewer").addEventListener("close", () => cancelAnimationFrame(raf));
+$("viewer").addEventListener("click", e => { if (e.target === $("viewer")) closeViewer(); });
+$("cPlay").addEventListener("click", e => { playing = !playing; e.target.textContent = playing ? "Pausa" : "Seguir"; e.target.setAttribute("aria-pressed", String(!playing)); });
+$("cSlow").addEventListener("click", e => { slow = !slow; e.target.setAttribute("aria-pressed", String(slow)); });
+document.querySelectorAll("[data-view]").forEach(b => b.addEventListener("click", () => { auto = false; az = { side: 90, front: 0, three: 58 }[b.dataset.view]; }));
+function bindDrag(el) {
+  let x0 = null;
+  el.addEventListener("pointerdown", e => { x0 = e.clientX; el.setPointerCapture(e.pointerId); el.style.cursor = "grabbing"; });
+  el.addEventListener("pointermove", e => { if (x0 === null) return; az -= (e.clientX - x0) * 0.5; x0 = e.clientX; });
+  const up = () => { x0 = null; el.style.cursor = "grab"; };
+  el.addEventListener("pointerup", up); el.addEventListener("pointercancel", up);
+}
+// ---------- thumbnails (rendered once with the same mannequin) ----------
+function makeThumbs() {
+  if (!initThree()) return;
+  let rd;
+  try { rd = new three.T.WebGLRenderer({ antialias: true, alpha: true, preserveDrawingBuffer: true }); } catch (e) { return; }
+  rd.setPixelRatio(1); rd.setSize(240, 180, false); rd.shadowMap.enabled = true; rd.shadowMap.type = three.T.PCFSoftShadowMap;
+  let i = 0;
+  const step = () => {
+    if (i >= EX.length) { rd.dispose(); rd.forceContextLoss && rd.forceContextLoss(); return; }
+    const ex = EX[i++], prevCur = cur, prevFrame = frame, prevPR = PR, prevAz = az;
+    PR = buildProps(ex); frame = frameFor(ex); az = /bar|bench/.test(ex.a.prop || "") ? 28 : 50;
+    pose(ex, solve(mix(frame.A, frame.B, 0.85), ex)); setCam(240, 180); rd.render(three.scene, three.cam);
+    try { thumbs[ex.id] = rd.domElement.toDataURL("image/webp", 0.85); } catch (e) {}
+    if (prevFrame && $("viewer").open) { PR = buildProps(prevCur); frame = prevFrame; az = prevAz; } else { PR = prevPR; frame = prevFrame; az = prevAz; }
+    fillThumbs();
+    setTimeout(step, 16);
+  };
+  step();
+}
+renderAll();
+if (window.THREE) setTimeout(makeThumbs, 50);
+}
+</script>
+</body>
+</html>

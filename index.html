@@ -32,6 +32,9 @@ a{color:inherit}
 .in{max-width:1180px;margin-inline:auto}
 header.band{background:var(--hero);color:#fff;padding-bottom:clamp(20px,3vw,32px)}
 header .note{color:#cfe8da}
+.tabs{display:flex;gap:6px;margin-bottom:18px;flex-wrap:wrap}
+.tabs a{color:#fff;text-decoration:none;font-weight:700;padding:8px 16px;border-radius:99px;border:1.5px solid rgba(255,255,255,.35);min-height:40px;display:inline-flex;align-items:center}
+.tabs a[aria-current]{background:#c6f36b;color:#0b3d27;border-color:#c6f36b}
 .top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:12px 32px}
 .top p{color:#d8efe2;max-width:56ch;margin-top:8px}
 .note{font-size:13px;color:var(--soft)}
@@ -142,6 +145,7 @@ footer .in{display:grid;gap:6px}
 <header class="band">
   <div class="in top">
     <div>
+      <nav class="tabs" aria-label="Secciones"><a href="./" aria-current="page">Dieta</a><a href="rutinas/">Rutinas</a></nav>
       <h1>CalculaTuDieta</h1>
       <p>Escribe lo que lleva tu plato y te digo sus calorías, proteínas, carbohidratos y grasas. Cuantos más gramos indiques, más exacto es el cálculo.</p>
       <div class="how"><span><b>1</b>Escribe tu plato y pulsa «Calcular plato»</span><span><b>2</b>Corrige los gramos si los sabes</span><span><b>3</b>Guárdalo en tu día</span></div>
@@ -687,7 +691,11 @@ function planHTML() {
     ${meal.sum.kcal < t.kcal * 0.85 && !light ? `<p class="note" style="margin-top:8px">Se queda algo corto: aumenta un poco las raciones para llegar a las ${r0(t.kcal)} kcal.</p>` : ""}<p class="sum">Con esto sumas ${r0(meal.sum.kcal)} kcal · ${r0(meal.sum.prot)} g proteína · ${r0(meal.sum.carb)} g carbohidratos · ${r0(meal.sum.fat)} g grasa · ${r0(meal.sum.fib)} g fibra</p></article>`).join("");
   const dt = S.draft.type, draftOpen = S.draft.items.length && !S.draft.editing;
   if (draftOpen && missing.some(m => m[0] === dt)) tips.push({ c: "var(--btn)", t: `Tu plato de ${dt.toLowerCase()} aún no cuenta`, p: `Lo que tienes arriba (${r0(totals(S.draft.items).kcal)} kcal) no está guardado. Pulsa «Guardar en mi día» y recalculo el reparto.` });
-  if (S.profile.goal === "rendimiento") tips.push({ c: "var(--carb)", t: "Antes y después de entrenar", p: "Come carbohidratos 2-3 horas antes (arroz, pan, fruta) y, al acabar, unos 20-30 g de proteína con algo de carbohidrato." });
+  let rut = null; try { rut = JSON.parse(localStorage.getItem("ctd-rutina-v1")); } catch (e) {}
+  const wi = rut && rut.weekdays ? rut.weekdays.indexOf(new Date().getDay()) : -1;
+  if (wi >= 0 && rut.names) tips.unshift({ c: "var(--btn)", t: `Hoy entrenas: ${rut.names[wi]}`, p: "Come carbohidratos 2-3 horas antes (arroz, pan, fruta) y, al acabar, 20-30 g de proteína con algo de carbohidrato, por ejemplo un yogur proteico con plátano." });
+  else if (rut && rut.weekdays) tips.push({ c: "var(--fib)", t: "Hoy descansas del gimnasio", p: "Mantén la proteína alta para recuperar y aprovecha para caminar un rato." });
+  if (S.profile.goal === "rendimiento" && wi < 0) tips.push({ c: "var(--carb)", t: "Antes y después de entrenar", p: "Come carbohidratos 2-3 horas antes (arroz, pan, fruta) y, al acabar, unos 20-30 g de proteína con algo de carbohidrato." });
   if (rem.prot < -0.25 * tg.prot) tips.push({ c: "var(--prot)", t: "Vas sobrado de proteína", p: "No hace falta más hoy: en lo que te queda, prioriza verdura y carbohidrato." });
   const html = `<div class="plan"><h3 class="big">${esc(head)}</h3><p class="lead">${esc(sub)}</p>${split}${extraNote}${cards ? `<div class="pms">${cards}</div><p class="note">Pesos de arroz, pasta, patata y legumbres ya cocinados. Son ejemplos: puedes cambiar un alimento por la alternativa que aparece al lado.</p>` : ""}</div>`;
   return { html, tips };

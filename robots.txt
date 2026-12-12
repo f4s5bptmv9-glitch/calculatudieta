@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://www.TU-DOMINIO.com/sitemap.xml
+Sitemap: https://f4s5bptmv9-glitch.github.io/calculatudieta/sitemap.xml
