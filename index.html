@@ -39,7 +39,7 @@ header .note{color:#cfe8da}
 .top p{color:#d8efe2;max-width:56ch;margin-top:8px}
 .note{font-size:13px;color:var(--soft)}
 .first{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(20px,3vw,40px);align-items:start}
-@media(max-width:860px){.first{grid-template-columns:minmax(0,1fr)}.picwrap{order:-1}}
+@media(max-width:860px){.first{grid-template-columns:minmax(0,1fr)}}
 .card{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:clamp(16px,2.4vw,24px)}
 label{display:block;font-weight:700;font-size:15px;margin-bottom:6px}
 textarea,input,select{font:16px/1.4 Figtree,system-ui,sans-serif;color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:12px;padding:11px 12px;width:100%}
@@ -139,23 +139,70 @@ footer .in{display:grid;gap:6px}
 .foot a:hover{text-decoration:underline}
 .plate-ring{transition:stroke-dasharray .6s ease,stroke-dashoffset .6s ease}
 @media(prefers-reduced-motion:reduce){.plate-ring,.bar i,.goal .track i{transition:none}}
+/* ---------- hero: the product itself, a plate that fills up ---------- */
+header.band.hero{background:radial-gradient(circle at 88% 12%,rgba(198,243,107,.22),transparent 38%),radial-gradient(circle at 0% 100%,rgba(0,0,0,.18),transparent 45%),var(--hero);padding-block:clamp(24px,4.5vw,60px)}
+.hgrid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:clamp(20px,4vw,56px);align-items:center}
+@media(max-width:860px){.hgrid{grid-template-columns:minmax(0,1fr)}}
+.eyebrow{font-weight:800;font-size:14px;letter-spacing:.08em;text-transform:uppercase;color:#c6f36b;margin-bottom:6px}
+.hero h1{font-size:clamp(34px,5.2vw,56px)}
+.lead{color:#d8efe2;max-width:54ch;margin-top:12px;font-size:17px}
+.hchips{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.hchips span{display:inline-flex;align-items:center;gap:7px;font-weight:700;font-size:14px;padding:7px 12px;border-radius:99px;background:rgba(255,255,255,.12)}
+.hchips svg{width:18px;height:18px;fill:none;stroke:#c6f36b;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.hcta{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.hcta a{display:inline-flex;align-items:center;min-height:48px;padding:0 20px;border-radius:14px;font-weight:800;text-decoration:none}
+.hcta .pri{background:#c6f36b;color:#0b3d27}
+.hcta .sec{border:2px solid rgba(255,255,255,.4);color:#fff}
+.hcta a:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.hero #sampleNote{color:#cfe8da;margin-top:14px;max-width:56ch}
+.demo{background:var(--bg);color:var(--ink);border-radius:24px;padding:clamp(14px,2vw,20px);box-shadow:0 24px 60px rgba(0,0,0,.28)}
+.dtop{display:flex;align-items:center;gap:10px;min-height:28px}
+.dtop b{font-size:18px;font-weight:800;transition:opacity .3s}
+.dtag{font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--fib);background:color-mix(in srgb,var(--fib) 14%,transparent);border-radius:99px;padding:3px 10px}
+.dgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;align-items:center;margin-top:10px}
+#demoSvg{width:100%;max-width:280px;aspect-ratio:1;justify-self:center;display:block}
+#dList{list-style:none;padding:0;margin:0;display:grid;gap:8px;min-height:180px;align-content:center}
+#dList li{display:flex;justify-content:space-between;gap:8px;font-size:15px;border:1px solid var(--line);border-radius:12px;padding:8px 10px;animation:pop .35s ease both}
+#dList li b{font-weight:700}
+#dList li span{color:var(--soft);white-space:nowrap}
+.dmac{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:12px}
+.dmac div{border-top:4px solid var(--c);padding-top:6px;font-size:14px;color:var(--soft)}
+.dmac strong{display:block;color:var(--ink);font-size:18px;font-weight:800}
+.dring{transition:stroke-dasharray .7s ease,stroke-dashoffset .7s ease}
+@keyframes pop{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@media(max-width:520px){.dgrid{grid-template-columns:minmax(0,1fr)}#demoSvg{max-width:190px}#dList{min-height:84px;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}#dList li{font-size:14px;padding:6px 8px}}
+@media(prefers-reduced-motion:reduce){#dList li{animation:none}.dring{transition:none}}
 </style>
 </head>
 <body>
-<header class="band">
-  <div class="in top">
+<header class="band hero">
+  <div class="in hgrid">
     <div>
       <nav class="tabs" aria-label="Secciones"><a href="./" aria-current="page">Dieta</a><a href="rutinas/">Rutinas</a></nav>
-      <h1>CalculaTuDieta</h1>
-      <p>Escribe lo que lleva tu plato y te digo sus calorías, proteínas, carbohidratos y grasas. Cuantos más gramos indiques, más exacto es el cálculo.</p>
-      <div class="how"><span><b>1</b>Escribe tu plato y pulsa «Calcular plato»</span><span><b>2</b>Corrige los gramos si los sabes</span><span><b>3</b>Guárdalo en tu día</span></div>
+      <p class="eyebrow">CalculaTuDieta</p>
+      <h1>Calcula las calorías de tu plato en segundos</h1>
+      <p class="lead">Escribe lo que lleva tu plato y te digo sus calorías, proteínas, carbohidratos y grasas. Al guardarlo en tu día, te digo qué te falta y qué comer para completarlo.</p>
+      <div class="hchips">
+        <span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Gratis y sin registro</span>
+        <span><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4"/></svg>Más de 100 alimentos</span>
+        <span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19V9M10 19V5M16 19v-7M22 19H2"/></svg>Te dice qué te falta en el día</span>
+      </div>
+      <div class="hcta"><a class="pri" href="#calc" id="goCalc">Calcular mi plato</a><a class="sec" href="rutinas/">Ver mi rutina de ejercicio</a></div>
+      <p class="note" id="sampleNote">Ejemplo cargado: un día a medias de una persona que quiere ganar músculo. Bórralo con «Vaciar el día». Cada día se vacía solo a medianoche.</p>
     </div>
-    <p class="note" id="sampleNote">Ejemplo cargado: un día a medias de una persona que quiere ganar músculo. Bórralo con «Vaciar el día». Cada día se vacía solo a medianoche.</p>
+    <div class="demo" aria-hidden="true">
+      <div class="dtop"><span class="dtag">Ejemplo</span><b id="dName"></b></div>
+      <div class="dgrid">
+        <svg id="demoSvg" viewBox="0 0 300 300"></svg>
+        <ul id="dList"></ul>
+      </div>
+      <div class="dmac" id="dMac"></div>
+    </div>
   </div>
 </header>
 
 <main>
-  <section class="band" style="padding-top:clamp(20px,3vw,32px)">
+  <section class="band" id="calc" style="padding-top:clamp(20px,3vw,32px)">
     <div class="in first">
       <div class="card">
         <label for="plateText">¿Qué lleva tu plato?</label>
@@ -807,6 +854,62 @@ $("aiTips").addEventListener("click", async () => {
   $("aiTips").disabled = false;
 });
 
+// ---------- hero demo: real numbers from the food table, a plate filling up ----------
+(() => {
+  const svgD = $("demoSvg"); if (!svgD) return;
+  const DEMO = [
+    ["Arroz con pollo y verduras", [["arroz", 200], ["pollo", 150], ["verduras", 150], ["aceite", 10]]],
+    ["Tostadas con huevo y aguacate", [["pan_int", 80], ["huevo", 120], ["aguacate", 50], ["tomate", 60]]],
+    ["Lentejas con verduras", [["lentejas", 250], ["verduras", 120], ["chorizo", 20], ["aceite", 8]]],
+    ["Yogur griego con avena y fruta", [["griego", 150], ["avena", 40], ["platano", 100], ["nueces", 15]]]
+  ].map(([n, its]) => [n, its.filter(([id]) => byId[id])]);
+  const C = 150, R = 140, rr = R * 0.66, sw = R * 0.26, circ = 2 * Math.PI * rr;
+  svgD.innerHTML = `<defs><radialGradient id="dpg" cx="38%" cy="32%" r="80%"><stop offset="0" stop-color="var(--rim)"></stop><stop offset="1" stop-color="var(--plate)"></stop></radialGradient></defs>
+    <circle cx="${C + 5}" cy="${C + 7}" r="${R}" fill="var(--line)" opacity=".55"></circle>
+    <circle cx="${C}" cy="${C}" r="${R}" fill="url(#dpg)" stroke="var(--line)"></circle>
+    <circle cx="${C}" cy="${C}" r="${R * 0.86}" fill="var(--plate)" stroke="var(--line)" opacity=".9"></circle>
+    <circle cx="${C}" cy="${C}" r="${rr}" fill="none" stroke="var(--line)" stroke-width="${sw}" stroke-dasharray="5 9"></circle>
+    ${["prot", "carb", "fat"].map(k => `<circle class="dring" data-k="${k}" cx="${C}" cy="${C}" r="${rr}" fill="none" stroke="var(--${k})" stroke-width="${sw}" stroke-dasharray="0 ${circ}" transform="rotate(-90 ${C} ${C})"></circle>`).join("")}
+    <circle cx="${C}" cy="${C}" r="${rr - sw / 2 - 2}" fill="var(--bg)"></circle>
+    <text id="dK" x="${C}" y="${C + 8}" text-anchor="middle" font-size="46" font-weight="800" fill="var(--ink)">0</text>
+    <text x="${C}" y="${C + 32}" text-anchor="middle" font-size="15" fill="var(--soft)">kcal</text>`;
+  const rings = [...svgD.querySelectorAll(".dring")], kT = $("dK");
+  let shown = 0, raf = 0;
+  const tween = to => { cancelAnimationFrame(raf); const from = shown, t0 = performance.now(); const st = now => { const u = Math.min(1, (now - t0) / 700); shown = from + (to - from) * (1 - (1 - u) ** 3); kT.textContent = Math.round(shown); if (u < 1) raf = requestAnimationFrame(st); }; raf = requestAnimationFrame(st); };
+  const mac = (k, g, l) => `<div style="--c:var(--${k})"><strong>${Math.round(g)} g</strong>${l}</div>`;
+  function paint(items) {
+    const t = { kcal: 0, prot: 0, carb: 0, fat: 0 };
+    for (const [id, g] of items) { const f = byId[id]; for (const k in t) t[k] += f[k] * g / 100; }
+    const parts = [t.prot * 4, t.carb * 4, t.fat * 9], sum = parts.reduce((a, b) => a + b, 0);
+    let off = 0;
+    rings.forEach((c, i) => { const len = sum ? parts[i] / sum * circ : 0; c.setAttribute("stroke-dasharray", `${len} ${circ - len}`); c.setAttribute("stroke-dashoffset", String(-off)); off += len; });
+    tween(t.kcal);
+    $("dMac").innerHTML = mac("prot", t.prot, "Proteína") + mac("carb", t.carb, "Carbohidratos") + mac("fat", t.fat, "Grasa");
+  }
+  const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  let di = 0, step = 0, vis = true, timer = 0;
+  const SHORT = { arroz: "Arroz", pollo: "Pollo", verduras: "Verduras", aceite: "Aceite de oliva", pan_int: "Pan integral", huevo: "Huevos", aguacate: "Aguacate", tomate: "Tomate", lentejas: "Lentejas", chorizo: "Chorizo", griego: "Yogur griego", avena: "Avena", platano: "Plátano", nueces: "Nueces" };
+  const line = ([id, g]) => `<li><b>${esc(SHORT[id] || byId[id].name)}</b><span>${g} g</span></li>`;
+  function show(full) {
+    const [name, items] = DEMO[di], cur = full ? items : items.slice(0, step);
+    $("dName").textContent = name;
+    const ul = $("dList");
+    if (full || step <= 1) ul.innerHTML = cur.map(line).join(""); else ul.insertAdjacentHTML("beforeend", line(cur[cur.length - 1]));
+    if (!full && step === 0) { rings.forEach(c => { c.style.transition = "none"; }); paint(cur); cancelAnimationFrame(raf); shown = 0; kT.textContent = "0"; svgD.getBoundingClientRect(); rings.forEach(c => { c.style.transition = ""; }); return; }
+    paint(cur);
+  }
+  function tick() {
+    clearTimeout(timer);
+    if (!vis || document.hidden) { timer = setTimeout(tick, 600); return; }
+    const items = DEMO[di][1];
+    if (step < items.length) { step++; show(); timer = setTimeout(tick, step === items.length ? 3200 : 850); return; }
+    di = (di + 1) % DEMO.length; step = 0; show(); timer = setTimeout(tick, 650);
+  }
+  if (still) { show(true); return; }
+  new IntersectionObserver(es => { vis = es[0].isIntersecting; }).observe(svgD);
+  show(); timer = setTimeout(tick, 500);
+})();
+$("goCalc").addEventListener("click", e => { e.preventDefault(); $("calc").scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" }); setTimeout(() => $("plateText").focus({ preventScroll: true }), 400); });
 rollDay();
 renderAll();
 if (rolledMsg) $("status").textContent = rolledMsg;

@@ -129,15 +129,53 @@ button:disabled:hover{border-color:var(--line)}
 .addv label{font-weight:700;font-size:15px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
 .addv select{max-width:100%}
 
+/* ---------- hero: the mannequin itself, training live ---------- */
+.hero{background:radial-gradient(circle at 90% 10%,rgba(255,255,255,.22),transparent 40%),radial-gradient(circle at 0% 100%,rgba(120,30,0,.18),transparent 45%),var(--hero);padding-block:clamp(24px,4.5vw,60px)}
+.hgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:center}
+@media(max-width:860px){.hgrid{grid-template-columns:minmax(0,1fr)}}
+.eyebrow{font-weight:800;font-size:14px;letter-spacing:.08em;text-transform:uppercase;opacity:.75;margin-bottom:6px}
+.hero h1{font-size:clamp(34px,5.2vw,56px)}
+.lead{color:var(--hero-soft);max-width:54ch;margin-top:12px;font-size:17px;font-weight:500}
+.hchips{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.hchips span{display:inline-flex;align-items:center;gap:7px;font-weight:700;font-size:14px;padding:7px 12px;border-radius:99px;background:color-mix(in srgb,var(--hero-ink) 10%,transparent)}
+.hchips svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.hcta{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.hcta a{display:inline-flex;align-items:center;min-height:48px;padding:0 20px;border-radius:14px;font-weight:800;text-decoration:none}
+.hcta .pri{background:var(--hero-ink);color:var(--hero)}
+.hcta .sec{border:2px solid color-mix(in srgb,var(--hero-ink) 40%,transparent);color:var(--hero-ink)}
+.hcta a:focus-visible,.hbtns button:focus-visible{outline:3px solid var(--hero-ink);outline-offset:2px}
+.hstage{position:relative;height:clamp(300px,36vw,440px);border-radius:28px;background:radial-gradient(ellipse at 50% 70%,rgba(255,255,255,.78),rgba(255,255,255,.3) 60%,rgba(255,255,255,.12));overflow:hidden}
+.hstage canvas{position:absolute;inset:0;width:100%;height:100%;transition:opacity .3s}
+.hstage canvas.fade{opacity:0}
+.hcap{position:absolute;left:12px;right:12px;bottom:12px;display:flex;justify-content:space-between;align-items:center;gap:8px 12px;flex-wrap:wrap;background:color-mix(in srgb,var(--bg) 88%,transparent);color:var(--ink);border-radius:16px;padding:10px 10px 10px 14px;backdrop-filter:blur(6px)}
+.hcap b{display:block;font-size:17px;font-weight:800}
+.hcap small{display:block;font-size:13px;color:var(--soft)}
+.hbtns{display:flex;gap:6px}
+.hbtns button{min-height:40px;font-size:14px;padding:0 12px}
+.hbtns #hSee{background:var(--btn);border-color:var(--btn);color:#fff}
+@media(max-width:520px){.hstage{height:auto;display:flex;flex-direction:column}.hstage canvas{position:relative;inset:auto;height:280px;flex:none}.hcap{position:relative;inset:auto;margin:0 10px 10px}}
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto}}
 </style>
 </head>
 <body>
 <header class="band hero">
-  <div class="in">
-    <nav class="tabs" aria-label="Secciones"><a href="../">Dieta</a><a href="./" aria-current="page">Rutinas</a></nav>
-    <h1>Tu rutina de ejercicio</h1>
-    <p>Elige dónde entrenas, tu objetivo y cuántos días puedes, y te preparo la semana. Cada ejercicio lo hace un muñeco en 3D para que veas cómo se hace.</p>
+  <div class="in hgrid">
+    <div>
+      <nav class="tabs" aria-label="Secciones"><a href="../">Dieta</a><a href="./" aria-current="page">Rutinas</a></nav>
+      <p class="eyebrow">CalculaTuDieta · Rutinas</p>
+      <h1>Tu rutina de gimnasio o en casa, explicada en 3D</h1>
+      <p class="lead">Elige dónde entrenas, tu objetivo y tus días, y te preparo la semana por grupos musculares. O móntala tú a tu medida. Cada ejercicio te lo enseña este muñeco.</p>
+      <div class="hchips">
+        <span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9v6M6 6.5v11M18 6.5v11M21 9v6M6 12h12"/></svg>50 ejercicios en 3D</span>
+        <span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 11L12 4l8.5 7M6 9.5V20h12V9.5"/></svg>Casa o gimnasio</span>
+        <span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Gratis y sin registro</span>
+      </div>
+      <div class="hcta"><a class="pri" href="#opts" id="goOpts">Crear mi rutina</a><a class="sec" href="#ejercicios">Ver los ejercicios</a></div>
+    </div>
+    <div class="hstage" id="hstage">
+      <div class="hcap"><div><b id="hName">Sentadilla</b><small id="hMeta">Pierna · Sin material</small></div>
+        <div class="hbtns"><button type="button" id="hSee">Ver cómo se hace</button><button type="button" id="hNext" aria-label="Ver otro ejercicio">Otro</button></div></div>
+    </div>
   </div>
 </header>
 
@@ -182,7 +220,7 @@ button:disabled:hover{border-color:var(--line)}
     </div>
   </section>
 
-  <section class="band">
+  <section class="band" id="ejercicios">
     <div class="in">
       <h2>Todos los ejercicios</h2>
       <p class="note" style="margin-top:6px">Toca uno para ver al muñeco hacerlo, cómo se hace paso a paso y los errores típicos.</p>
@@ -753,7 +791,9 @@ function placeSeg(m, p1, p2, sx = 1, sz = 1) {
   m.position.copy(a).add(b).multiplyScalar(0.5); m.scale.set(sx, Math.max(len, 0.001), sz);
   m.quaternion.setFromUnitVectors(new T.Vector3(0, 1, 0), d.normalize());
 }
+let propsFor = null;
 function buildProps(ex) {
+  propsFor = ex.id;
   const { T, props, metal, plate, pad } = three;
   while (props.children.length) props.remove(props.children[0]);
   const list = (ex.a.prop || "").split(" ").filter(Boolean), out = {};
@@ -844,10 +884,10 @@ function frameFor(ex) {
   const c = [(mn[0] + mx[0]) / 2, (mn[1] + mx[1]) / 2, (mn[2] + mx[2]) / 2], size = Math.max(mx[1] - mn[1], (mx[2] - mn[2]) * 0.9, 1.1);
   return { A, B, c, dist: size * 1.6 + 0.55 };
 }
-function setCam(W, H) {
-  const { cam } = three, r = az * D2R, d = frame.dist * (W / H < 0.9 ? 1.25 : 1);
+function setCam(W, H, fr = frame, a = az) {
+  const { cam } = three, r = a * D2R, d = fr.dist * (W / H < 0.9 ? 1.25 : 1);
   cam.aspect = W / H; cam.updateProjectionMatrix();
-  cam.position.set(frame.c[0] + Math.sin(r) * d, frame.c[1] + d * 0.42, frame.c[2] + Math.cos(r) * d); cam.lookAt(frame.c[0], frame.c[1], frame.c[2]);
+  cam.position.set(fr.c[0] + Math.sin(r) * d, fr.c[1] + d * 0.42, fr.c[2] + Math.cos(r) * d); cam.lookAt(fr.c[0], fr.c[1], fr.c[2]);
 }
 function ensureRenderer() {
   if (three.renderer) return true;
@@ -859,9 +899,10 @@ function ensureRenderer() {
 function loop(now) {
   raf = requestAnimationFrame(loop);
   const st = $("stage"), W = st.clientWidth, H = st.clientHeight; if (!W) return;
-  const rd = three.renderer; if (rd.domElement.width !== Math.round(W * rd.getPixelRatio())) rd.setSize(W, H, false);
+  const rd = three.renderer; if (cv.width !== Math.round(W * rd.getPixelRatio()) || cv.height !== Math.round(H * rd.getPixelRatio())) rd.setSize(W, H, false);
   if (playing) tStart += (now - (loop.last || now)) / 1000; loop.last = now;
   if (auto) az += 0.25;
+  if (propsFor !== cur.id) PR = buildProps(cur);
   const p = solve(mix(frame.A, frame.B, phase(cur, tStart)), cur); pose(cur, p); setCam(W, H); rd.render(three.scene, three.cam);
 }
 function openViewer(id, rxTxt) {
@@ -900,10 +941,10 @@ function makeThumbs() {
   if (!initThree()) return;
   let rd;
   try { rd = new three.T.WebGLRenderer({ antialias: true, alpha: true, preserveDrawingBuffer: true }); } catch (e) { return; }
-  rd.setPixelRatio(1); rd.setSize(240, 180, false); rd.shadowMap.enabled = true; rd.shadowMap.type = three.T.PCFSoftShadowMap;
+  thumbsBusy = true; rd.setPixelRatio(1); rd.setSize(240, 180, false); rd.shadowMap.enabled = true; rd.shadowMap.type = three.T.PCFSoftShadowMap;
   let i = 0;
   const step = () => {
-    if (i >= EX.length) { rd.dispose(); rd.forceContextLoss && rd.forceContextLoss(); return; }
+    if (i >= EX.length) { thumbsBusy = false; rd.dispose(); rd.forceContextLoss && rd.forceContextLoss(); return; }
     const ex = EX[i++], prevCur = cur, prevFrame = frame, prevPR = PR, prevAz = az;
     PR = buildProps(ex); frame = frameFor(ex); az = /bar|bench/.test(ex.a.prop || "") ? 28 : 50;
     pose(ex, solve(mix(frame.A, frame.B, 0.85), ex)); setCam(240, 180); rd.render(three.scene, three.cam);
@@ -914,8 +955,57 @@ function makeThumbs() {
   };
   step();
 }
+// ---------- hero: the mannequin training live, one exercise after another ----------
+const HERO = ["sentadilla", "press_banca", "jalon", "flexion", "peso_muerto", "press_hombro_m", "zancada", "remo_polea", "curl", "prensa"].filter(id => byId[id]);
+let hero = null, thumbsBusy = false;
+function heroSet(i) {
+  hero.i = (i + HERO.length) % HERO.length; hero.ex = byId[HERO[hero.i]]; hero.fr = frameFor(hero.ex); hero.t = 0;
+  $("hName").textContent = hero.ex.n; $("hMeta").textContent = `${GROUPS[hero.ex.g]} · ${EQ[hero.ex.eq]}`;
+}
+function heroSwap(i) {
+  if (!hero || hero.swapping) return;
+  hero.swapping = true; hero.rd.domElement.classList.add("fade");
+  setTimeout(() => { heroSet(i); hero.swapping = false; hero.rd.domElement.classList.remove("fade"); }, 300);
+}
+function heroLoop(now) {
+  requestAnimationFrame(heroLoop);
+  const dt = Math.min(0.05, (now - (hero.last || now)) / 1000); hero.last = now;
+  if (!hero.vis || document.hidden || $("viewer").open || thumbsBusy) return;
+  const cv = hero.rd.domElement, W = cv.clientWidth, H = cv.clientHeight; if (!W || !H) return;
+  const rd = hero.rd; if (cv.width !== Math.round(W * rd.getPixelRatio()) || cv.height !== Math.round(H * rd.getPixelRatio())) rd.setSize(W, H, false);
+  const ex = hero.ex, d = ex.a.dur || 1.8, cyc = ex.a.cont ? 2 * d : 2 * d + 0.7;
+  if (!hero.still) { hero.t += dt; hero.clock += dt; if (hero.t > cyc * 2 + 0.3) heroSwap(hero.i + 1); }
+  if (propsFor !== ex.id) PR = buildProps(ex);
+  const base = /bar|bench/.test(ex.a.prop || "") ? 30 : 42;
+  pose(ex, solve(mix(hero.fr.A, hero.fr.B, hero.still ? 0.85 : phase(ex, hero.t)), ex));
+  const fr = { ...hero.fr, dist: hero.fr.dist * 1.02, c: [hero.fr.c[0], hero.fr.c[1] - 0.3, hero.fr.c[2]] };
+  setCam(W, H, fr, base + Math.sin(hero.clock * 0.35) * 14); rd.render(three.scene, three.cam);
+}
+function startHero() {
+  if (!HERO.length || !initThree()) return;
+  let rd;
+  try { rd = new three.T.WebGLRenderer({ antialias: true, alpha: true }); } catch (e) { return; }
+  rd.setPixelRatio(Math.min(devicePixelRatio || 1, 2)); rd.shadowMap.enabled = true; rd.shadowMap.type = three.T.PCFSoftShadowMap;
+  rd.domElement.setAttribute("aria-hidden", "true");
+  $("hstage").prepend(rd.domElement);
+  hero = { rd, i: 0, t: 0, clock: 0, last: 0, vis: true, still: matchMedia("(prefers-reduced-motion: reduce)").matches };
+  heroSet(0);
+  new IntersectionObserver(es => { hero.vis = es[0].isIntersecting; }).observe($("hstage"));
+  bindHeroDrag(rd.domElement);
+  requestAnimationFrame(heroLoop);
+}
+function bindHeroDrag(el) {
+  let x0 = null;
+  el.style.touchAction = "pan-y"; el.style.cursor = "grab";
+  el.addEventListener("pointerdown", e => { x0 = e.clientX; el.setPointerCapture(e.pointerId); });
+  el.addEventListener("pointermove", e => { if (x0 === null) return; hero.clock -= (e.clientX - x0) * 0.02; x0 = e.clientX; });
+  const up = () => { x0 = null; }; el.addEventListener("pointerup", up); el.addEventListener("pointercancel", up);
+}
+$("hSee").addEventListener("click", () => { if (hero) openViewer(hero.ex.id); else openViewer(HERO[0]); });
+$("hNext").addEventListener("click", () => { if (hero) heroSwap(hero.i + 1); });
+$("goOpts").addEventListener("click", e => { e.preventDefault(); $("opts").scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" }); });
 renderAll();
-if (window.THREE) setTimeout(makeThumbs, 50);
+if (window.THREE) { startHero(); setTimeout(makeThumbs, 700); }
 }
 </script>
 </body>
