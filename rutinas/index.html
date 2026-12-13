@@ -899,7 +899,7 @@ function ensureRenderer() {
 function loop(now) {
   raf = requestAnimationFrame(loop);
   const st = $("stage"), W = st.clientWidth, H = st.clientHeight; if (!W) return;
-  const rd = three.renderer; if (cv.width !== Math.round(W * rd.getPixelRatio()) || cv.height !== Math.round(H * rd.getPixelRatio())) rd.setSize(W, H, false);
+  const rd = three.renderer, cv = rd.domElement; if (cv.width !== Math.round(W * rd.getPixelRatio()) || cv.height !== Math.round(H * rd.getPixelRatio())) rd.setSize(W, H, false);
   if (playing) tStart += (now - (loop.last || now)) / 1000; loop.last = now;
   if (auto) az += 0.25;
   if (propsFor !== cur.id) PR = buildProps(cur);
