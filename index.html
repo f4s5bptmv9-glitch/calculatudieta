@@ -190,14 +190,14 @@ header.band.hero{background:radial-gradient(circle at 88% 12%,rgba(153,246,228,.
 @keyframes pop{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
 @media(max-width:520px){.dgrid{grid-template-columns:minmax(0,1fr)}#demoSvg{max-width:190px}#dList{min-height:84px;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}#dList li{font-size:14px;padding:6px 8px}}
 @media(prefers-reduced-motion:reduce){#dList li{animation:none}.dring{transition:none}}
+.brandrow{display:flex;justify-content:space-between;align-items:center;gap:12px 16px;flex-wrap:wrap;margin-bottom:22px}.brandrow .tabs{margin:0}.logo{display:inline-flex;align-items:center;gap:12px;color:#fff;text-decoration:none;border-radius:12px}.logo .lm{width:50px;height:auto;display:block;transition:transform .4s cubic-bezier(.2,.8,.2,1)}.logo:hover .lm{transform:rotate(-6deg) scale(1.06)}.logo span{font-weight:500;font-size:19px;letter-spacing:.34em}.logo:focus-visible{outline:3px solid #fff;outline-offset:4px}
 </style>
 </head>
 <body>
 <header class="band hero">
   <div class="in hgrid">
     <div>
-      <nav class="tabs" aria-label="Secciones"><a href="./" aria-current="page">Dieta</a><a href="rutinas/">Rutinas</a></nav>
-      <p class="eyebrow up" style="--d:0">Higea · Dieta</p>
+      <div class="brandrow up" style="--d:0"><a class="logo" href="./" aria-label="Higea, inicio"><svg class="lm" viewBox="40 30 320 260" aria-hidden="true"><path fill="currentColor" d="M96 52h88q-14 2-18 16v118q12-20 40-30 26-9 46-6 30 6 30 40v86q2 14 18 18h-82q16-4 18-18v-80q0-18-16-20-22-3-48 22-6 6-6 14v64q2 14 18 18h-88q16-4 18-18V68q-4-14-18-16z"/><g fill="none" stroke="var(--hero)" stroke-width="12"><path d="M60 262c60-4 110-60 160-92 40-26 76-26 96-44 18-16 22-34 16-56 22 22 22 52 4 72-22 24-58 26-96 44-52 26-92 74-180 76z"/></g><g fill="currentColor"><path d="M60 262c60-4 110-60 160-92 40-26 76-26 96-44 18-16 22-34 16-56 22 22 22 52 4 72-22 24-58 26-96 44-52 26-92 74-180 76z"/></g><circle fill="currentColor" cx="286" cy="72" r="18"/><path fill="#7ff0d8" d="M48 238C36 204 62 176 118 168 112 204 88 232 48 238Z"/><path fill="none" stroke="var(--hero)" stroke-width="4" stroke-linecap="round" d="M56 230C72 210 90 192 110 176"/></svg><span>HIGEA</span></a><nav class="tabs" aria-label="Secciones"><a href="./" aria-current="page">Dieta</a><a href="rutinas/">Rutinas</a></nav></div>
       <h1 class="up" style="--d:1">Calcula las calorías de tu plato en segundos</h1>
       <p class="lead up" style="--d:2">Escribe lo que lleva tu plato y te digo sus calorías, proteínas, carbohidratos y grasas. Al guardarlo en tu día, te digo qué te falta y qué comer para completarlo.</p>
       <div class="hchips up" style="--d:3">

@@ -1,5 +1,5 @@
 /* Shared style for the legal and info pages of CalculaTuDieta */
-:root { color-scheme: light; --bg: #ffffff; --ink: #13221a; --soft: #3c4a41; --dim: #5b6b61; --line: #dfeae2; --hero: #0b5d3b; --green: #0e8a4a; --lime: #c6f36b; --panel: #f4faf6; }
+:root { color-scheme: light; --bg: #ffffff; --ink: #0f1f1d; --soft: #3a4c49; --dim: #566b68; --line: #d9ece8; --hero: #0f766e; --green: #0d9488; --lime: #99f6e4; --panel: #f0f9f7; }
 * { box-sizing: border-box; }
 body { margin: 0; background: var(--bg); color: var(--soft); font-family: Figtree, system-ui, sans-serif; font-size: 17px; line-height: 1.65; }
 a { color: var(--green); }
@@ -23,3 +23,5 @@ footer { border-top: 1px solid var(--line); }
 footer .wrap { max-width: 1160px; padding-block: 24px calc(32px + env(safe-area-inset-bottom, 0px)); display: flex; flex-wrap: wrap; gap: 8px 20px; font-family: inherit; font-size: 14px; }
 footer a { color: var(--ink); text-decoration: none; }
 footer a:hover { color: var(--green); }
+
+.logo{display:inline-flex;align-items:center;gap:12px;color:#fff;text-decoration:none;border-radius:12px}.logo .lm{width:50px;height:auto;display:block;transition:transform .4s cubic-bezier(.2,.8,.2,1)}.logo:hover .lm{transform:rotate(-6deg) scale(1.06)}.logo span{font-weight:500;font-size:19px;letter-spacing:.34em}.logo:focus-visible{outline:3px solid #fff;outline-offset:4px}
