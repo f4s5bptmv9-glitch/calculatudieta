@@ -13,10 +13,10 @@
 /* VOICE everyday tool with gym energy, sister of the green diet calculator
    IDEA a coach's training card: the week on one sheet, each move demonstrated by a 3D figure with its muscles
    PICTURE the 3D mannequin performing the exercise with its machine, rotatable, worked muscles in red
-   COLOUR white ground, burnt-orange header band and actions, yellow highlight, red for worked muscles
+   COLOUR white ground, deep petrol-teal header and actions (the diet page is the lighter teal), mint accents, orange only for worked muscles
    TYPE Figtree 800 titles, Figtree text
    LAYOUT laptop: options left, week plan right; then today's log; then exercise library. Phone: stacked */
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#140e0b);--ink:light-dark(#1f1410,#f7ece6);--soft:light-dark(#6b5a50,#c2ada0);--line:light-dark(#f0e2d8,#3a2a22);--panel:light-dark(#fff6f0,#1e1511);--hero:light-dark(#f76707,#9a3412);--hero-ink:light-dark(#2b1102,#ffffff);--hero-soft:light-dark(#4a1f05,#ffe0c7);--btn:light-dark(#d9480f,#f76707);--hi:#ffd23f;--hot:#ff6d1a;--amber:#f5a524;--blue:#4f7cff}
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0b1413);--ink:light-dark(#0f1f1d,#e8f4f2);--soft:light-dark(#566b68,#a2b9b5);--line:light-dark(#dcebe8,#223633);--panel:light-dark(#f2f9f8,#12201e);--hero:light-dark(#0b4f4a,#082f2c);--hero-ink:#ffffff;--hero-soft:light-dark(#cdeee8,#bfe3dc);--btn:light-dark(#0f766e,#2dd4bf);--btnInk:light-dark(#ffffff,#04211e);--mint:#7ff0d8;--mintInk:#053d38;--hi:#ffd23f;--hot:#ff6d1a;--amber:#f5a524;--blue:#4f7cff}
 :root[data-theme=light]{color-scheme:light}
 :root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
@@ -33,7 +33,7 @@ a{color:inherit}
 .hero p{color:var(--hero-soft);font-weight:500;max-width:60ch;margin-top:8px}
 .tabs{display:flex;gap:6px;margin-bottom:18px;flex-wrap:wrap}
 .tabs a{color:var(--hero-ink);text-decoration:none;font-weight:700;padding:8px 16px;border-radius:99px;border:1.5px solid color-mix(in srgb,var(--hero-ink) 35%,transparent);min-height:40px;display:inline-flex;align-items:center}
-.tabs a[aria-current]{background:var(--hero-ink);color:var(--hero);border-color:var(--hero-ink)}
+.tabs a[aria-current]{background:var(--mint);color:var(--mintInk);border-color:var(--mint)}
 .note{font-size:13px;color:var(--soft)}
 .card{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:clamp(16px,2.4vw,24px)}
 .grid2{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(20px,3vw,40px);align-items:start}
@@ -50,51 +50,49 @@ button,select,input{font:inherit;color:var(--ink)}
 button{font-weight:700;font-size:15px;min-height:44px;border-radius:12px;padding:0 16px;cursor:pointer;border:1.5px solid var(--line);background:var(--bg)}
 button:hover{border-color:var(--ink)}
 button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid var(--btn);outline-offset:2px}
-button.go{background:var(--btn);border-color:var(--btn);color:#fff}
+button.go{background:var(--btn);border-color:var(--btn);color:var(--btnInk)}
 select,input[type=number]{font-size:16px;background:var(--bg);border:1.5px solid var(--line);border-radius:12px;padding:10px 12px}
 .today{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px 16px;background:var(--hero);color:var(--hero-ink);border-radius:16px;padding:14px 18px;margin-bottom:16px}
 .today b{font-size:18px}
-.today button{background:var(--hero-ink);border-color:var(--hero-ink);color:var(--hero)}
+.today button{background:var(--mint);border-color:var(--mint);color:var(--mintInk)}
 .days{display:grid;gap:14px}
 .day{border:1px solid var(--line);border-radius:16px;overflow:hidden;background:var(--bg)}
 .day header{display:flex;justify-content:space-between;align-items:baseline;gap:8px;padding:12px 16px;background:var(--panel);border-bottom:1px solid var(--line);flex-wrap:wrap}
 .day header span{font-size:14px;color:var(--soft)}
-.ex{display:grid;grid-template-columns:72px minmax(0,1fr) auto;gap:12px;align-items:center;padding:8px 12px 8px 8px;border-bottom:1px solid var(--line)}
+.ex{display:grid;grid-template-columns:28px minmax(0,1fr) auto;gap:12px;align-items:center;padding:10px 12px 10px 14px;border-bottom:1px solid var(--line)}
 .ex:last-child{border-bottom:0}
 .ex img,.thumb{width:72px;height:56px;border-radius:10px;background:var(--panel);object-fit:cover;display:block}
 .ex b{display:block;font-weight:700;overflow-wrap:anywhere}
 .ex small{display:block;font-size:14px;color:var(--soft)}
 .ex button{min-height:40px;font-size:14px;padding:0 12px}
 .fin{padding:10px 16px;font-size:14px;background:color-mix(in srgb,var(--hot) 10%,var(--bg));border-top:1px solid var(--line)}
-.log .ex{grid-template-columns:72px minmax(0,1fr) auto auto auto}
+.log .ex{grid-template-columns:minmax(0,1fr) auto auto auto}
 .log input[type=number]{width:76px;padding:8px}
 .log .chk{display:flex;align-items:center;gap:6px;font-size:14px;font-weight:700}
 .log .chk input{width:22px;height:22px;accent-color:var(--btn)}
-@media(max-width:620px){.log .ex{grid-template-columns:64px minmax(0,1fr)}.log .ex .f{grid-column:2;display:flex;gap:8px;flex-wrap:wrap;align-items:center}.ex img{width:64px;height:50px}}
+@media(max-width:620px){.log .ex{grid-template-columns:minmax(0,1fr)}.log .ex .f{grid-column:1;display:flex;gap:8px;flex-wrap:wrap;align-items:center}}
 @media(min-width:621px){.log .ex .f{display:contents}}
 .hist{list-style:none;padding:0;margin:14px 0 0;display:grid;gap:6px}
 .hist li{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 12px;border-bottom:1px solid var(--line);padding:8px 0;font-size:15px}
 .hist span{color:var(--soft)}
 .chips{display:flex;flex-wrap:wrap;gap:6px;margin:14px 0}
 .chips button{min-height:40px;border-radius:99px;font-size:14px}
-.chips button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
-.lib{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,190px),1fr));gap:12px}
-.lc{display:grid;gap:6px;text-align:left;padding:8px 8px 12px;border-radius:16px;min-height:0;font-weight:500}
-.lc img,.lc .thumb{width:100%;height:auto;aspect-ratio:4/3;border-radius:10px}
-.lc b{font-weight:700;font-size:15px}
+.chips button[aria-pressed=true]{background:var(--btn);color:var(--btnInk);border-color:var(--btn)}
 .tag{font-size:12px;font-weight:700;color:var(--soft)}
 .safe{background:var(--panel);border-radius:14px;padding:14px 16px;font-size:14px;color:var(--soft);margin-top:24px}
 footer{border-top:1px solid var(--line);font-size:14px;color:var(--soft)}
 footer .in{display:grid;gap:6px}
 .foot{display:flex;flex-wrap:wrap;gap:4px 18px}
 .foot a{color:var(--ink);font-weight:700;text-decoration:none;padding:8px 0}
+dialog[open]{animation:pop .35s cubic-bezier(.2,.8,.2,1)}
+@keyframes pop{from{opacity:0;transform:translateY(14px) scale(.97)}to{opacity:1;transform:none}}
 dialog{border:0;padding:0;border-radius:20px;width:min(980px,calc(100vw - 24px));max-height:calc(100dvh - 24px);background:var(--bg);color:var(--ink);box-shadow:0 20px 60px rgba(0,0,0,.35)}
-dialog::backdrop{background:rgba(30,12,4,.6)}
+dialog::backdrop{background:rgba(3,22,20,.6);backdrop-filter:blur(3px)}
 .vh{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 16px 14px 20px;border-bottom:1px solid var(--line);position:sticky;top:0;background:var(--bg);z-index:2}
 .vh button{min-width:44px;padding:0;font-size:22px}
 .vb{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:20px;padding:16px 20px 20px}
 @media(max-width:760px){.vb{grid-template-columns:minmax(0,1fr)}}
-.stage{position:relative;height:clamp(280px,46vh,440px);border-radius:16px;background:linear-gradient(light-dark(#fff1e6,#2a1a12),light-dark(#ffffff,#140e0b));overflow:hidden;touch-action:pan-y}
+.stage{position:relative;height:clamp(280px,46vh,440px);border-radius:16px;background:linear-gradient(light-dark(#e3f5f1,#12302c),light-dark(#ffffff,#0b1413));overflow:hidden;touch-action:pan-y}
 .stage canvas{position:absolute;inset:0;width:100%;height:100%;cursor:grab}
 .stage .hint{position:absolute;left:12px;bottom:10px;font-size:13px;color:var(--soft);pointer-events:none}
 .stage .fail{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:20px;color:var(--soft)}
@@ -115,7 +113,7 @@ button:disabled:hover{border-color:var(--line)}
 .ch select{padding:8px 10px;font-weight:700}
 .ch input{flex:1 1 140px;font-weight:700}
 .ch button{min-height:40px;font-size:14px;padding:0 12px}
-.ex.cx{grid-template-columns:72px minmax(0,1fr)}
+.ex.cx{grid-template-columns:minmax(0,1fr)}
 .cxin{display:flex;flex-wrap:wrap;gap:6px 10px;margin-top:6px}
 .cxin label{display:grid;gap:2px;font-size:13px;color:var(--soft);font-weight:600}
 .cxin input{width:92px;padding:6px 8px}
@@ -130,21 +128,21 @@ button:disabled:hover{border-color:var(--line)}
 .addv select{max-width:100%}
 
 /* ---------- hero: the mannequin itself, training live ---------- */
-.hero{background:radial-gradient(circle at 90% 10%,rgba(255,255,255,.22),transparent 40%),radial-gradient(circle at 0% 100%,rgba(120,30,0,.18),transparent 45%),var(--hero);padding-block:clamp(24px,4.5vw,60px)}
+.hero{background:radial-gradient(circle at 90% 10%,rgba(127,240,216,.28),transparent 42%),radial-gradient(circle at 0% 100%,rgba(0,0,0,.28),transparent 45%),var(--hero);padding-block:clamp(24px,4.5vw,60px)}
 .hgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:center}
 @media(max-width:860px){.hgrid{grid-template-columns:minmax(0,1fr)}}
-.eyebrow{font-weight:800;font-size:14px;letter-spacing:.08em;text-transform:uppercase;opacity:.75;margin-bottom:6px}
+.eyebrow{font-weight:800;font-size:14px;letter-spacing:.08em;text-transform:uppercase;color:var(--mint);margin-bottom:6px}
 .hero h1{font-size:clamp(34px,5.2vw,56px)}
-.lead{color:var(--hero-soft);max-width:54ch;margin-top:12px;font-size:17px;font-weight:500}
+.hero .lead{color:var(--hero-soft);max-width:54ch;margin-top:12px;font-size:17px;font-weight:500}
 .hchips{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
 .hchips span{display:inline-flex;align-items:center;gap:7px;font-weight:700;font-size:14px;padding:7px 12px;border-radius:99px;background:color-mix(in srgb,var(--hero-ink) 10%,transparent)}
 .hchips svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
 .hcta{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
 .hcta a{display:inline-flex;align-items:center;min-height:48px;padding:0 20px;border-radius:14px;font-weight:800;text-decoration:none}
-.hcta .pri{background:var(--hero-ink);color:var(--hero)}
+.hcta .pri{background:var(--mint);color:var(--mintInk)}
 .hcta .sec{border:2px solid color-mix(in srgb,var(--hero-ink) 40%,transparent);color:var(--hero-ink)}
 .hcta a:focus-visible,.hbtns button:focus-visible{outline:3px solid var(--hero-ink);outline-offset:2px}
-.hstage{position:relative;height:clamp(300px,36vw,440px);border-radius:28px;background:radial-gradient(ellipse at 50% 70%,rgba(255,255,255,.78),rgba(255,255,255,.3) 60%,rgba(255,255,255,.12));overflow:hidden}
+.hstage{box-shadow:0 30px 60px -30px rgba(0,0,0,.55);position:relative;height:clamp(300px,36vw,440px);border-radius:28px;background:radial-gradient(ellipse at 50% 70%,#ffffff,#e4f6f2 55%,#bfe6de);overflow:hidden}
 .hstage canvas{position:absolute;inset:0;width:100%;height:100%;transition:opacity .3s}
 .hstage canvas.fade{opacity:0}
 .hcap{position:absolute;left:12px;right:12px;bottom:12px;display:flex;justify-content:space-between;align-items:center;gap:8px 12px;flex-wrap:wrap;background:color-mix(in srgb,var(--bg) 88%,transparent);color:var(--ink);border-radius:16px;padding:10px 10px 10px 14px;backdrop-filter:blur(6px)}
@@ -152,9 +150,45 @@ button:disabled:hover{border-color:var(--line)}
 .hcap small{display:block;font-size:13px;color:var(--soft)}
 .hbtns{display:flex;gap:6px}
 .hbtns button{min-height:40px;font-size:14px;padding:0 12px}
-.hbtns #hSee{background:var(--btn);border-color:var(--btn);color:#fff}
+.hbtns #hSee{background:var(--btn);border-color:var(--btn);color:var(--btnInk)}
 @media(max-width:520px){.hstage{height:auto;display:flex;flex-direction:column}.hstage canvas{position:relative;inset:auto;height:280px;flex:none}.hcap{position:relative;inset:auto;margin:0 10px 10px}}
-@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto}}
+/* ---------- calm lists: names only, details when you tap ---------- */
+.lib{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:8px}
+.lc{display:grid;grid-template-columns:38px minmax(0,1fr) 16px;align-items:center;gap:12px;text-align:left;padding:10px 12px;border-radius:14px;min-height:58px;font-weight:500;background:var(--bg);animation:up .45s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--i,0) * 22ms)}
+.lc .ic{width:38px;height:38px;border-radius:11px;display:grid;place-items:center;background:color-mix(in srgb,var(--btn) 11%,var(--bg));color:var(--btn)}
+.lc .ic svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.lc b{display:block;font-weight:700;font-size:15px;line-height:1.25}
+.lc small{display:block;font-size:13px;color:var(--soft);margin-top:2px}
+.lc .arr{color:var(--soft);font-size:20px;line-height:1;transition:transform .2s,color .2s}
+.lc:hover .arr{transform:translateX(3px);color:var(--btn)}
+details.day summary{display:flex;align-items:center;gap:6px 12px;padding:13px 16px;background:var(--panel);cursor:pointer;list-style:none;flex-wrap:wrap}
+details.day summary::-webkit-details-marker{display:none}
+details.day summary::after{content:"";width:8px;height:8px;border-right:2.5px solid var(--soft);border-bottom:2.5px solid var(--soft);transform:rotate(45deg);transition:transform .3s;margin-left:auto;margin-right:4px}
+details.day[open] summary::after{transform:rotate(-135deg)}
+details.day[open] summary{border-bottom:1px solid var(--line)}
+details.day summary span{font-size:14px;color:var(--soft)}
+details.day summary:hover h3{color:var(--btn)}
+details.day summary h3{transition:color .2s}
+details.day[open] .ex,details.day[open] .fin{animation:up .4s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--i,0) * 45ms)}
+.ex .num{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font-size:13px;font-weight:800;background:color-mix(in srgb,var(--btn) 12%,transparent);color:var(--btn)}
+.day.today-on summary{box-shadow:inset 4px 0 0 var(--btn)}
+/* ---------- motion: buttons that react, sections that slide in; all off for people who ask for less motion ---------- */
+button,.hcta a,.tabs a,.seg span,.lc,.foot a{transition:transform .2s cubic-bezier(.2,.8,.2,1),box-shadow .2s,background-color .2s,border-color .2s,color .2s}
+button:not(:disabled):hover,.hcta a:hover,.lc:hover{transform:translateY(-2px);box-shadow:0 8px 18px -8px color-mix(in srgb,var(--btn) 70%,transparent)}
+button:not(:disabled):active,.hcta a:active,.lc:active,.seg span:active{transform:translateY(0) scale(.96);box-shadow:none;transition-duration:.08s}
+.tabs a:hover{transform:translateY(-1px)}
+.seg span:hover{border-color:var(--btn)}
+.seg input:checked+span{animation:pick .32s cubic-bezier(.2,.8,.2,1)}
+@keyframes pick{0%{transform:scale(.92)}60%{transform:scale(1.05)}100%{transform:scale(1)}}
+button.go,.hcta .pri{position:relative;overflow:hidden}
+button.go::after,.hcta .pri::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,transparent 30%,rgba(255,255,255,.4) 50%,transparent 70%);transform:translateX(-120%);transition:transform .7s;pointer-events:none}
+button.go:hover::after,.hcta .pri:hover::after{transform:translateX(120%)}
+.js .rv{opacity:0;transform:translateY(22px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.8,.2,1)}
+.js .rv.on{opacity:1;transform:none}
+.hero .up{animation:up .75s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--d,0) * 90ms)}
+@keyframes up{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+@keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.js .rv{opacity:1;transform:none}}
 </style>
 </head>
 <body>
@@ -162,17 +196,17 @@ button:disabled:hover{border-color:var(--line)}
   <div class="in hgrid">
     <div>
       <nav class="tabs" aria-label="Secciones"><a href="../">Dieta</a><a href="./" aria-current="page">Rutinas</a></nav>
-      <p class="eyebrow">CalculaTuDieta · Rutinas</p>
-      <h1>Tu rutina de gimnasio o en casa, explicada en 3D</h1>
-      <p class="lead">Elige dónde entrenas, tu objetivo y tus días, y te preparo la semana por grupos musculares. O móntala tú a tu medida. Cada ejercicio te lo enseña este muñeco.</p>
-      <div class="hchips">
+      <p class="eyebrow up" style="--d:0">CalculaTuDieta · Rutinas</p>
+      <h1 class="up" style="--d:1">Tu rutina de gimnasio o en casa, explicada en 3D</h1>
+      <p class="lead up" style="--d:2">Elige dónde entrenas, tu objetivo y tus días, y te preparo la semana por grupos musculares. O móntala tú a tu medida. Cada ejercicio te lo enseña nuestro entrenador en 3D.</p>
+      <div class="hchips up" style="--d:3">
         <span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9v6M6 6.5v11M18 6.5v11M21 9v6M6 12h12"/></svg>50 ejercicios en 3D</span>
         <span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 11L12 4l8.5 7M6 9.5V20h12V9.5"/></svg>Casa o gimnasio</span>
         <span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Gratis y sin registro</span>
       </div>
-      <div class="hcta"><a class="pri" href="#opts" id="goOpts">Crear mi rutina</a><a class="sec" href="#ejercicios">Ver los ejercicios</a></div>
+      <div class="hcta up" style="--d:4"><a class="pri" href="#opts" id="goOpts">Crear mi rutina</a><a class="sec" href="#ejercicios">Ver los ejercicios</a></div>
     </div>
-    <div class="hstage" id="hstage">
+    <div class="hstage up" id="hstage" style="--d:2">
       <div class="hcap"><div><b id="hName">Sentadilla</b><small id="hMeta">Pierna · Sin material</small></div>
         <div class="hbtns"><button type="button" id="hSee">Ver cómo se hace</button><button type="button" id="hNext" aria-label="Ver otro ejercicio">Otro</button></div></div>
     </div>
@@ -181,7 +215,7 @@ button:disabled:hover{border-color:var(--line)}
 
 <main>
   <section class="band">
-    <div class="in grid2">
+    <div class="in grid2 rv">
       <form class="card" id="opts" onsubmit="return false">
         <h2 style="font-size:24px;margin-bottom:16px">Tus opciones</h2>
         <fieldset><legend>¿Cómo quieres tu rutina?</legend><div class="seg" id="o-mode"></div></fieldset>
@@ -209,7 +243,7 @@ button:disabled:hover{border-color:var(--line)}
   </section>
 
   <section class="band" id="entrenar" style="background:var(--panel);border-block:1px solid var(--line)">
-    <div class="in">
+    <div class="in rv">
       <div style="display:flex;justify-content:space-between;align-items:end;gap:12px;flex-wrap:wrap">
         <div><h2>Apunta tu entreno</h2><p class="note" style="margin-top:6px">Escribe el peso y las repeticiones que has hecho en cada ejercicio. La próxima vez verás lo que hiciste.</p></div>
         <label style="font-weight:700;font-size:15px">Sesión <select id="logDay" aria-label="Sesión a apuntar"></select></label>
@@ -221,9 +255,9 @@ button:disabled:hover{border-color:var(--line)}
   </section>
 
   <section class="band" id="ejercicios">
-    <div class="in">
+    <div class="in rv">
       <h2>Todos los ejercicios</h2>
-      <p class="note" style="margin-top:6px">Toca uno para ver al muñeco hacerlo, cómo se hace paso a paso y los errores típicos.</p>
+      <p class="note" style="margin-top:6px">Toca uno para verlo en 3D, cómo se hace paso a paso y los errores típicos.</p>
       <div class="chips" id="filters"></div>
       <div class="lib" id="lib"></div>
       <p class="safe">Las rutinas son orientaciones generales para personas adultas sanas. Calienta 5-10 minutos antes de empezar, usa pesos con los que puedas hacer bien la técnica y para si notas dolor (no confundir con cansancio). Si tienes una lesión, una enfermedad o hace mucho que no haces ejercicio, consulta antes con un profesional.</p>
@@ -232,7 +266,7 @@ button:disabled:hover{border-color:var(--line)}
 </main>
 
 <footer class="band">
-  <div class="in">
+  <div class="in rv">
     <p>Tus opciones y entrenamientos se guardan solo en tu navegador: no se envían a ningún servidor.</p>
     <nav class="foot" aria-label="Información legal"><a href="../sobre-nosotros.html">Sobre nosotros</a><a href="../contacto.html">Contacto</a><a href="../aviso-legal.html">Aviso legal</a><a href="../privacidad.html">Privacidad</a><a href="../cookies.html">Cookies</a></nav>
     <p>© 2026 CalculaTuDieta</p>
@@ -258,6 +292,7 @@ button:disabled:hover{border-color:var(--line)}
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>
+document.documentElement.classList.add("js");
 {
 const $ = id => document.getElementById(id);
 const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
@@ -570,7 +605,7 @@ function rxText(it) { if (/min$/.test(it.reps)) return String(it.reps).replace("
 
 // ---------- rendering of plan, log, library ----------
 const thumbs = {};
-const img = (id, cls) => `<img class="${cls || ""}" data-thumb="${id}" alt="" ${thumbs[id] ? `src="${thumbs[id]}"` : ""} width="72" height="56">`;
+const img = () => "";
 function exOptions() {
   return `<option value="">Elige un ejercicio…</option>` + Object.entries(GROUPS).map(([g, l]) => `<optgroup label="${l}">${EX.filter(e => e.g === g).sort((a, b) => a.n.localeCompare(b.n, "es")).map(e => `<option value="${e.id}">${esc(e.n)} · ${EQ[e.eq]}</option>`).join("")}</optgroup>`).join("");
 }
@@ -605,9 +640,10 @@ function renderPlan() {
     $("days").innerHTML = (P.length ? P.map(customDay).join("") : `<p class="empty">Todavía no tienes días. Añade el primero y elige sus ejercicios.</p>`) + `<button type="button" class="go" id="addDay">+ Añadir día</button>`;
     return;
   }
-  $("days").innerHTML = P.map((d, i) => `<article class="day"><header><h3>${DAYN[w[i]]} · ${esc(d.name)}</h3><span>${d.items.length} ejercicios</span></header>
-    ${d.items.map(it => `<div class="ex">${img(it.id)}<div><b>${esc(byId[it.id].n)}</b><small>${esc(rxText(it))}</small></div><button type="button" data-see="${it.id}" data-rx="${esc(rxText(it))}">Ver</button></div>`).join("")}
-    ${d.finisher ? `<div class="fin"><b>Para acabar:</b> ${R.opts.place === "gym" ? "15 minutos de cinta inclinada o bici a un ritmo que te deje hablar." : "6 minutos alternando 30 s de saltos de tijera o escaladores y 30 s de descanso."}</div>` : ""}</article>`).join("");
+  const ti = todayIdx(), openI = ti >= 0 ? ti : 0;
+  $("days").innerHTML = P.map((d, i) => `<details class="day${i === ti ? " today-on" : ""}"${i === openI ? " open" : ""}><summary><h3>${DAYN[w[i]]} · ${esc(d.name)}</h3><span>${i === ti ? "Hoy · " : ""}${d.items.length} ejercicios</span></summary>
+    ${d.items.map((it, j) => `<div class="ex" style="--i:${j}"><span class="num">${j + 1}</span><div><b>${esc(byId[it.id].n)}</b><small>${esc(rxText(it))}</small></div><button type="button" data-see="${it.id}" data-rx="${esc(rxText(it))}">Ver</button></div>`).join("")}
+    ${d.finisher ? `<div class="fin" style="--i:${d.items.length}"><b>Para acabar:</b> ${R.opts.place === "gym" ? "15 minutos de cinta inclinada o bici a un ritmo que te deje hablar." : "6 minutos alternando 30 s de saltos de tijera o escaladores y 30 s de descanso."}</div>` : ""}</details>`).join("");
 }
 function lastFor(id) {
   for (const s of R.log) { const it = s.items.find(x => x.id === id && (x.kg || x.reps)); if (it) return it; }
@@ -635,10 +671,12 @@ function renderLog() {
   $("hist").innerHTML = R.log.slice(0, 10).map(s => { const [y, m, dd] = s.date.split("-").map(Number), dt = new Date(y, m - 1, dd); return `<li><b>${DIA[dt.getDay()]} ${dd} ${MES[m - 1]} · ${esc(s.day)}</b><span>${s.items.filter(x => x.done).length} de ${s.items.length} ejercicios hechos</span></li>`; }).join("");
 }
 let filt = "todos";
+// one simple line icon per muscle group
+const GICON = { pierna: "M9 3v7l-2 11h3l2-8 2 8h3l-2-11V3", gluteo: "M5 8c0 7 3 11 7 11s7-4 7-11M12 10v9", pecho: "M4 8c3-3 6-2 8 1 2-3 5-4 8-1v5c-3 3-6 2-8-1-2 3-5 4-8 1z", espalda: "M12 3v18M5 6l7 3 7-3M5 6l1 9 6 4 6-4 1-9", hombro: "M3 15a9 7 0 0 1 18 0M7 15v5M17 15v5", brazos: "M5 18c0-7 3-11 8-11 3 0 5 2 5 4.5S16 15 13 15h-3", core: "M8 4h8v16H8zM8 9.3h8M8 14.6h8M12 4v16", cardio: "M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.5-7 10-7 10z" };
 function renderLib() {
   $("filters").innerHTML = [["todos", "Todos"], ...Object.entries(GROUPS)].map(([k, l]) => `<button type="button" data-f="${k}" aria-pressed="${filt === k}">${l}</button>`).join("");
   const list = EX.filter(e => filt === "todos" || e.g === filt);
-  $("lib").innerHTML = list.map(e => `<button class="lc" type="button" data-see="${e.id}">${img(e.id)}<b>${esc(e.n)}</b><span class="tag">${EQ[e.eq]} · ${["", "Principiante", "Intermedio", "Avanzado"][e.lv]}</span></button>`).join("");
+  $("lib").innerHTML = list.map((e, i) => `<button class="lc" type="button" data-see="${e.id}" style="--i:${Math.min(i, 30)}"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="${GICON[e.g] || GICON.core}"/></svg></span><span><b>${esc(e.n)}</b><small>${GROUPS[e.g]} · ${EQ[e.eq]} · ${["", "Principiante", "Intermedio", "Avanzado"][e.lv]}</small></span><span class="arr" aria-hidden="true">›</span></button>`).join("");
 }
 function fillThumbs() { for (const el of document.querySelectorAll("img[data-thumb]")) { const t = thumbs[el.dataset.thumb]; if (t && el.getAttribute("src") !== t) el.src = t; } }
 function renderAll() { renderPlan(); renderLog(); renderLib(); fillThumbs(); }
@@ -1148,8 +1186,15 @@ function bindHeroDrag(el) {
 $("hSee").addEventListener("click", () => { if (hero) openViewer(hero.ex.id); else openViewer(HERO[0]); });
 $("hNext").addEventListener("click", () => { if (hero) heroSwap(hero.i + 1); });
 $("goOpts").addEventListener("click", e => { e.preventDefault(); $("opts").scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" }); });
+// ---------- sections slide in as they scroll into view ----------
+(() => {
+  const els = [...document.querySelectorAll(".rv")];
+  if (!("IntersectionObserver" in window)) { els.forEach(e => e.classList.add("on")); return; }
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("on"); io.unobserve(e.target); } }), { rootMargin: "0px 0px -6% 0px" });
+  els.forEach(e => io.observe(e));
+})();
 renderAll();
-if (window.THREE) { startHero(); setTimeout(makeThumbs, 700); }
+if (window.THREE) startHero();
 }
 </script>
 </body>

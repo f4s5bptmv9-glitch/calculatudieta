@@ -14,10 +14,10 @@
 /* VOICE everyday tool, warm and clear, like a good kitchen notebook
    IDEA a plate seen from above: what you ate becomes its colours
    PICTURE the plate as a ring of protein, carbs and fat with the calories in the middle, live
-   COLOUR white ground, ink brown-black; tomato for protein, wheat for carbs, olive for fat
+   COLOUR white ground, fresh teal header and actions (the routines page is the deep teal), mint accents; red, yellow and blue for the macros
    TYPE Figtree 800 for titles and big numbers, Figtree for text
    LAYOUT laptop: plate input left, plate picture right; then day + goal; then advice. Phone: title, picture, input */
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0d1512);--ink:light-dark(#13221a,#eaf4ee);--soft:light-dark(#5b6b61,#a3b8ab);--line:light-dark(#dfeae2,#24352c);--panel:light-dark(#f4faf6,#13201a);--plate:light-dark(#eef4f0,#1b2a22);--rim:light-dark(#ffffff,#26382e);--hero:light-dark(#0b5d3b,#0a3a26);--prot:#f0545a;--carb:#f5a524;--fat:#4f7cff;--fib:light-dark(#0e8a4a,#3fc27f);--btn:light-dark(#0e8a4a,#1fa862);--btnInk:#fff}
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0b1413);--ink:light-dark(#0f1f1d,#e8f4f2);--soft:light-dark(#566b68,#a2b9b5);--line:light-dark(#d9ece8,#223633);--panel:light-dark(#f0f9f7,#12201e);--plate:light-dark(#edf6f4,#1a2a28);--rim:light-dark(#ffffff,#263a37);--hero:light-dark(#0f766e,#0b3d39);--prot:#f0545a;--carb:#f5a524;--fat:#4f7cff;--fib:light-dark(#0e8a4a,#3fc27f);--btn:light-dark(#0d9488,#2dd4bf);--btnInk:light-dark(#ffffff,#04211e)}
 :root[data-theme=light]{color-scheme:light}
 :root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
@@ -31,12 +31,12 @@ a{color:inherit}
 .band{padding-block:clamp(24px,4vw,48px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
 .in{max-width:1180px;margin-inline:auto}
 header.band{background:var(--hero);color:#fff;padding-bottom:clamp(20px,3vw,32px)}
-header .note{color:#cfe8da}
+header .note{color:#d2f1ea}
 .tabs{display:flex;gap:6px;margin-bottom:18px;flex-wrap:wrap}
 .tabs a{color:#fff;text-decoration:none;font-weight:700;padding:8px 16px;border-radius:99px;border:1.5px solid rgba(255,255,255,.35);min-height:40px;display:inline-flex;align-items:center}
-.tabs a[aria-current]{background:#c6f36b;color:#0b3d27;border-color:#c6f36b}
+.tabs a[aria-current]{background:#99f6e4;color:#053d38;border-color:#99f6e4}
 .top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:12px 32px}
-.top p{color:#d8efe2;max-width:56ch;margin-top:8px}
+.top p{color:#d2f1ea;max-width:56ch;margin-top:8px}
 .note{font-size:13px;color:var(--soft)}
 .first{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(20px,3vw,40px);align-items:start}
 @media(max-width:860px){.first{grid-template-columns:minmax(0,1fr)}}
@@ -67,7 +67,7 @@ button:disabled{opacity:.55;cursor:wait}
 .it.no{border-color:light-dark(#f0b4ad,#6b2a24)}
 @media(max-width:480px){.it{grid-template-columns:minmax(0,1fr) 40px}.it .step{grid-column:1/-1;grid-row:2}}
 .how{display:flex;flex-wrap:wrap;gap:8px 20px;margin-top:14px;font-size:15px}
-.how b{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;background:#c6f36b;color:#0b3d27;font-size:13px;margin-right:6px}
+.how b{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;background:#99f6e4;color:#053d38;font-size:13px;margin-right:6px}
 .tag{display:inline-block;font-size:13px;font-weight:700;border-radius:6px;padding:1px 7px;margin-left:6px;vertical-align:1px}
 .t-g{background:color-mix(in srgb,var(--fib) 16%,transparent);color:var(--fib)}
 .t-u{background:color-mix(in srgb,var(--carb) 20%,transparent);color:light-dark(#8a5a0b,#f0c072)}
@@ -139,23 +139,41 @@ footer .in{display:grid;gap:6px}
 .foot a:hover{text-decoration:underline}
 .plate-ring{transition:stroke-dasharray .6s ease,stroke-dashoffset .6s ease}
 @media(prefers-reduced-motion:reduce){.plate-ring,.bar i,.goal .track i{transition:none}}
+/* ---------- motion: buttons that react, sections that slide in; all off for people who ask for less motion ---------- */
+button,.hcta a,.tabs a,.seg span,.lc,.foot a{transition:transform .2s cubic-bezier(.2,.8,.2,1),box-shadow .2s,background-color .2s,border-color .2s,color .2s}
+button:not(:disabled):hover,.hcta a:hover,.lc:hover{transform:translateY(-2px);box-shadow:0 8px 18px -8px color-mix(in srgb,var(--btn) 70%,transparent)}
+button:not(:disabled):active,.hcta a:active,.lc:active,.seg span:active{transform:translateY(0) scale(.96);box-shadow:none;transition-duration:.08s}
+.tabs a:hover{transform:translateY(-1px)}
+.seg span:hover{border-color:var(--btn)}
+.seg input:checked+span{animation:pick .32s cubic-bezier(.2,.8,.2,1)}
+@keyframes pick{0%{transform:scale(.92)}60%{transform:scale(1.05)}100%{transform:scale(1)}}
+button.go,.hcta .pri{position:relative;overflow:hidden}
+button.go::after,.hcta .pri::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,transparent 30%,rgba(255,255,255,.4) 50%,transparent 70%);transform:translateX(-120%);transition:transform .7s;pointer-events:none}
+button.go:hover::after,.hcta .pri:hover::after{transform:translateX(120%)}
+.js .rv{opacity:0;transform:translateY(22px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.8,.2,1)}
+.js .rv.on{opacity:1;transform:none}
+.hero .up{animation:up .75s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--d,0) * 90ms)}
+@keyframes up{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+@keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.js .rv{opacity:1;transform:none}}
+
 /* ---------- hero: the product itself, a plate that fills up ---------- */
-header.band.hero{background:radial-gradient(circle at 88% 12%,rgba(198,243,107,.22),transparent 38%),radial-gradient(circle at 0% 100%,rgba(0,0,0,.18),transparent 45%),var(--hero);padding-block:clamp(24px,4.5vw,60px)}
+header.band.hero{background:radial-gradient(circle at 88% 12%,rgba(153,246,228,.25),transparent 38%),radial-gradient(circle at 0% 100%,rgba(0,0,0,.18),transparent 45%),var(--hero);padding-block:clamp(24px,4.5vw,60px)}
 .hgrid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:clamp(20px,4vw,56px);align-items:center}
 @media(max-width:860px){.hgrid{grid-template-columns:minmax(0,1fr)}}
-.eyebrow{font-weight:800;font-size:14px;letter-spacing:.08em;text-transform:uppercase;color:#c6f36b;margin-bottom:6px}
+.eyebrow{font-weight:800;font-size:14px;letter-spacing:.08em;text-transform:uppercase;color:#99f6e4;margin-bottom:6px}
 .hero h1{font-size:clamp(34px,5.2vw,56px)}
-.lead{color:#d8efe2;max-width:54ch;margin-top:12px;font-size:17px}
+.hero .lead{color:#d2f1ea;max-width:54ch;margin-top:12px;font-size:17px}
 .hchips{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
 .hchips span{display:inline-flex;align-items:center;gap:7px;font-weight:700;font-size:14px;padding:7px 12px;border-radius:99px;background:rgba(255,255,255,.12)}
-.hchips svg{width:18px;height:18px;fill:none;stroke:#c6f36b;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.hchips svg{width:18px;height:18px;fill:none;stroke:#99f6e4;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
 .hcta{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
 .hcta a{display:inline-flex;align-items:center;min-height:48px;padding:0 20px;border-radius:14px;font-weight:800;text-decoration:none}
-.hcta .pri{background:#c6f36b;color:#0b3d27}
+.hcta .pri{background:#99f6e4;color:#053d38}
 .hcta .sec{border:2px solid rgba(255,255,255,.4);color:#fff}
 .hcta a:focus-visible{outline:3px solid #fff;outline-offset:2px}
-.hero #sampleNote{color:#cfe8da;margin-top:14px;max-width:56ch}
-.demo{background:var(--bg);color:var(--ink);border-radius:24px;padding:clamp(14px,2vw,20px);box-shadow:0 24px 60px rgba(0,0,0,.28)}
+.hero #sampleNote{color:#d2f1ea;margin-top:14px;max-width:56ch}
+.demo{transition:transform .3s;background:var(--bg);color:var(--ink);border-radius:24px;padding:clamp(14px,2vw,20px);box-shadow:0 24px 60px rgba(0,0,0,.28)}
 .dtop{display:flex;align-items:center;gap:10px;min-height:28px}
 .dtop b{font-size:18px;font-weight:800;transition:opacity .3s}
 .dtag{font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--fib);background:color-mix(in srgb,var(--fib) 14%,transparent);border-radius:99px;padding:3px 10px}
@@ -179,18 +197,18 @@ header.band.hero{background:radial-gradient(circle at 88% 12%,rgba(198,243,107,.
   <div class="in hgrid">
     <div>
       <nav class="tabs" aria-label="Secciones"><a href="./" aria-current="page">Dieta</a><a href="rutinas/">Rutinas</a></nav>
-      <p class="eyebrow">CalculaTuDieta</p>
-      <h1>Calcula las calorías de tu plato en segundos</h1>
-      <p class="lead">Escribe lo que lleva tu plato y te digo sus calorías, proteínas, carbohidratos y grasas. Al guardarlo en tu día, te digo qué te falta y qué comer para completarlo.</p>
-      <div class="hchips">
+      <p class="eyebrow up" style="--d:0">CalculaTuDieta</p>
+      <h1 class="up" style="--d:1">Calcula las calorías de tu plato en segundos</h1>
+      <p class="lead up" style="--d:2">Escribe lo que lleva tu plato y te digo sus calorías, proteínas, carbohidratos y grasas. Al guardarlo en tu día, te digo qué te falta y qué comer para completarlo.</p>
+      <div class="hchips up" style="--d:3">
         <span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Gratis y sin registro</span>
         <span><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4"/></svg>Más de 100 alimentos</span>
         <span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19V9M10 19V5M16 19v-7M22 19H2"/></svg>Te dice qué te falta en el día</span>
       </div>
-      <div class="hcta"><a class="pri" href="#calc" id="goCalc">Calcular mi plato</a><a class="sec" href="rutinas/">Ver mi rutina de ejercicio</a></div>
+      <div class="hcta up" style="--d:4"><a class="pri" href="#calc" id="goCalc">Calcular mi plato</a><a class="sec" href="rutinas/">Ver mi rutina de ejercicio</a></div>
       <p class="note" id="sampleNote">Ejemplo cargado: un día a medias de una persona que quiere ganar músculo. Bórralo con «Vaciar el día». Cada día se vacía solo a medianoche.</p>
     </div>
-    <div class="demo" aria-hidden="true">
+    <div class="demo up" aria-hidden="true" style="--d:2">
       <div class="dtop"><span class="dtag">Ejemplo</span><b id="dName"></b></div>
       <div class="dgrid">
         <svg id="demoSvg" viewBox="0 0 300 300"></svg>
@@ -203,7 +221,7 @@ header.band.hero{background:radial-gradient(circle at 88% 12%,rgba(198,243,107,.
 
 <main>
   <section class="band" id="calc" style="padding-top:clamp(20px,3vw,32px)">
-    <div class="in first">
+    <div class="in first rv">
       <div class="card">
         <label for="plateText">¿Qué lleva tu plato?</label>
         <textarea id="plateText" placeholder="Ej.: 200 g de macarrones con tomate frito, atún y queso rallado"></textarea>
@@ -245,7 +263,7 @@ header.band.hero{background:radial-gradient(circle at 88% 12%,rgba(198,243,107,.
   </section>
 
   <section class="band" style="background:var(--panel);border-block:1px solid var(--line)">
-    <div class="in second">
+    <div class="in second rv">
       <div>
         <h2>Tú y tu objetivo</h2>
         <p class="note" style="margin-top:6px">Con estos datos calculo lo que necesitas al día. Todos son opcionales; cuantos más pongas, más ajustados son los consejos.</p>
@@ -272,7 +290,7 @@ header.band.hero{background:radial-gradient(circle at 88% 12%,rgba(198,243,107,.
   </section>
 
   <section class="band">
-    <div class="in">
+    <div class="in rv">
       <h2>Consejos para hoy</h2>
       <p class="note" style="margin-top:6px" id="tipsNote"></p>
       <div id="plan"></div>
@@ -291,7 +309,7 @@ header.band.hero{background:radial-gradient(circle at 88% 12%,rgba(198,243,107,.
 </main>
 
 <footer class="band">
-  <div class="in">
+  <div class="in rv">
     <p>Valores medios por 100 g de las tablas de composición de alimentos (USDA FoodData Central y BEDCA). Los alimentos que no están en la lista los estima la IA y se marcan como estimados.</p>
     <p>Necesidades diarias: fórmula de Mifflin-St Jeor con factor de actividad. Proteína de 1,6 a 2 g por kg según el objetivo.</p>
     <p>Tus datos y comidas se guardan solo en tu navegador: no se envían a ningún servidor.</p>
@@ -301,6 +319,7 @@ header.band.hero{background:radial-gradient(circle at 88% 12%,rgba(198,243,107,.
 </footer>
 
 <script>
+document.documentElement.classList.add("js");
 {
 // [id, nombre, kcal, proteína, carbohidratos, grasa, fibra (por 100 g), g por unidad o ración, nombre de la unidad ("" = ración), alias]
 const RAW = [
@@ -910,6 +929,13 @@ $("aiTips").addEventListener("click", async () => {
   show(); timer = setTimeout(tick, 500);
 })();
 $("goCalc").addEventListener("click", e => { e.preventDefault(); $("calc").scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" }); setTimeout(() => $("plateText").focus({ preventScroll: true }), 400); });
+// ---------- sections slide in as they scroll into view ----------
+(() => {
+  const els = [...document.querySelectorAll(".rv")];
+  if (!("IntersectionObserver" in window)) { els.forEach(e => e.classList.add("on")); return; }
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("on"); io.unobserve(e.target); } }), { rootMargin: "0px 0px -6% 0px" });
+  els.forEach(e => io.observe(e));
+})();
 rollDay();
 renderAll();
 if (rolledMsg) $("status").textContent = rolledMsg;
