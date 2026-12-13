@@ -192,6 +192,31 @@ header.band.hero{background:radial-gradient(circle at 88% 12%,rgba(153,246,228,.
 @media(max-width:520px){.dgrid{grid-template-columns:minmax(0,1fr)}#demoSvg{max-width:190px}#dList{min-height:84px;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}#dList li{font-size:14px;padding:6px 8px}}
 @media(prefers-reduced-motion:reduce){#dList li{animation:none}.dring{transition:none}}
 .brandrow{display:flex;justify-content:space-between;align-items:center;gap:12px 16px;flex-wrap:wrap;margin-bottom:22px}.brandrow .tabs{margin:0}.logo{display:inline-flex;align-items:center;gap:12px;color:#fff;text-decoration:none;border-radius:12px}.logo .lm{width:50px;height:auto;display:block;transition:transform .4s cubic-bezier(.2,.8,.2,1)}.logo:hover .lm{transform:rotate(-6deg) scale(1.06)}.logo span{font-weight:500;font-size:19px;letter-spacing:.34em}.logo:focus-visible{outline:3px solid #fff;outline-offset:4px}
+.wkopts{display:grid;gap:14px;margin-top:18px}
+.lbl{font-weight:700;font-size:15px;margin:0 0 8px}
+.pills,.fds{display:flex;flex-wrap:wrap;gap:6px}
+.pill{min-height:40px;border-radius:99px;font-size:14px}
+.pill[aria-pressed=true]{background:var(--btn);border-color:var(--btn);color:var(--btnInk)}
+.prefs{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:12px 16px}
+.prefs summary{cursor:pointer;font-weight:700;min-height:28px;display:flex;align-items:center;gap:6px}
+.fd{min-height:36px;padding:0 12px;border-radius:99px;font-size:14px;font-weight:600}
+.fd[data-s="1"]{background:color-mix(in srgb,var(--btn) 16%,var(--bg));border-color:var(--btn);color:var(--ink)}
+.fd[data-s="-1"]{text-decoration:line-through;color:var(--soft);border-style:dashed;opacity:.8}
+.fd:disabled{opacity:.35;cursor:default;text-decoration:line-through}
+.wdays{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;margin-top:22px}
+.wdays button{padding:0 4px;position:relative;font-size:14px}
+.wdays button.hoy{border-color:var(--btn)}
+.wdays button[aria-pressed=true]{background:var(--btn);border-color:var(--btn);color:var(--btnInk)}
+.wdays i{position:absolute;top:5px;right:5px;width:7px;height:7px;border-radius:50%;background:var(--carb)}
+.dhead{margin-top:18px}.dhead p{font-size:14px;color:var(--soft);margin-top:4px}
+.pms.wk .pm{background:var(--bg);display:flex;flex-direction:column;animation:up .4s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--i,0) * 50ms)}
+.pm .dish{font-weight:700;margin-top:4px}
+.pm .swap{margin-top:auto;align-self:flex-start;min-height:40px;font-size:14px;margin-top:12px}
+.shop{margin-top:16px;background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:12px 16px}
+.shop summary{cursor:pointer;font-weight:700}
+.shop h4{margin:14px 0 4px;font-size:15px}
+.shop ul{margin:0;padding-left:20px;columns:2 220px;column-gap:28px}
+.shop li{margin:3px 0;break-inside:avoid}
 </style>
 </head>
 <body>
@@ -305,6 +330,26 @@ header.band.hero{background:radial-gradient(circle at 88% 12%,rgba(153,246,228,.
         <div class="tips" id="aiList"></div>
       </div>
       <p class="safe">Higea da orientaciones generales, no sustituye a un dietista-nutricionista ni a tu médico. Si estás embarazada, tienes menos de 18 años, una enfermedad (diabetes, riñón…) o una relación difícil con la comida, consulta a un profesional antes de cambiar tu dieta.</p>
+    </div>
+  </section>
+
+  <section class="band" id="semana" style="background:var(--panel);border-block:1px solid var(--line)">
+    <div class="in rv">
+      <div class="row" style="justify-content:space-between;align-items:end;gap:12px 20px">
+        <div style="max-width:62ch"><h2>Tu semana de comidas</h2><p class="note" style="margin-top:6px">Te preparo los 7 días plato por plato según tu objetivo, con los gramos de cada cosa. Cambia el plato que no te apetezca y llévate la lista de la compra.</p></div>
+        <button class="go" id="wkGo" type="button">Planear mi semana</button>
+      </div>
+      <div class="wkopts">
+        <div><p class="lbl">Comidas al día</p><div class="pills" id="wkN"></div></div>
+        <details class="prefs"><summary>Tus gustos <span class="note">(opcional)</span></summary>
+          <p class="lbl" style="margin-top:12px">Atajos</p><div class="pills" id="wkDiet"></div>
+          <p class="lbl" style="margin-top:14px">Alimentos</p>
+          <p class="note">Toca una vez si te gusta (saldrá más), dos si no lo quieres (no saldrá) y tres para dejarlo normal.</p>
+          <div class="fds" id="wkFoods"></div>
+          <p class="note" style="margin-top:10px">Esto es para gustos, no para alergias ni intolerancias graves: no puedo garantizar que un producto no lleve trazas. Si tienes una alergia, revisa siempre las etiquetas.</p>
+        </details>
+      </div>
+      <div id="week"></div>
     </div>
   </section>
 </main>
@@ -773,7 +818,252 @@ function renderTips() {
   $("tips").innerHTML = r.tips.map(x => `<div class="tip" style="--c:${x.c}"><h3>${esc(x.t)}</h3><p>${esc(x.p)}</p></div>`).join("");
   const tg = targets(S.profile);
   $("tipsNote").textContent = tg && !tg.partial ? "Calculado con las comidas que has guardado hoy y tus datos." : "Calculados con el plato actual. Completa tus datos para saber qué te falta en el día.";
+  renderWeek();
 }
+// ---------- weekly meal planner: 7 days, dish by dish, from the person's targets and tastes ----------
+const WKEY = "higea-semana-v1";
+let W;
+try { W = JSON.parse(localStorage.getItem(WKEY)); } catch (e) { W = null; }
+if (!W || typeof W !== "object") W = {};
+W = Object.assign({ on: false, n: 4, seed: 1, prefs: {}, diet: {}, swap: {}, day: null }, W);
+const wsave = () => { try { localStorage.setItem(WKEY, JSON.stringify(W)); } catch (e) {} };
+
+// meal layouts by number of meals: [name, share of the day, kind]  kind: D breakfast, S snack, C lunch, N dinner
+const LAYOUT = {
+  3: [["Desayuno", 30, "D"], ["Comida", 40, "C"], ["Cena", 30, "N"]],
+  4: [["Desayuno", 25, "D"], ["Comida", 35, "C"], ["Merienda", 12, "S"], ["Cena", 28, "N"]],
+  5: [["Desayuno", 22, "D"], ["Media mañana", 10, "S"], ["Comida", 32, "C"], ["Merienda", 11, "S"], ["Cena", 25, "N"]],
+  6: [["Desayuno", 20, "D"], ["Media mañana", 9, "S"], ["Comida", 29, "C"], ["Merienda", 10, "S"], ["Cena", 24, "N"], ["Antes de dormir", 8, "S"]]
+};
+// dishes: kinds, name, parts "role:id|id|id@grams"  roles: prot, carb, fat scale to the targets; veg and fix stay as written
+const FRUIT = "platano|fresas|arandanos|kiwi|manzana|pera|naranja";
+const DISHES = [
+  ["D", "Porridge de avena con {prot} y fruta", `carb:avena;prot:skyr|cottage;fix:${FRUIT};fat:crema_cac|nueces|almendras`],
+  ["D", "Avena con leche, fruta y frutos secos", `carb:avena;fix:leche_semi|leche_desn|bebida_avena@250;fix:${FRUIT};prot:whey|skyr;fat:nueces|almendras`],
+  ["D", "Tostadas con huevos y tomate", "carb:pan_int|pan;prot:huevo;fix:tomate@100;fat:aceite"],
+  ["D", "Tostadas con {prot} y queso fresco", `carb:pan_int|pan;prot:pavo_fiambre|york;fix:queso_fresco@50;fix:tomate@80;fat:aceite;fix:${FRUIT}`],
+  ["D", "Tostadas con aguacate y huevo", `carb:pan_int|pan;prot:huevo;fat:aguacate;fix:${FRUIT}`],
+  ["D", "Bol de {prot} con cereales, fruta y frutos secos", `prot:skyr|cottage;carb:avena|cereales;fix:${FRUIT};fat:nueces|almendras`],
+  ["D", "Tortilla de {prot} con pan y fruta", `prot:clara|huevo;carb:pan_int|pan;fix:${FRUIT};fat:aceite`],
+  ["S", "Bol de {prot} con fruta y frutos secos", `prot:skyr|cottage;carb:${FRUIT};fat:nueces|almendras`],
+  ["S", "Bocadillo pequeño de {prot}", "carb:pan_int|pan;prot:pavo_fiambre|york;fix:tomate@60;fat:aceite"],
+  ["S", "Fruta con {prot} y frutos secos", `carb:${FRUIT};prot:queso_fresco|cottage;fat:almendras|nueces`],
+  ["S", "{Prot} con miel y frutos secos", "prot:cottage|queso_fresco;carb:miel;fat:nueces|almendras"],
+  ["S", "Tostada con crema de cacahuete y plátano", "carb:pan_int|pan;fix:platano@120;fat:crema_cac|almendras;prot:skyr|whey"],
+  ["S", "Batido de proteína con {carb}", "prot:whey;fix:leche_semi|leche_desn|bebida_avena@250;carb:platano|avena"],
+  ["S", "Tostada con atún y tomate", "carb:pan_int|pan;prot:atun;fix:tomate@60;fat:aceite"],
+  ["S", "Hummus con {veg} y pan", "carb:pan_int|pan;fat:hummus;veg:zanahoria|pepino@100;prot:huevo|queso_fresco"],
+  ["C", "{Carb} con {prot} y verduras", "carb:arroz|arroz_int;prot:pollo|pavo;veg:verduras|pimiento|calabacin@200;fat:aceite"],
+  ["C", "Pasta con {prot} y tomate", "carb:pasta;prot:atun|pollo;fix:tomate_frito@60;veg:espinacas|champi|verduras@120;fat:aceite"],
+  ["C", "Lentejas con verduras y {prot}", "carb:lentejas;prot:huevo|pollo;veg:zanahoria|pimiento|verduras@120;fat:aceite"],
+  ["C", "Garbanzos con espinacas y {prot}", "carb:garbanzos;prot:huevo|pollo;veg:espinacas@150;fat:aceite"],
+  ["C", "{Prot} con patata y ensalada", "carb:patata;prot:ternera|lomo|pollo;veg:lechuga@80;veg:tomate@120;fat:aceite"],
+  ["C", "{Prot} con {carb} y {veg}", "carb:arroz|arroz_int|quinoa;prot:salmon|merluza;veg:brocoli|judias_verdes@200;fat:aceite"],
+  ["C", "{Carb} con {prot} y verduras", "carb:quinoa|cuscus;prot:pavo|pollo;veg:verduras|calabacin|berenjena@200;fat:aceite"],
+  ["C", "{Prot} al horno con {carb} y {veg}", "carb:boniato|patata;prot:muslo|pollo;veg:judias_verdes|brocoli@200;fat:aceite"],
+  ["C", "Wraps de {prot} con aguacate", "carb:wrap;prot:pollo|pavo;veg:lechuga@60;veg:tomate@100;fat:aguacate"],
+  ["C", "Tofu salteado con {carb} y verduras", "carb:arroz|arroz_int|quinoa;prot:tofu;veg:verduras|brocoli|pimiento@200;fat:aceite"],
+  ["C", "Alubias con verduras y {prot}", "carb:alubias;prot:huevo|tofu;veg:verduras|zanahoria@150;fat:aceite"],
+  ["C", "Cuscús con garbanzos, verduras y {prot}", "carb:cuscus;prot:tofu|huevo|pollo;fix:garbanzos@100;veg:verduras|calabacin@150;fat:aceite"],
+  ["C", "{Prot} con {carb} y ensalada", "carb:patata|boniato;prot:hamburguesa|picada;veg:lechuga@80;veg:tomate@100;fat:aceite"],
+  ["N", "Tortilla francesa con ensalada y pan", "prot:huevo;carb:pan_int|pan;veg:lechuga@80;veg:tomate@120;fat:aceite"],
+  ["N", "{Prot} con verduras y {carb}", "prot:merluza|salmon;carb:patata|boniato;veg:verduras|calabacin|judias_verdes@200;fat:aceite"],
+  ["N", "{Prot} con {veg} y {carb}", "prot:salmon|merluza;carb:boniato|patata;veg:esparragos|brocoli@150;fat:aceite"],
+  ["N", "{Prot} a la plancha con {veg} y {carb}", "prot:pollo|pavo;carb:arroz|arroz_int;veg:calabacin|berenjena@200;fat:aceite"],
+  ["N", "Revuelto de {prot} y {veg} con pan", "prot:gambas|pollo;fix:huevo@60;carb:pan_int|pan;veg:champi|espinacas@150;fat:aceite"],
+  ["N", "Crema de verduras con {prot} y pan", "veg:crema_verd@300;prot:pavo|pollo;carb:pan_int|pan;fat:aceite"],
+  ["N", "Tofu con verduras y {carb}", "prot:tofu;carb:quinoa|arroz;veg:verduras|pimiento|brocoli@200;fat:aceite"],
+  ["N", "Ensalada de {prot} con patata", "prot:atun|huevo;carb:patata;veg:lechuga@80;veg:tomate@120;fat:aceite|aguacate"],
+  ["N", "Tortilla de espinacas con pan", "prot:huevo;carb:pan_int|pan;veg:espinacas@150;fat:aceite"]
+].map(([k, name, parts]) => ({ k, name, parts: parts.split(";").map(p => { const [r, rest] = p.split(":"), [ids, g] = rest.split("@"); return { r, ids: ids.split("|").filter(id => byId[id]), g: g ? +g : 0 }; }) }));
+
+const CAT = {
+  carne: "pollo muslo pavo pavo_fiambre ternera picada lomo hamburguesa york serrano",
+  pescado: "salmon atun merluza gambas sardinas",
+  lacteo: "leche leche_semi leche_desn yogur griego skyr queso_fresco cottage whey mozzarella queso_curado",
+  cerdo: "lomo york serrano",
+  huevo: "huevo clara"
+};
+for (const k in CAT) CAT[k] = new Set(CAT[k].split(" "));
+const DIETS = [["veg", "Vegetariano", ["carne", "pescado"]], ["lact", "Sin lactosa", ["lacteo"]], ["fish", "Sin pescado", ["pescado"]], ["pork", "Sin cerdo", ["cerdo"]], ["egg", "Sin huevo", ["huevo"]]];
+const WLIM = { pollo: [80, 250], muslo: [100, 250], pavo: [80, 250], ternera: [80, 250], lomo: [80, 250], hamburguesa: [100, 240], picada: [80, 200], salmon: [80, 220], merluza: [100, 300], gambas: [80, 250], atun: [56, 168], tofu: [80, 250], huevo: [60, 180], clara: [99, 330], skyr: [125, 300], griego: [125, 250], yogur: [125, 250], cottage: [100, 250], queso_fresco: [50, 150], pavo_fiambre: [30, 120], york: [30, 120], whey: [20, 40], pan_int: [30, 90], pan: [30, 90], wrap: [40, 120], avena: [30, 100], cereales: [30, 80], arroz: [80, 250], arroz_int: [80, 250], pasta: [80, 250], quinoa: [80, 220], cuscus: [80, 220], patata: [100, 350], boniato: [100, 300], lentejas: [150, 300], garbanzos: [150, 300], alubias: [150, 300], aceite: [5, 20], nueces: [10, 40], almendras: [10, 40], crema_cac: [10, 30], aguacate: [40, 150], hummus: [30, 100], miel: [10, 30], platano: [120, 240], manzana: [180, 180], pera: [170, 170], naranja: [160, 320], kiwi: [75, 150], fresas: [100, 250], arandanos: [80, 200] };
+const COUNTED = ["huevo", "rebanada", "loncha", "yogur", "lata", "clara", "tortilla", "plátano", "kiwi", "naranja"];
+
+const SHORT = { pollo: "pollo", muslo: "pollo", pavo: "pavo", ternera: "ternera", lomo: "lomo", picada: "carne picada", hamburguesa: "hamburguesa", salmon: "salmón", merluza: "merluza", gambas: "gambas", atun: "atún", tofu: "tofu", huevo: "huevo", clara: "claras", skyr: "skyr", griego: "yogur griego", yogur: "yogur", cottage: "requesón", queso_fresco: "queso fresco", pavo_fiambre: "pavo", york: "jamón cocido", arroz: "arroz", arroz_int: "arroz integral", quinoa: "quinoa", cuscus: "cuscús", patata: "patata", boniato: "boniato", platano: "plátano", avena: "avena", zanahoria: "zanahoria", pepino: "pepino", brocoli: "brócoli", judias_verdes: "judías verdes", esparragos: "espárragos", calabacin: "calabacín", berenjena: "berenjena", champi: "champiñones", espinacas: "espinacas" };
+const shortN = id => SHORT[id] || byId[id].name.toLowerCase();
+function dishName(dish, items) {
+  return dish.name.replace(/\{(prot|carb|veg|fat|Prot|Carb)\}/g, (m, r) => { const x = items.find(i => i.r === r.toLowerCase()); const n = x ? shortN(x.id) : ""; return r[0] === r[0].toUpperCase() ? n.charAt(0).toUpperCase() + n.slice(1) : n; });
+}
+function allowed(id) {
+  if (W.prefs[id] === -1) return false;
+  for (const [k, , cats] of DIETS) if (W.diet[k] && cats.some(c => CAT[c].has(id))) return false;
+  return true;
+}
+function rng(seed) { let s = seed >>> 0 || 1; return () => { s ^= s << 13; s >>>= 0; s ^= s >> 17; s ^= s << 5; s >>>= 0; return s / 4294967296; }; }
+const hash = (...a) => a.reduce((h, x) => (Math.imul(h ^ (typeof x === "number" ? x : [...String(x)].reduce((q, c) => q * 31 + c.charCodeAt(0) | 0, 7)), 2654435761) >>> 0), 2166136261);
+function shuffle(a, r) { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
+function roundG(id, g, mn) {
+  const f = byId[id];
+  if (f.unit && COUNTED.includes(f.unit)) return Math.max(mn, Math.round(g / f.u) * f.u);
+  if (id === "aceite") return Math.max(5, Math.round(g / 5) * 5);
+  const step = g >= 100 ? 25 : 10;
+  return Math.max(mn, Math.round(g / step) * step);
+}
+// choose one food per part (respecting tastes) and scale protein, carbs and fat to the meal's targets
+function cook(dish, t, r) {
+  // smaller meals allow smaller minimum portions (never less than one egg, slice or can)
+  const sc = Math.min(1, Math.max(0.5, t.kcal / 400)), small = (id, mn) => { const f = byId[id]; return f.unit && COUNTED.includes(f.unit) ? Math.max(f.u, Math.round(mn * sc / f.u) * f.u) : Math.max(5, Math.round(mn * sc / 5) * 5); };
+  const items = [];
+  for (const p of dish.parts) {
+    const ok = p.ids.filter(allowed);
+    if (!ok.length) return null;
+    const fav = ok.filter(id => W.prefs[id] === 1);
+    const pool = fav.length && r() < 0.8 ? fav : ok;
+    const id = pool[Math.floor(r() * pool.length)];
+    items.push({ id, r: p.r, g: p.g || byId[id].u });
+  }
+  const name = dishName(dish, items), named = id => norm(name).includes(norm(shortN(id)).split(" ")[0]) || (/frutos secos/.test(name) && /almendras|nueces/.test(id));
+  for (let it = 0; it < 3; it++) for (const role of ["prot", "carb", "fat"]) {
+    const x = items.find(i => i.r === role); if (!x) continue;
+    const f = byId[x.id], key = role, others = totals(items.filter(i => i !== x));
+    if (!f[key]) continue;
+    const [mn0, mx] = WLIM[x.id] || [role === "fat" ? 5 : 30, role === "fat" ? 40 : 300], mn = small(x.id, mn0);
+    const g = (t[key] - others[key]) / f[key] * 100;
+    x.g = roundG(x.id, Math.min(Math.max(g, mn), mx), mn);
+  }
+  // calorie correction: grow or shrink carbs, fat and extras until the meal is within about 6% of its target
+  const kc = () => totals(items).kcal, lim = x => { const [a, b] = WLIM[x.id] || [x.r === "fat" ? 5 : 30, x.r === "fat" ? 40 : 300]; return [small(x.id, a), b]; };
+  const refit = () => { const x = items.find(i => i.r === "prot" && !i.gone); if (!x || !byId[x.id].prot) return; const [mn, mx] = lim(x), others = totals(items.filter(i => i !== x && !i.gone)); x.g = roundG(x.id, Math.min(Math.max((t.prot - others.prot) / byId[x.id].prot * 100, mn), mx), mn); };
+  for (let it = 0; it < 10; it++) {
+    refit();
+    const diff = t.kcal - kc();
+    if (Math.abs(diff) <= t.kcal * 0.06) break;
+    let moved = false;
+    for (const role of diff > 0 ? ["carb", "extra"] : ["extra", "fat", "fix", "carb"]) {
+      const x = items.find(i => i.r === role && !i.gone); if (!x) continue;
+      const f = byId[x.id], [mn, mx] = lim(x), per = f.kcal / 100;
+      if (!per) continue;
+      if (diff > 0) {
+        if ((role === "fat" || x.id === "aceite") && totals(items.filter(i => !i.gone)).fat >= t.fat * 1.1) continue;
+        const cap = role === "prot" ? mx : mx * 1.15, g = roundG(x.id, Math.min(x.g + diff / per, cap), mn);
+        if (g > x.g) { x.g = g; moved = true; break; }
+      } else {
+        const floor = role === "extra" ? byId[x.id].u * 0.5 : role === "fix" ? Math.max(30, (byId[x.id].u || 60) * 0.5) : role === "carb" || role === "prot" ? mn : 5, want = x.g + diff / per;
+        if (want < floor * (role === "extra" ? 1 : 0.75) && (role === "fat" || role === "extra") && !named(x.id) && items.filter(i => !i.gone).length > 2) { x.gone = true; moved = true; break; }
+        const g = roundG(x.id, Math.max(want, floor), Math.min(floor, x.g));
+        if (g < x.g) { x.g = g; moved = true; break; }
+      }
+    }
+    if (!moved && diff > 0) {
+      const extra = ["D", "S"].includes(dish.k) ? ["platano", "pan_int", "manzana", "naranja", "almendras"] : ["pan_int", "pan", "platano", "manzana", "naranja"];
+      const fatFull = totals(items.filter(i => !i.gone)).fat >= t.fat * 1.1;
+      const id = extra.find(z => allowed(z) && !items.some(i => i.id === z) && !(fatFull && byId[z].fat > 20));
+      if (!id) break;
+      items.push({ id, r: "extra", g: byId[id].u });
+    } else if (!moved) break;
+  }
+  const merged = [];
+  for (const i of items.filter(z => !z.gone && z.g > 0)) { const m = merged.find(z => z.id === i.id); if (m) m.g += i.g; else merged.push({ id: i.id, g: i.g, r: i.r }); }
+  return { items: merged, name };
+}
+const DAYS = [["Lunes", 1], ["Martes", 2], ["Miércoles", 3], ["Jueves", 4], ["Viernes", 5], ["Sábado", 6], ["Domingo", 0]];
+function trainDays() { try { const r = JSON.parse(localStorage.getItem("ctd-rutina-v1")); return r && Array.isArray(r.weekdays) ? r.weekdays : []; } catch (e) { return []; } }
+function buildWeek(tg) {
+  const lay = LAYOUT[W.n] || LAYOUT[4], tr = trainDays(), week = [];
+  const prev = {};
+  DAYS.forEach(([dn, wd], d) => {
+    const train = tr.includes(wd), adj = tr.length ? (train ? 1.1 : 0.93) : 1;
+    const day = { name: dn, wd, train, meals: [] }, protUsed = new Set();
+    const dayT = { prot: tg.prot, fat: tg.fat, carb: tg.carb * adj };
+    dayT.kcal = dayT.prot * 4 + dayT.carb * 4 + dayT.fat * 9;
+    lay.forEach(([mn, share, k], i) => {
+      const t = { prot: dayT.prot * share / 100, carb: dayT.carb * share / 100, fat: dayT.fat * share / 100 };
+      t.kcal = t.prot * 4 + t.carb * 4 + t.fat * 9;
+      const r = rng(hash(W.seed, d, i));
+      const cands = shuffle(DISHES.filter(x => x.k === k && x.parts.every(p => p.ids.some(allowed))), r);
+      if (!cands.length) { day.meals.push({ mn, t, none: true }); return; }
+      // first choice: not the same dish as yesterday in this slot, nor the same main protein as earlier today
+      let base = cands.findIndex(x => x !== prev[i] && !x.parts.some(p => p.r === "prot" && p.ids.every(id => protUsed.has(id))));
+      if (base < 0) base = 0;
+      prev[i] = cands[base];
+      const pick = cands[(base + (W.swap[d + "-" + i] || 0)) % cands.length];
+      const cooked = cook(pick, t, rng(hash(W.seed, d, i, W.swap[d + "-" + i] || 0)));
+      if (!cooked) { day.meals.push({ mn, t, none: true }); return; }
+      const items = cooked.items;
+      items.filter(x => x.r === "prot").forEach(x => protUsed.add(x.id));
+      day.meals.push({ mn, t, dish: cooked.name, items, n: cands.length });
+    });
+    day.t = dayT; day.sum = totals(day.meals.flatMap(m => m.items || []));
+    week.push(day);
+  });
+  return week;
+}
+// shopping list: cooked weights turned into what you buy
+const BUY = { arroz: [1 / 2.6, "en crudo"], arroz_int: [1 / 2.6, "en crudo"], pasta: [1 / 2.2, "en crudo"], quinoa: [1 / 2.7, "en crudo"], cuscus: [1 / 2.4, "en crudo"], lentejas: [1, "cocidas, de bote"], garbanzos: [1, "cocidos, de bote"], alubias: [1, "cocidas, de bote"] };
+for (const id of "pollo muslo pavo ternera lomo hamburguesa picada salmon merluza gambas".split(" ")) BUY[id] = [1.25, "en crudo"];
+const SHOPCAT = [["Carne, pescado y huevos", id => CAT.carne.has(id) || CAT.pescado.has(id) || CAT.huevo.has(id) || id === "tofu"], ["Lácteos", id => CAT.lacteo.has(id) || id === "bebida_avena"], ["Pan, cereales y legumbres", id => /arroz|pasta|pan|avena|cereales|quinoa|cuscus|wrap|lentejas|garbanzos|alubias|patata|boniato/.test(id)], ["Fruta y verdura", id => byId[id].fib >= 0.4 && byId[id].kcal < 100 || id === "aguacate"], ["Despensa", () => true]];
+function shopList(week) {
+  const tot = {};
+  for (const d of week) for (const m of d.meals) for (const i of m.items || []) tot[i.id] = (tot[i.id] || 0) + i.g;
+  const groups = SHOPCAT.map(([n]) => [n, []]);
+  for (const id of Object.keys(tot).sort((a, b) => byId[a].name.localeCompare(byId[b].name, "es"))) {
+    const f = byId[id], [k, how] = BUY[id] || [1, ""], g = tot[id] * k;
+    let txt;
+    if (f.unit && COUNTED.includes(f.unit) && !BUY[id]) { const n = Math.ceil(g / f.u); txt = `${n} ${plural(f.unit, n)}`; }
+    else if (/leche|bebida_avena/.test(id)) txt = `${String(r1(g / 1000)).replace(".", ",")} l`;
+    else txt = g >= 1000 ? `${String(r1(g / 1000)).replace(".", ",")} kg` : `${Math.ceil(g / 50) * 50} g`;
+    const gi = SHOPCAT.findIndex(([, t]) => t(id));
+    const nm = how ? f.name.replace(/\s+(cocinad[ao]s?|cocid[ao]s?)\b/i, "") : f.name;
+    groups[gi][1].push(`${nm}: ${txt}${how ? ` (${how})` : ""}`);
+  }
+  return groups.filter(g => g[1].length);
+}
+const fmtK = n => Math.round(n).toLocaleString("es-ES");
+function renderWeek() {
+  const box = $("week"); if (!box) return;
+  $("wkN").innerHTML = [3, 4, 5, 6].map(n => `<button type="button" class="pill" data-wn="${n}" aria-pressed="${W.n === n}">${n} comidas</button>`).join("");
+  $("wkDiet").innerHTML = DIETS.map(([k, l]) => `<button type="button" class="pill" data-wd="${k}" aria-pressed="${!!W.diet[k]}">${l}</button>`).join("");
+  const used = [...new Set(DISHES.flatMap(x => x.parts.flatMap(p => p.ids)))].sort((a, b) => byId[a].name.localeCompare(byId[b].name, "es"));
+  $("wkFoods").innerHTML = used.map(id => { const s = W.prefs[id] || 0, off = !allowed(id) && s !== -1; return `<button type="button" class="fd" data-wf="${id}" data-s="${s}"${off ? " disabled" : ""} aria-label="${esc(byId[id].name)}: ${s === 1 ? "me gusta" : s === -1 ? "no lo quiero" : "normal"}">${s === 1 ? "♥ " : ""}${esc(byId[id].name)}</button>`; }).join("");
+  $("wkGo").textContent = W.on ? "Hacer otra semana" : "Planear mi semana";
+  const tg = targets(S.profile);
+  if (!W.on) { box.innerHTML = ""; return; }
+  if (!tg || tg.partial) { box.innerHTML = `<p class="empty" style="margin-top:16px">Para planear tu semana necesito tus datos: peso, altura, edad y sexo. <a href="#goal">Rellénalos en «Tú y tu objetivo»</a> y vuelve aquí.</p>`; return; }
+  const week = buildWeek(tg);
+  const todayI = DAYS.findIndex(d => d[1] === new Date().getDay());
+  const di = W.day != null ? W.day : todayI;
+  const d = week[di];
+  box.innerHTML = `<div class="wdays" role="group" aria-label="Día de la semana">${week.map((x, i) => `<button type="button" data-wday="${i}" aria-pressed="${i === di}"${i === todayI ? ' class="hoy"' : ""}>${x.name.slice(0, 3)}${x.train ? '<i aria-label="día de entreno"></i>' : ""}</button>`).join("")}</div>
+    <div class="dhead"><h3>${d.name}${d.train ? " · día de entreno" : ""}</h3><p>${fmtK(d.sum.kcal)} kcal de ${fmtK(d.t.kcal)} · Proteína ${r0(d.sum.prot)} g · Carbohidratos ${r0(d.sum.carb)} g · Grasa ${r0(d.sum.fat)} g</p></div>
+    <div class="pms wk">${d.meals.map((m, i) => m.none ? `<article class="pm"><h3>${m.mn}</h3><p class="note">Con tus gustos no encuentro un plato para esta comida. Quita algún «no lo quiero» o algún atajo.</p></article>`
+      : `<article class="pm" style="--i:${i}"><h3>${m.mn} · ${fmtK(totals(m.items).kcal)} kcal</h3><p class="dish">${esc(m.dish)}</p><ul>${m.items.map(x => `<li>${esc(amount(x.id, x.g))}</li>`).join("")}</ul>
+      ${m.n > 1 ? `<button type="button" class="swap" data-wswap="${di}-${i}">Cambiar plato</button>` : ""}</article>`).join("")}</div>
+    ${(tg.kcal < 1600 && W.n >= 5) || (tg.kcal < 1300 && W.n >= 4) ? `<p class="note">Con pocas calorías, en 5 o 6 comidas las raciones mínimas suman más de la cuenta: con 3 o 4 comidas cuadra mejor.</p>` : ""}
+    <p class="note">Pesos de arroz, pasta, patata y legumbres ya cocinados. ${trainDays().length ? "Los días de entreno de tu rutina llevan algo más de carbohidrato y los de descanso algo menos." : "Si montas tu rutina en «Rutinas», los días de entreno llevarán algo más de carbohidrato."}</p>
+    <details class="shop"><summary>Lista de la compra de la semana</summary>${shopList(week).map(([n, l]) => `<h4>${n}</h4><ul>${l.map(x => `<li>${esc(x)}</li>`).join("")}</ul>`).join("")}
+      <div class="row" style="margin-top:12px"><button type="button" id="wkCopy">Copiar la lista</button><span class="note" id="wkCopyMsg" aria-live="polite"></span></div></details>`;
+  box._week = week;
+}
+$("semana").addEventListener("click", e => {
+  const b = e.target.closest("button"); if (!b) return;
+  if (b.id === "wkGo") { if (W.on) { W.seed = (W.seed * 7 + 13) % 100000 + 1; W.swap = {}; } W.on = true; }
+  else if (b.dataset.wn) { W.n = +b.dataset.wn; W.swap = {}; }
+  else if (b.dataset.wd) { W.diet[b.dataset.wd] = !W.diet[b.dataset.wd]; }
+  else if (b.dataset.wf) { const id = b.dataset.wf, s = W.prefs[id] || 0, nx = s === 0 ? 1 : s === 1 ? -1 : 0; if (nx) W.prefs[id] = nx; else delete W.prefs[id]; }
+  else if (b.dataset.wday) { W.day = +b.dataset.wday; }
+  else if (b.dataset.wswap) { const k = b.dataset.wswap; W.swap[k] = (W.swap[k] || 0) + 1; }
+  else if (b.id === "wkCopy") {
+    const txt = shopList($("week")._week).map(([n, l]) => n + "\n" + l.map(x => "- " + x).join("\n")).join("\n\n");
+    const msg = $("wkCopyMsg");
+    if (navigator.clipboard) navigator.clipboard.writeText("Lista de la compra · Higea\n\n" + txt).then(() => { msg.textContent = "Copiada."; }, () => { msg.textContent = "No he podido copiarla: selecciónala y cópiala a mano."; });
+    return;
+  } else return;
+  wsave(); renderWeek();
+  if (b.dataset.wswap) { const nb = document.querySelector(`[data-wswap="${b.dataset.wswap}"]`); if (nb) nb.focus(); }
+  else if (b.dataset.wf) { const nb = document.querySelector(`[data-wf="${b.dataset.wf}"]`); if (nb) nb.focus(); }
+  else if (b.id === "wkGo") $("week").scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" });
+});
+
 function renderAll() { renderItems(); renderPicture(); renderProfile(); renderDay(); renderTips(); $("plateText").value = S.draft.text || ""; $("mealType").value = S.draft.type || "Comida"; $("sampleNote").hidden = !S.example; }
 function changed() { if (S.example) { S.example = false; } save(); renderPicture(); renderDay(); renderTips(); $("sampleNote").hidden = !S.example; }
 
