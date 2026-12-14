@@ -185,6 +185,20 @@ button:not(:disabled):active,.hcta a:active,.lc:active,.seg span:active{transfor
 button.go,.hcta .pri{position:relative;overflow:hidden}
 button.go::after,.hcta .pri::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,transparent 30%,rgba(255,255,255,.4) 50%,transparent 70%);transform:translateX(-120%);transition:transform .7s;pointer-events:none}
 button.go:hover::after,.hcta .pri:hover::after{transform:translateX(120%)}
+.hub{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:12px;margin-top:16px}
+.hubc{display:grid;grid-template-columns:44px minmax(0,1fr) 16px;align-items:center;gap:14px;text-align:left;padding:14px 16px;border-radius:16px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:inherit;cursor:pointer;min-height:74px}
+.hubc .hi{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;background:color-mix(in srgb,var(--btn) 11%,var(--bg));color:var(--btn)}
+.hubc .hi svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.hubc b{display:block;font-size:16px;line-height:1.25}
+.hubc small{display:block;font-size:13px;color:var(--soft);margin-top:3px;font-weight:400}
+.hubc .arr{color:var(--soft);font-size:22px;line-height:1}
+.hubc:hover{border-color:var(--btn)}
+[data-panel]{display:none}
+body.sub [data-panel].open{display:block}
+body.sub .hero,body.sub [data-main]{display:none}
+.backbar{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);padding:10px max(5vw,16px)}
+.backbar button{font-weight:700}
+.backbar[hidden]{display:none}
 .js .rv{opacity:0;transform:translateY(22px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.8,.2,1)}
 .js .rv.on{opacity:1;transform:none}
 .hero .up{animation:up .75s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--d,0) * 90ms)}
@@ -202,7 +216,7 @@ button.go:hover::after,.hcta .pri:hover::after{transform:translateX(120%)}
       <h1 class="up" style="--d:1">Tu rutina de gimnasio o en casa, explicada en 3D</h1>
       <p class="lead up" style="--d:2">Elige dónde entrenas, tu objetivo y tus días, y te preparo la semana por grupos musculares. O móntala tú a tu medida. Cada ejercicio te lo enseña nuestro entrenador en 3D.</p>
       <div class="hchips up" style="--d:3">
-        <span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9v6M6 6.5v11M18 6.5v11M21 9v6M6 12h12"/></svg>50 ejercicios en 3D</span>
+        <span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9v6M6 6.5v11M18 6.5v11M21 9v6M6 12h12"/></svg><span id="nEx">95</span> ejercicios en 3D</span>
         <span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 11L12 4l8.5 7M6 9.5V20h12V9.5"/></svg>Casa o gimnasio</span>
         <span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Gratis y sin registro</span>
       </div>
@@ -216,7 +230,18 @@ button.go:hover::after,.hcta .pri:hover::after{transform:translateX(120%)}
 </header>
 
 <main>
-  <section class="band">
+  <div class="backbar" id="backbar" hidden><button type="button" id="hubBack">← Volver</button></div>
+  <section class="band" data-main id="hubSec" style="padding-bottom:0">
+    <div class="in">
+      <h2>¿Qué quieres ver?</h2>
+      <div class="hub">
+        <button class="hubc" type="button" data-open="entrenar"><span class="hi" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 4h6v3H9zM7 5.5H5V21h14V5.5h-2M8.5 12l2.5 2.5 4.5-4.5"/></svg></span><span><b>Apunta tu entreno</b><small>Peso y repeticiones de cada sesión</small></span><span class="arr" aria-hidden="true">›</span></button>
+        <button class="hubc" type="button" data-open="ejercicios"><span class="hi" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 9v6M6 6.5v11M18 6.5v11M21 9v6M6 12h12"/></svg></span><span><b>Todos los ejercicios</b><small id="hubEx">Cada uno explicado en 3D</small></span><span class="arr" aria-hidden="true">›</span></button>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" data-main>
     <div class="in grid2 rv">
       <form class="card" id="opts" onsubmit="return false">
         <h2 style="font-size:24px;margin-bottom:16px">Tus opciones</h2>
@@ -244,7 +269,7 @@ button.go:hover::after,.hcta .pri:hover::after{transform:translateX(120%)}
     </div>
   </section>
 
-  <section class="band" id="entrenar" style="background:var(--panel);border-block:1px solid var(--line)">
+  <section class="band" id="entrenar" data-panel="entrenar">
     <div class="in rv">
       <div style="display:flex;justify-content:space-between;align-items:end;gap:12px;flex-wrap:wrap">
         <div><h2>Apunta tu entreno</h2><p class="note" style="margin-top:6px">Escribe el peso y las repeticiones que has hecho en cada ejercicio. La próxima vez verás lo que hiciste.</p></div>
@@ -256,7 +281,7 @@ button.go:hover::after,.hcta .pri:hover::after{transform:translateX(120%)}
     </div>
   </section>
 
-  <section class="band" id="ejercicios">
+  <section class="band" id="ejercicios" data-panel="ejercicios">
     <div class="in rv">
       <h2>Todos los ejercicios</h2>
       <p class="note" style="margin-top:6px">Toca uno para verlo en 3D, cómo se hace paso a paso y los errores típicos.</p>
@@ -917,7 +942,7 @@ $("logDay").addEventListener("change", () => { renderLog(); fillThumbs(); });
 $("filters").addEventListener("click", e => { const b = e.target.closest("[data-f]"); if (b) { filt = b.dataset.f; renderLib(); fillThumbs(); } });
 document.addEventListener("click", e => {
   const s = e.target.closest("[data-see]"); if (s) openViewer(s.dataset.see, s.dataset.rx);
-  const g = e.target.closest("[data-go]"); if (g) { $("logDay").value = g.dataset.go; renderLog(); fillThumbs(); $("entrenar").scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" }); }
+  const g = e.target.closest("[data-go]"); if (g) { $("logDay").value = g.dataset.go; renderLog(); fillThumbs(); hubOpen("entrenar"); }
 });
 const today = () => { const d = new Date(); return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"); };
 $("saveLog").addEventListener("click", () => {
@@ -1385,6 +1410,24 @@ function bindHeroDrag(el) {
 }
 $("hSee").addEventListener("click", () => { if (hero) openViewer(hero.ex.id); else openViewer(HERO[0]); });
 $("hNext").addEventListener("click", () => { if (hero) heroSwap(hero.i + 1); });
+// ---------- hub: one section at a time, opened from the menu ----------
+const PANELS = ["entrenar", "ejercicios"];
+function hubShow(name) {
+  const on = PANELS.includes(name);
+  document.body.classList.toggle("sub", on);
+  $("backbar").hidden = !on;
+  for (const p of document.querySelectorAll("[data-panel]")) p.classList.toggle("open", p.dataset.panel === name);
+  if (on) scrollTo(0, 0);
+}
+function hubOpen(name) { if (location.hash.slice(1) !== name) history.pushState({ p: name }, "", "#" + name); hubShow(name); }
+$("hubBack").addEventListener("click", () => { if (history.state && history.state.p) history.back(); else { history.replaceState(null, "", location.pathname + location.search); hubShow(null); $("hubSec").scrollIntoView({ block: "start" }); } });
+document.addEventListener("click", e => {
+  const o = e.target.closest("[data-open]"); if (o) { e.preventDefault(); hubOpen(o.dataset.open); return; }
+  const a = e.target.closest('a[href^="#"]'); if (a && PANELS.includes(a.getAttribute("href").slice(1))) { e.preventDefault(); hubOpen(a.getAttribute("href").slice(1)); }
+});
+addEventListener("popstate", () => { const h = location.hash.slice(1); hubShow(PANELS.includes(h) ? h : null); if (!PANELS.includes(h)) $("hubSec").scrollIntoView({ block: "start" }); });
+{ const h = location.hash.slice(1); if (PANELS.includes(h)) { history.replaceState({ p: h }, "", "#" + h); hubShow(h); } }
+$("nEx").textContent = EX.length; $("hubEx").textContent = `${EX.length} ejercicios, cada uno explicado en 3D`;
 $("goOpts").addEventListener("click", e => { e.preventDefault(); $("opts").scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" }); });
 // ---------- sections slide in as they scroll into view ----------
 (() => {

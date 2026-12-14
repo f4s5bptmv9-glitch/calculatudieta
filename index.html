@@ -157,6 +157,20 @@ button:not(:disabled):active,.hcta a:active,.lc:active,.seg span:active{transfor
 button.go,.hcta .pri{position:relative;overflow:hidden}
 button.go::after,.hcta .pri::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,transparent 30%,rgba(255,255,255,.4) 50%,transparent 70%);transform:translateX(-120%);transition:transform .7s;pointer-events:none}
 button.go:hover::after,.hcta .pri:hover::after{transform:translateX(120%)}
+.hub{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:12px;margin-top:16px}
+.hubc{display:grid;grid-template-columns:44px minmax(0,1fr) 16px;align-items:center;gap:14px;text-align:left;padding:14px 16px;border-radius:16px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:inherit;cursor:pointer;min-height:74px}
+.hubc .hi{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;background:color-mix(in srgb,var(--btn) 11%,var(--bg));color:var(--btn)}
+.hubc .hi svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.hubc b{display:block;font-size:16px;line-height:1.25}
+.hubc small{display:block;font-size:13px;color:var(--soft);margin-top:3px;font-weight:400}
+.hubc .arr{color:var(--soft);font-size:22px;line-height:1}
+.hubc:hover{border-color:var(--btn)}
+[data-panel]{display:none}
+body.sub [data-panel].open{display:block}
+body.sub .hero,body.sub [data-main]{display:none}
+.backbar{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);padding:10px max(5vw,16px)}
+.backbar button{font-weight:700}
+.backbar[hidden]{display:none}
 .js .rv{opacity:0;transform:translateY(22px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.8,.2,1)}
 .js .rv.on{opacity:1;transform:none}
 .hero .up{animation:up .75s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--d,0) * 90ms)}
@@ -253,7 +267,20 @@ header.band.hero{background:radial-gradient(circle at 88% 12%,rgba(153,246,228,.
 </header>
 
 <main>
-  <section class="band" id="calc" style="padding-top:clamp(20px,3vw,32px)">
+  <div class="backbar" id="backbar" hidden><button type="button" id="hubBack">← Volver</button></div>
+  <section class="band" data-main id="hubSec" style="padding-bottom:0">
+    <div class="in">
+      <h2>¿Qué quieres ver?</h2>
+      <div class="hub" id="hub">
+        <button class="hubc" type="button" data-open="objetivo"><span class="hi" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4.5 4.5-6.5 8-6.5s7 2 8 6.5"/></svg></span><span><b>Tú y tu objetivo</b><small id="hubObj">Tus datos y lo que necesitas al día</small></span><span class="arr" aria-hidden="true">›</span></button>
+        <button class="hubc" type="button" data-open="dia"><span class="hi" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 19V9M10 19V5M16 19v-7M22 19H2"/></svg></span><span><b>Tu día</b><small id="hubDia">Lo que llevas comido hoy</small></span><span class="arr" aria-hidden="true">›</span></button>
+        <button class="hubc" type="button" data-open="consejos"><span class="hi" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z"/></svg></span><span><b>Consejos para hoy</b><small>Qué comer para completar tu día</small></span><span class="arr" aria-hidden="true">›</span></button>
+        <button class="hubc" type="button" data-open="semana"><span class="hi" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></span><span><b>Tu semana de comidas</b><small>Menú de 7 días y lista de la compra</small></span><span class="arr" aria-hidden="true">›</span></button>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" id="calc" data-main style="padding-top:clamp(20px,3vw,32px)">
     <div class="in first rv">
       <div class="card">
         <label for="plateText">¿Qué lleva tu plato?</label>
@@ -296,8 +323,8 @@ header.band.hero{background:radial-gradient(circle at 88% 12%,rgba(153,246,228,.
     </div>
   </section>
 
-  <section class="band" style="background:var(--panel);border-block:1px solid var(--line)">
-    <div class="in second rv">
+  <section class="band" data-panel="objetivo">
+    <div class="in" style="max-width:760px">
       <div>
         <h2>Tú y tu objetivo</h2>
         <p class="note" style="margin-top:6px">Con estos datos calculo lo que necesitas al día. Todos son opcionales; cuantos más pongas, más ajustados son los consejos.</p>
@@ -313,7 +340,11 @@ header.band.hero{background:radial-gradient(circle at 88% 12%,rgba(153,246,228,.
         </div>
         <p class="need" id="need"></p>
       </div>
+    </div>
+  </section>
 
+  <section class="band" data-panel="dia">
+    <div class="in" style="max-width:760px">
       <div>
         <div class="row" style="justify-content:space-between"><h2>Tu día</h2><button id="reset" type="button">Vaciar el día</button></div>
         <div class="goals" id="goals" style="margin-top:16px"></div>
@@ -323,8 +354,8 @@ header.band.hero{background:radial-gradient(circle at 88% 12%,rgba(153,246,228,.
     </div>
   </section>
 
-  <section class="band">
-    <div class="in rv">
+  <section class="band" data-panel="consejos">
+    <div class="in">
       <h2>Consejos para hoy</h2>
       <p class="note" style="margin-top:6px" id="tipsNote"></p>
       <div id="plan"></div>
@@ -341,8 +372,8 @@ header.band.hero{background:radial-gradient(circle at 88% 12%,rgba(153,246,228,.
     </div>
   </section>
 
-  <section class="band" id="semana" style="background:var(--panel);border-block:1px solid var(--line)">
-    <div class="in rv">
+  <section class="band" id="semana" data-panel="semana">
+    <div class="in">
       <div class="row" style="justify-content:space-between;align-items:end;gap:12px 20px">
         <div style="max-width:62ch"><h2>Tu semana de comidas</h2><p class="note" style="margin-top:6px">Te preparo los 7 días plato por plato según tu objetivo, con los gramos de cada cosa. Cambia el plato que no te apetezca y llévate la lista de la compra.</p></div>
         <button class="go" id="wkGo" type="button">Planear mi semana</button>
@@ -823,6 +854,8 @@ function renderHist() {
 function renderDay() {
   renderHist();
   const t = totals(dayItems()), tg = targets(S.profile);
+  $("hubDia").textContent = S.meals.length ? `Llevas ${r0(t.kcal)}${tg && tg.kcal ? " de " + r0(tg.kcal) : ""} kcal hoy` : "Aún no has guardado nada hoy";
+  $("hubObj").textContent = tg && tg.kcal && !tg.partial ? `Necesitas unas ${r0(tg.kcal)} kcal al día` : "Pon tus datos para calcular lo que necesitas";
   const rows = [["kcal", "Calorías", "kcal", "var(--ink)"], ["prot", "Proteína", "g", "var(--prot)"], ["carb", "Carbohidratos", "g", "var(--carb)"], ["fat", "Grasa", "g", "var(--fat)"], ["fib", "Fibra", "g", "var(--fib)"]];
   $("goals").innerHTML = rows.map(([k, label, u, c]) => {
     const goal = tg && tg[k], max = goal ? Math.max(goal * 1.25, t[k]) : Math.max(t[k], 1);
@@ -1186,7 +1219,7 @@ function renderWeek() {
   $("wkGo").textContent = W.on ? "Hacer otra semana" : "Planear mi semana";
   const tg = targets(S.profile);
   if (!W.on) { box.innerHTML = ""; return; }
-  if (!tg || tg.partial) { box.innerHTML = `<p class="empty" style="margin-top:16px">Para planear tu semana necesito tus datos: peso, altura, edad y sexo. <a href="#goal">Rellénalos en «Tú y tu objetivo»</a> y vuelve aquí.</p>`; return; }
+  if (!tg || tg.partial) { box.innerHTML = `<p class="empty" style="margin-top:16px">Para planear tu semana necesito tus datos: peso, altura, edad y sexo. <a href="#objetivo">Rellénalos en «Tú y tu objetivo»</a> y vuelve aquí.</p>`; return; }
   const week = buildWeek(tg);
   const todayI = DAYS.findIndex(d => d[1] === new Date().getDay());
   const di = W.day != null ? W.day : todayI;
@@ -1314,12 +1347,12 @@ $("saveMeal").addEventListener("click", () => {
   const i = S.meals.findIndex(m => m.id === meal.id);
   if (i >= 0) S.meals[i] = meal; else S.meals.push(meal);
   S.draft = { text: "", items: [], type: "Cena", editing: null };
-  $("status").textContent = `Guardado en tu día como ${meal.type.toLowerCase()}.`;
+  $("status").innerHTML = `Guardado en tu día como ${meal.type.toLowerCase()}. <a href="#dia">Ver tu día ›</a>`;
   renderAll(); changed();
 });
 $("meals").addEventListener("click", e => {
   const ed = e.target.closest("[data-edit]"), rm = e.target.closest("[data-rm]");
-  if (ed) { const m = S.meals.find(x => x.id === +ed.dataset.edit); S.draft = { text: m.text, items: JSON.parse(JSON.stringify(m.items)), type: m.type, editing: m.id }; renderAll(); changed(); $("plateText").focus(); }
+  if (ed) { if (document.body.classList.contains("sub")) { history.replaceState(null, "", location.pathname + location.search); hubShow(null); $("calc").scrollIntoView({ block: "start" }); } const m = S.meals.find(x => x.id === +ed.dataset.edit); S.draft = { text: m.text, items: JSON.parse(JSON.stringify(m.items)), type: m.type, editing: m.id }; renderAll(); changed(); $("plateText").focus(); }
   if (rm) { S.meals = S.meals.filter(x => x.id !== +rm.dataset.rm); if (S.draft.editing === +rm.dataset.rm) S.draft.editing = null; changed(); }
 });
 for (const k of ["goal", "sex", "age", "weight", "height", "act"]) $(k).addEventListener("input", e => { S.profile[k] = e.target.value; renderProfile(); changed(); });
@@ -1407,6 +1440,27 @@ $("aiTips").addEventListener("click", async () => {
   show(); timer = setTimeout(tick, 500);
 })();
 $("goCalc").addEventListener("click", e => { e.preventDefault(); $("calc").scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" }); setTimeout(() => $("plateText").focus({ preventScroll: true }), 400); });
+// ---------- hub: one section at a time, opened from the menu ----------
+const PANELS = ["objetivo", "dia", "consejos", "semana"];
+function hubShow(name) {
+  const on = PANELS.includes(name);
+  document.body.classList.toggle("sub", on);
+  $("backbar").hidden = !on;
+  for (const p of document.querySelectorAll("[data-panel]")) p.classList.toggle("open", p.dataset.panel === name);
+  scrollTo(0, on ? 0 : scrollY);
+}
+function hubOpen(name) { history.pushState({ p: name }, "", "#" + name); hubShow(name); }
+function hubHome(toMenu) {
+  if (history.state && history.state.p) history.back(); else { history.replaceState(null, "", location.pathname + location.search); hubShow(null); }
+  if (toMenu) setTimeout(() => $("hubSec").scrollIntoView({ block: "start" }), 30);
+}
+document.addEventListener("click", e => {
+  const o = e.target.closest("[data-open]"); if (o) { e.preventDefault(); hubOpen(o.dataset.open); return; }
+  const a = e.target.closest('a[href^="#"]'); if (a && PANELS.includes(a.getAttribute("href").slice(1))) { e.preventDefault(); hubOpen(a.getAttribute("href").slice(1)); }
+});
+$("hubBack").addEventListener("click", () => hubHome(true));
+addEventListener("popstate", () => { const h = location.hash.slice(1); hubShow(PANELS.includes(h) ? h : null); if (!PANELS.includes(h)) $("hubSec").scrollIntoView({ block: "start" }); });
+{ const h = location.hash.slice(1); if (PANELS.includes(h)) { history.replaceState({ p: h }, "", "#" + h); hubShow(h); } }
 // ---------- sections slide in as they scroll into view ----------
 (() => {
   const els = [...document.querySelectorAll(".rv")];
