@@ -479,6 +479,78 @@ const EX = [
    s: ["Túmbate en el banco con la barra encima de la cara y los brazos estirados.", "Baja la barra hacia la frente doblando solo los codos.", "Los codos apuntan al techo y no se abren.", "Estira los brazos para subir."],
    e: ["Abrir los codos.", "Mover los hombros en vez de los codos."], alt: "triceps_polea",
    a: { anchor: "pelvis", prop: "bench barShort", floors: { pelvis: 0.44, chest: 0.44, head: 0.44, footL: 0, footR: 0 }, keys: [{ t: -90, th: 92, sh: -6, ua: 190, fa: 190 }, { t: -90, th: 92, sh: -6, ua: 196, fa: 262 }] } },
+ { id: "press_banca_cerrado", n: "Press de banca con agarre cerrado", g: "brazos", p: ["tri", "chest_press"], eq: "bench", lv: 2, hi: ["ua", "fa"], m: ["Tríceps", "Pecho", "Hombros"],
+   s: ["Túmbate en el banco con los ojos debajo de la barra.", "Agarra la barra a la anchura de los hombros, no más cerca.", "Baja la barra a la parte baja del pecho con los codos pegados al cuerpo.", "Empuja hasta estirar los brazos."],
+   e: ["Juntar tanto las manos que se fuerzan las muñecas.", "Abrir los codos hacia los lados."], alt: "flexion_diamante",
+   a: { anchor: "pelvis", prop: "bench bar", floors: { pelvis: 0.44, chest: 0.44, head: 0.44, footL: 0, footR: 0 }, keys: [{ t: -90, th: 92, sh: -6, ua: [180, 8], fa: [180, 8] }, { t: -90, th: 92, sh: -6, ua: [62, 22], fa: [176, 2] }] } },
+ { id: "jm_press", n: "JM press con barra", g: "brazos", p: ["tri"], eq: "bench", lv: 3, hi: ["ua", "fa"], m: ["Tríceps"],
+   s: ["Túmbate en el banco con la barra sobre el pecho y agarre a la anchura de los hombros.", "Baja la barra hacia la barbilla doblando los codos, que bajan hacia los pies.", "Para cuando los antebrazos casi toquen los bíceps.", "Empuja hasta estirar los brazos."],
+   e: ["Hacerlo con demasiado peso: es un ejercicio técnico.", "Bajar la barra al cuello."], alt: "press_banca_cerrado",
+   a: { anchor: "pelvis", prop: "bench barShort", floors: { pelvis: 0.44, chest: 0.44, head: 0.44, footL: 0, footR: 0 }, keys: [{ t: -90, th: 92, sh: -6, ua: [180, 8], fa: [180, 8] }, { t: -90, th: 92, sh: -6, ua: [118, 10], fa: [232, 6] }] } },
+ { id: "press_frances_m", n: "Press francés con mancuernas", g: "brazos", p: ["tri"], eq: "bench", lv: 1, hi: ["ua", "fa"], m: ["Tríceps"],
+   s: ["Túmbate en el banco con una mancuerna en cada mano y los brazos estirados.", "Palmas mirándose entre sí.", "Baja las mancuernas a los lados de la cabeza doblando solo los codos.", "Estira los brazos para subir."],
+   e: ["Abrir los codos.", "Mover los hombros en vez de los codos."], alt: "press_frances",
+   a: { anchor: "pelvis", prop: "bench db2", floors: { pelvis: 0.44, chest: 0.44, head: 0.44, footL: 0, footR: 0 }, keys: [{ t: -90, th: 92, sh: -6, ua: [188, 8], fa: [188, 8] }, { t: -90, th: 92, sh: -6, ua: [196, 10], fa: [262, 12] }] } },
+ { id: "tate_press", n: "Press de tríceps con codos abiertos", g: "brazos", p: ["tri"], eq: "bench", lv: 2, hi: ["ua", "fa"], m: ["Tríceps"],
+   s: ["Túmbate en el banco con una mancuerna en cada mano y los brazos estirados.", "Gira las mancuernas para que se miren por la punta.", "Dobla los codos hacia fuera y baja las mancuernas hasta tocar el pecho.", "Estira los brazos sin mover los codos."],
+   e: ["Usar mucho peso: los codos sufren.", "Dejar caer las mancuernas sobre el pecho."], alt: "press_frances_m",
+   a: { anchor: "pelvis", prop: "bench db2", floors: { pelvis: 0.44, chest: 0.44, head: 0.44, footL: 0, footR: 0 }, keys: [{ t: -90, th: 92, sh: -6, ua: [180, 12], fa: [180, 12] }, { t: -90, th: 92, sh: -6, ua: [178, 62], fa: [178, -70] }] } },
+ { id: "fondos_suelo", n: "Fondos de tríceps en el suelo", g: "brazos", p: ["tri"], eq: "none", lv: 1, hi: ["ua", "fa"], m: ["Tríceps", "Hombros"],
+   s: ["Siéntate en el suelo con las rodillas dobladas y los pies apoyados.", "Pon las manos detrás de ti, con los dedos hacia los pies.", "Levanta un poco la cadera y dobla los codos hacia atrás.", "Estira los brazos para subir."],
+   e: ["Abrir los codos hacia los lados.", "Empujar con las piernas en vez de con los brazos."], alt: "fondos_silla",
+   a: { anchor: "handL", keys: [{ t: -38, th: 78, sh: 12, fo: 95, ua: -30, fa: -22 }, { t: -55, th: 96, sh: 18, fo: 100, ua: -78, fa: -6 }] } },
+ { id: "triceps_polea_cabeza", n: "Extensión de tríceps por encima de la cabeza en polea", g: "brazos", p: ["tri"], eq: "cable", lv: 2, hi: ["ua", "fa"], m: ["Tríceps"],
+   s: ["De espaldas a la polea, agarra la cuerda por encima de la cabeza.", "Inclina un poco el tronco hacia delante con un pie adelantado.", "Con los codos junto a la cabeza, estira los brazos hacia delante y arriba.", "Vuelve despacio doblando solo los codos."],
+   e: ["Abrir los codos.", "Arquear la espalda baja."], alt: "triceps_m",
+   a: { prop: "cable", cable: [0, 1.75, -0.55], post: -0.62, handle: 0.14, keys: [{ t: 32, thL: 20, shL: 4, thR: -16, shR: -18, ua: [146, 8], fa: [222, 6] }, { t: 32, thL: 20, shL: 4, thR: -16, shR: -18, ua: [140, 8], fa: [138, 6] }] } },
+ { id: "triceps_polea_supino", n: "Extensión de tríceps en polea con agarre supino", g: "brazos", p: ["tri"], eq: "cable", lv: 1, hi: ["fa", "ua"], m: ["Tríceps"],
+   s: ["De pie frente a la polea alta, agarra la barra con las palmas hacia arriba.", "Codos pegados al cuerpo.", "Empuja hacia abajo hasta estirar los brazos.", "Sube despacio sin mover los codos."],
+   e: ["Usar tanto peso que se doblan las muñecas.", "Separar los codos del cuerpo."], alt: "triceps_polea",
+   a: { prop: "cable", cable: [0, 2.1, 0.55], handle: 0.25, keys: [{ t: 8, ua: [12, 8], fa: [104, 4] }, { t: 8, ua: [10, 8], fa: [6, 4] }] } },
+ { id: "triceps_polea_cuerda", n: "Extensión de tríceps en polea con cuerda", g: "brazos", p: ["tri"], eq: "cable", lv: 1, hi: ["fa", "ua"], m: ["Tríceps"],
+   s: ["De pie frente a la polea alta, agarra la cuerda con las palmas mirándose.", "Codos pegados al cuerpo.", "Empuja hacia abajo y abre la cuerda al final, separando las manos.", "Sube despacio sin mover los codos."],
+   e: ["Mover los hombros hacia delante.", "Separar los codos del cuerpo."], alt: "triceps_polea",
+   a: { prop: "cable", cable: [0, 2.1, 0.55], handle: 0.1, keys: [{ t: 10, ua: [12, 6], fa: [100, 2] }, { t: 10, ua: [10, 8], fa: [4, 22] }] } },
+ { id: "triceps_polea_1", n: "Extensión de tríceps en polea a una mano", g: "brazos", p: ["tri"], eq: "cable", lv: 1, hi: ["fa", "ua"], m: ["Tríceps"],
+   s: ["De pie frente a la polea alta, agarra el asa con una mano.", "Codo pegado al cuerpo.", "Empuja hacia abajo hasta estirar el brazo.", "Sube despacio y cambia de brazo al terminar."],
+   e: ["Girar el cuerpo para ayudarte.", "Separar el codo del cuerpo."], alt: "triceps_polea",
+   a: { prop: "cable", hand: "R", cable: [-0.2, 2.1, 0.55], handle: 0.08, keys: [{ t: 8, uaR: [12, 6], faR: [102, 2], uaL: [6, 16], faL: [30, 30] }, { t: 8, uaR: [10, 6], faR: [6, 2], uaL: [6, 16], faL: [30, 30] }] } },
+ { id: "triceps_m_1", n: "Extensión de tríceps a una mano con mancuerna", g: "brazos", p: ["tri"], eq: "db", lv: 1, hi: ["ua", "fa"], m: ["Tríceps"],
+   s: ["Sentado, sujeta una mancuerna con una mano por encima de la cabeza.", "El codo apunta al techo.", "Baja la mancuerna detrás de la cabeza doblando solo el codo.", "Estira el brazo y cambia de lado al terminar."],
+   e: ["Dejar que el codo se abra hacia fuera.", "Arquear la espalda."], alt: "triceps_m",
+   a: { anchor: "pelvis", floors: { pelvis: 0.48 }, only: ["pelvis"], prop: "seat dbR", keys: [{ t: 0, th: 88, sh: -4, uaR: [174, -6], faR: [178, -8], uaL: [8, 22], faL: [40, 40] }, { t: 0, th: 88, sh: -4, uaR: [170, -8], faR: [-28, -6], uaL: [8, 22], faL: [40, 40] }] } },
+ { id: "triceps_barra", n: "Extensión de tríceps con barra por encima de la cabeza", g: "brazos", p: ["tri"], eq: "bar", lv: 2, hi: ["ua", "fa"], m: ["Tríceps"],
+   s: ["Sentado con la espalda recta, sujeta la barra por encima de la cabeza.", "Agarre a la anchura de los hombros.", "Baja la barra detrás de la cabeza doblando solo los codos.", "Estira los brazos para subir."],
+   e: ["Abrir los codos.", "Arquear la espalda baja."], alt: "triceps_m",
+   a: { anchor: "pelvis", floors: { pelvis: 0.48 }, only: ["pelvis"], prop: "seat barShort", keys: [{ t: 0, th: 88, sh: -4, ua: [174, 10], fa: [178, 10] }, { t: 0, th: 88, sh: -4, ua: [168, 10], fa: [-24, 10] }] } },
+ { id: "patada_m", n: "Patada de tríceps con mancuerna", g: "brazos", p: ["tri"], eq: "db", lv: 1, hi: ["fa", "ua"], m: ["Tríceps"],
+   s: ["Inclina el tronco hacia delante con las rodillas un poco dobladas y la espalda recta.", "Sube los codos hasta que los brazos queden pegados al cuerpo.", "Estira los brazos hacia atrás sin mover los codos.", "Vuelve despacio hasta que el antebrazo quede vertical."],
+   e: ["Balancear el brazo entero.", "Curvar la espalda."], alt: "triceps_m",
+   a: { prop: "db2", keys: [{ t: 62, th: 22, sh: -16, ua: [-62, 6], fa: [4, 4] }, { t: 62, th: 22, sh: -16, ua: [-66, 6], fa: [-74, 4] }] } },
+ { id: "patada_polea", n: "Patada de tríceps en polea", g: "brazos", p: ["tri"], eq: "cable", lv: 1, hi: ["fa", "ua"], m: ["Tríceps"],
+   s: ["De cara a la polea baja, agarra el asa con una mano.", "Inclina el tronco hacia delante y apoya la otra mano en la máquina.", "Con el codo pegado al cuerpo, estira el brazo hacia atrás.", "Vuelve despacio y cambia de brazo al terminar."],
+   e: ["Mover el codo.", "Girar el tronco para ayudarte."], alt: "patada_m",
+   a: { prop: "cable", hand: "R", cable: [-0.2, 0.35, 0.75], handle: 0.08, keys: [{ t: 58, th: 22, sh: -16, uaR: [-62, 6], faR: [6, 4], uaL: [40, 12], faL: [20, 10] }, { t: 58, th: 22, sh: -16, uaR: [-66, 6], faR: [-74, 4], uaL: [40, 12], faL: [20, 10] }] } },
+ { id: "triceps_maquina", n: "Extensión de tríceps en máquina", g: "brazos", p: ["tri"], eq: "machine", lv: 1, hi: ["fa", "ua"], m: ["Tríceps"],
+   s: ["Siéntate con la espalda apoyada y los codos sobre el cojín.", "Agarra las asas con los codos doblados.", "Empuja hasta estirar los brazos.", "Vuelve despacio sin despegar los codos."],
+   e: ["Levantar los codos del cojín.", "Echar el cuerpo hacia delante."], alt: "triceps_polea",
+   a: { anchor: "pelvis", floors: { pelvis: 0.5 }, only: ["pelvis"], prop: "seat back handles", keys: [{ t: -6, th: 88, sh: -4, ua: [62, 14], fa: [158, 8] }, { t: -6, th: 88, sh: -4, ua: [62, 14], fa: [52, 8] }] } },
+ { id: "fondos_maquina", n: "Fondos en máquina sentado", g: "brazos", p: ["tri"], eq: "machine", lv: 1, hi: ["ua", "fa"], m: ["Tríceps", "Pecho", "Hombros"],
+   s: ["Siéntate con la espalda apoyada y agarra las asas a los lados del cuerpo.", "Codos doblados y pegados al cuerpo.", "Empuja hacia abajo hasta estirar los brazos.", "Sube despacio sin encoger los hombros."],
+   e: ["Encoger los hombros.", "Abrir los codos hacia los lados."], alt: "fondos_par",
+   a: { anchor: "pelvis", floors: { pelvis: 0.5 }, only: ["pelvis"], prop: "seat back handles", keys: [{ t: -6, th: 88, sh: -4, ua: [-48, 12], fa: [70, 8] }, { t: -6, th: 88, sh: -4, ua: [-6, 12], fa: [6, 10] }] } },
+ { id: "fondos_asistidos", n: "Fondos asistidos en máquina", g: "brazos", p: ["tri", "chest_press"], eq: "machine", lv: 1, hi: ["ua", "torso"], m: ["Tríceps", "Pecho", "Hombros"],
+   s: ["Elige la ayuda en la máquina: cuanto más peso, más fácil.", "Apoya las rodillas en la plataforma y sujétate con los brazos estirados.", "Baja doblando los codos hasta unos 90 grados.", "Sube empujando hasta estirar los brazos."],
+   e: ["Bajar demasiado y forzar el hombro.", "Encoger los hombros."], alt: "fondos_silla",
+   a: { anchor: "handL", hang: 1.25, prop: "parallels", keys: [{ t: 6, th: 4, sh: -90, fo: 20, ua: -4, fa: -2 }, { t: 14, th: 10, sh: -92, fo: 20, ua: -72, fa: 6 }] } },
+ { id: "fondos_lastre", n: "Fondos con lastre", g: "brazos", p: ["tri", "chest_press"], eq: "dip", lv: 3, hi: ["ua", "torso"], m: ["Tríceps", "Pecho", "Hombros"],
+   s: ["Cuélgate un disco o una mancuerna del cinturón de lastre.", "Sujétate en las paralelas con los brazos estirados.", "Baja doblando los codos hasta unos 90 grados.", "Sube empujando hasta estirar los brazos."],
+   e: ["Añadir peso antes de hacer bien 10 fondos sin lastre.", "Bajar demasiado y forzar el hombro."], alt: "fondos_par",
+   a: { anchor: "handL", hang: 1.25, prop: "parallels plateHip", keys: [{ t: 10, th: 10, sh: -75, fo: 20, ua: -4, fa: -2 }, { t: 20, th: 18, sh: -80, fo: 20, ua: -72, fa: 6 }] } },
+ { id: "triceps_trx", n: "Extensión de tríceps en suspensión", g: "brazos", p: ["tri"], eq: "trx", lv: 2, hi: ["ua", "fa"], m: ["Tríceps", "Core"],
+   s: ["De espaldas al anclaje, agarra las asas con los brazos estirados por delante.", "Inclínate hacia delante con el cuerpo recto como una tabla.", "Dobla los codos y lleva las manos hacia la frente.", "Estira los brazos para volver arriba."],
+   e: ["Hundir la cadera.", "Abrir los codos."], alt: "flexion_diamante",
+   a: { prop: "cable", cable: [0, 2.3, -0.45], post: -0.55, handle: 0.12, keys: [{ t: 30, th: -30, sh: -30, ua: [118, 8], fa: [118, 8] }, { t: 40, th: -40, sh: -40, ua: [104, 10], fa: [282, 8] }] } },
  { id: "face_pull", n: "Face pull en polea", g: "hombro", p: ["rear"], eq: "cable", lv: 1, hi: ["ua", "torso"], m: ["Hombro posterior", "Espalda alta"],
    s: ["Coloca la polea a la altura de la cara con una cuerda.", "Tira de la cuerda hacia la cara separando las manos.", "Los codos quedan altos, a la altura de los hombros.", "Vuelve despacio."],
    e: ["Tirar con la zona lumbar.", "Bajar los codos."], alt: "superman",
@@ -506,7 +578,7 @@ const EX = [
 ];
 const byId = Object.fromEntries(EX.map(e => [e.id, e]));
 const GROUPS = { pierna: "Pierna", gluteo: "Glúteo", pecho: "Pecho", espalda: "Espalda", hombro: "Hombro", brazos: "Brazos", core: "Core", cardio: "Cardio" };
-const EQ = { none: "Sin material", chair: "Silla", db: "Mancuernas", bar: "Barra", bench: "Banco", pull: "Barra de dominadas", cable: "Polea", machine: "Máquina", dip: "Paralelas", cardio: "Máquina de cardio" };
+const EQ = { none: "Sin material", chair: "Silla", db: "Mancuernas", bar: "Barra", bench: "Banco", pull: "Barra de dominadas", cable: "Polea", machine: "Máquina", dip: "Paralelas", cardio: "Máquina de cardio", trx: "Cintas de suspensión" };
 
 // ---------- options ----------
 const OPT = {
@@ -534,7 +606,7 @@ $("dietLink").innerHTML = diet && diet.profile && diet.profile.goal ? "He elegid
 
 // ---------- routine generator ----------
 const AVAIL = { casa: ["none", "chair"], casa_m: ["none", "chair", "db"], gym: ["none", "chair", "db", "bar", "bench", "pull", "cable", "machine", "dip", "cardio"] };
-const PREF = { casa: { none: 2, chair: 2 }, casa_m: { db: 3, none: 2, chair: 2 }, gym: { bar: 4, bench: 4, pull: 4, cable: 4, machine: 4, dip: 3, cardio: 4, db: 3, none: 1, chair: 1 } };
+const PREF = { casa: { none: 2, chair: 2 }, casa_m: { db: 3, none: 2, chair: 2 }, gym: { bar: 4, bench: 4, pull: 4, cable: 4, machine: 4, dip: 3, cardio: 4, db: 3, trx: 2, none: 1, chair: 1 } };
 // one session per muscle group: [name, slots by priority]
 const SES = {
   sup: ["Tren superior", ["chest_press", "row", "sh_press", "vpull", "chest_incline", "tri", "bi", "sh_lat"]],
@@ -785,7 +857,7 @@ function solve(pose, ex) {
   return pts;
 }
 // feet that must rest on the floor (or on a bench): "footL" bends the knee to reach it, "legL" swings the straight leg from the hip (planks)
-const FIT = { zancada: ["footR"], zancada_m: ["footR"], bulgara: ["footR"], flexion: ["legL", "legR"], flexion_diamante: ["legL", "legR"], flexion_inclinada: ["legL", "legR"], fondos_silla: ["footL", "footR"], hip_thrust: ["footL", "footR"], press_banca: ["footL", "footR"], press_frances: ["footL", "footR"], aperturas_m: ["footL", "footR"], press_incl_m: ["footL", "footR"], jalon: ["footL", "footR"], press_maquina: ["footL", "footR"], contractora: ["footL", "footR"] };
+const FIT = { zancada: ["footR"], zancada_m: ["footR"], bulgara: ["footR"], flexion: ["legL", "legR"], flexion_diamante: ["legL", "legR"], flexion_inclinada: ["legL", "legR"], fondos_silla: ["footL", "footR"], hip_thrust: ["footL", "footR"], press_banca: ["footL", "footR"], press_frances: ["footL", "footR"], press_banca_cerrado: ["footL", "footR"], jm_press: ["footL", "footR"], press_frances_m: ["footL", "footR"], tate_press: ["footL", "footR"], fondos_suelo: ["footL", "footR"], triceps_trx: ["legL", "legR"], aperturas_m: ["footL", "footR"], press_incl_m: ["footL", "footR"], jalon: ["footL", "footR"], press_maquina: ["footL", "footR"], contractora: ["footL", "footR"] };
 for (const id of ["zancada", "zancada_m", "bulgara"]) if (byId[id]) byId[id].a.only = ["footL"];
 function fitFoot(pts, part, f) {
   const S = part.slice(-1), toeLow = pts["toe" + S][1] - 0.02, heelLow = pts["heel" + S][1], delta = f - Math.min(toeLow, heelLow);
@@ -933,6 +1005,8 @@ function buildProps(ex) {
     if (p === "barShort") out.bar = barbell(1.2, 0.12);
     if (p === "db2") { out.dbL = dumb(); out.dbR = dumb(); }
     if (p === "db1") out.db1 = dumb(true);
+    if (p === "dbR") out.dbR = dumb(true);
+    if (p === "plateHip") { out.plateHip = mk(new T.CylinderGeometry(0.16, 0.16, 0.04, 24), plate); out.plateHip.rotation.x = Math.PI / 2; put(out.plateHip); }
     if (p === "bench") { const b = mk(new T.BoxGeometry(0.32, 0.06, 1.15), pad); b.position.set(0, 0.41, -0.32); put(b); const leg = mk(new T.BoxGeometry(0.22, 0.38, 0.9), metal); leg.position.set(0, 0.19, -0.32); put(leg); }
     if (p === "benchCross") out.benchCross = put(mk(new T.BoxGeometry(1.1, 0.42, 0.36), pad));
     if (/^chair/.test(p)) { const c = new T.Group(); const seat = mk(new T.BoxGeometry(0.45, 0.05, 0.42), pad); seat.position.y = 0.425; c.add(seat); for (const [x, z] of [[-0.19, -0.18], [0.19, -0.18], [-0.19, 0.18], [0.19, 0.18]]) { const l = mk(new T.BoxGeometry(0.035, 0.4, 0.035), metal); l.position.set(x, 0.2, z); c.add(l); } out.chair = put(c); out.chairMode = p; }
@@ -1003,14 +1077,17 @@ function pose(ex, pts) {
   const mid = (a, b) => [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2, (a[2] + b[2]) / 2], T = three.T, V = (x, y, z) => new T.Vector3(x, y, z);
   const hm = mid(pts.handL, pts.handR);
   if (PR.bar) { if (/barHip/.test(ex.a.prop)) PR.bar.position.set(pts.pelvis[0], pts.pelvis[1] + 0.17, pts.pelvis[2] + 0.02); else PR.bar.position.set(0, hm[1], hm[2]); }
-  if (PR.dbL) { PR.dbL.position.set(...pts.handL); PR.dbR.position.set(...pts.handR); }
+  if (PR.dbL) PR.dbL.position.set(...pts.handL);
+  if (PR.dbR) PR.dbR.position.set(...pts.handR);
+  if (PR.plateHip) PR.plateHip.position.set(pts.pelvis[0], pts.pelvis[1] - 0.2, pts.pelvis[2] + 0.2);
   if (PR.db1) PR.db1.position.set(0, hm[1] + 0.02, hm[2]);
   if (PR.chair) { if (PR.chairMode === "chairFootR") PR.chair.position.set(pts.toeR[0], 0, pts.ankleR[2] - 0.05); else if (PR.chairMode === "chairHandsF") PR.chair.position.set(0, 0, pts.handL[2] + 0.13); else if (PR.chairMode === "chairFeet") PR.chair.position.set(0, 0, (pts.toeL[2] + pts.toeR[2]) / 2 - 0.04); else PR.chair.position.set(0, 0, pts.handL[2] - 0.14); }
   if (PR.benchCross) PR.benchCross.position.set(0, 0.21, pts.chest[2] - 0.02);
   const tv = V(...td).normalize(), front = V(0, -tv.z, tv.y);
   if (PR.seat) { const top = pts.pelvis[1] - 0.12; PR.seat.scale.set(0.46, 0.06, 0.44); PR.seat.position.set(0, top - 0.03, pts.pelvis[2] + 0.04); PR.seatPost.scale.y = Math.max(top - 0.06, 0.01); PR.seatPost.position.set(0, (top - 0.06) / 2, pts.pelvis[2] + 0.04); }
   if (PR.back) { const m = mid(pts.pelvis, pts.neck); PR.back.position.set(m[0] - front.x * 0.2, m[1] - front.y * 0.2, m[2] - front.z * 0.2); PR.back.quaternion.setFromUnitVectors(V(0, 1, 0), tv); }
-  if (PR.wire) { placeSeg(PR.wire, ex.a.cable, hm); PR.handle.position.set(...hm); PR.handle.scale.y = ex.a.handle || 0.25; }
+  const hc = ex.a.hand ? pts["hand" + ex.a.hand] : hm;
+  if (PR.wire) { placeSeg(PR.wire, ex.a.cable, hc); PR.handle.position.set(...hc); PR.handle.scale.y = ex.a.handle || 0.25; }
   if (PR.plat) { const am = mid(pts.ankleL, pts.ankleR), hp = mid(pts.hipL, pts.hipR), ld = V(am[0] - hp[0], am[1] - hp[1], am[2] - hp[2]).normalize(); PR.plat.position.set(am[0] + ld.x * 0.1, am[1] + ld.y * 0.1, am[2] + ld.z * 0.1); PR.plat.quaternion.setFromUnitVectors(V(0, 1, 0), ld); }
   if (PR.pad) { const am = mid(pts.ankleL, pts.ankleR), kn = mid(pts.kneeL, pts.kneeR), sd = V(am[0] - kn[0], am[1] - kn[1], am[2] - kn[2]).normalize(), s = PR.padSide; PR.pad.position.set(0, am[1] + sd.z * 0.09 * s, am[2] - sd.y * 0.09 * s); }
   if (PR.bu) { const top = Math.min(pts.pelvis[1], pts.chest[1]) - 0.11, zc = pts.pelvis[2] + 0.2; PR.bu.scale.set(0.34, 0.06, 1.3); PR.bu.position.set(0, top - 0.03, zc); PR.buLeg.scale.set(0.12, top - 0.06, 0.5); PR.buLeg.position.set(0, (top - 0.06) / 2, zc); }
