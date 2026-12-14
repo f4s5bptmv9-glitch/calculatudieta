@@ -836,7 +836,7 @@ function initThree() {
   const blob = (g, p, r, mat, tag, rot, ln = 1) => {
     const m = shadow(new T.Mesh(SPH, mat)); m.position.set(...p); m.scale.set(...r); if (rot) m.rotation.set(...rot); g.add(m);
     if (ln) outline(m, 1 + OL * ln / r[0], 1 + OL * ln / r[1], 1 + OL * ln / r[2]);
-    if (tag) { (MUS[tag] = MUS[tag] || []).push(m); m.userData.base = mat; }
+    if (tag) { (MUS[tag] = MUS[tag] || []).push(m); m.userData.base = mat; const h = Math.hypot(p[0], p[2]) || 1; m.userData.p0 = p.slice(); m.userData.sink = [-p[0] / h, 0, -p[2] / h].map(v => g === M.torso ? v * Math.min(...r) * 0.2 : 0); }
     return m;
   };
   const lathe = (g, prof, mat, rMid) => { const m = shadow(new T.Mesh(new T.LatheGeometry(prof.map(([r, y]) => new T.Vector2(r, y)), 28), mat)); g.add(m); outline(m, 1 + OL / rMid, 1.015, 1 + OL / rMid); return m; };
@@ -977,7 +977,8 @@ function pose(ex, pts) {
   if (three.hiFor !== ex.id) {
     three.hiFor = ex.id;
     const on = new Set((ex.m || []).flatMap(n => MUSMAP[n] || []));
-    for (const k in three.MUS) for (const m of three.MUS[k]) m.material = on.has(k) ? hot : m.userData.base;
+    // worked muscles are painted, not puffed up: same shape, no outline of their own, so they read as colour on the suit
+    for (const k in three.MUS) for (const m of three.MUS[k]) { const h = on.has(k); m.material = h ? hot : m.userData.base; for (const c of m.children) c.visible = !h; const p0 = m.userData.p0, sk = m.userData.sink; m.position.set(p0[0] + (h ? sk[0] : 0), p0[1], p0[2] + (h ? sk[2] : 0)); }
   }
   const td = unit(sub(pts.neck, pts.pelvis)), tf = [0, -td[2], td[1]];
   orient(M.torso, pts.pelvis, td, tf);
