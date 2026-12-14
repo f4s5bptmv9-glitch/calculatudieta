@@ -211,6 +211,7 @@ header.band.hero{background:radial-gradient(circle at 88% 12%,rgba(153,246,228,.
 .dhead{margin-top:18px}.dhead p{font-size:14px;color:var(--soft);margin-top:4px}
 .pms.wk .pm{background:var(--bg);display:flex;flex-direction:column;animation:up .4s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--i,0) * 50ms)}
 .pm .dish{font-weight:700;margin-top:4px}
+.pm .post{margin:6px 0 0;font-size:14px;color:var(--soft)}
 .pm .swap{margin-top:auto;align-self:flex-start;min-height:40px;font-size:14px;margin-top:12px}
 .shop{margin-top:16px;background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:12px 16px}
 .shop summary{cursor:pointer;font-weight:700}
@@ -959,7 +960,8 @@ const LAYOUT = {
   6: [["Desayuno", 20, "D"], ["Media mañana", 9, "S"], ["Comida", 29, "C"], ["Merienda", 10, "S"], ["Cena", 24, "N"], ["Antes de dormir", 8, "S"]]
 };
 // dishes: kinds, name, parts "role:id|id|id@grams"  roles: prot, carb, fat scale to the targets; veg and fix stay as written
-const FRUIT = "platano|fresas|arandanos|kiwi|manzana|pera|naranja";
+const FRUIT = "platano|fresas|arandanos|kiwi|manzana|pera|naranja|melocoton|uvas";
+const POSTRE = { fruta: "manzana pera naranja kiwi platano melocoton pina uvas fresas mango cerezas".split(" "), yogur: "yogur skyr yogur_desn".split(" ") };
 const DISHES = [
   ["D", "Porridge de avena con {prot} y fruta", `carb:avena;prot:skyr|cottage;fix:${FRUIT};fat:crema_cac|nueces|almendras`],
   ["D", "Avena con leche, fruta y frutos secos", `carb:avena;fix:leche_semi|leche_desn|bebida_avena@250;fix:${FRUIT};prot:whey|skyr;fat:nueces|almendras`],
@@ -972,7 +974,7 @@ const DISHES = [
   ["S", "Bocadillo pequeño de {prot}", "carb:pan_int|pan;prot:pavo_fiambre|york;fix:tomate@60;fat:aceite"],
   ["S", "Fruta con {prot} y frutos secos", `carb:${FRUIT};prot:queso_fresco|cottage;fat:almendras|nueces`],
   ["S", "{Prot} con miel y frutos secos", "prot:cottage|queso_fresco;carb:miel;fat:nueces|almendras"],
-  ["S", "Tostada con crema de cacahuete y plátano", "carb:pan_int|pan;fix:platano@120;fat:crema_cac|almendras;prot:skyr|whey"],
+  ["S", "Tostada con crema de cacahuete y plátano, y un skyr", "carb:pan_int|pan;fix:platano@120;fat:crema_cac;prot:skyr"],
   ["S", "Batido de proteína con {carb}", "prot:whey;fix:leche_semi|leche_desn|bebida_avena@250;carb:platano|avena"],
   ["S", "Tostada con atún y tomate", "carb:pan_int|pan;prot:atun;fix:tomate@60;fat:aceite"],
   ["S", "Hummus con {veg} y pan", "carb:pan_int|pan;fat:hummus;veg:zanahoria|pepino@100;prot:huevo|queso_fresco"],
@@ -997,22 +999,47 @@ const DISHES = [
   ["N", "Crema de verduras con {prot} y pan", "veg:crema_verd@300;prot:pavo|pollo;carb:pan_int|pan;fat:aceite"],
   ["N", "Tofu con verduras y {carb}", "prot:tofu;carb:quinoa|arroz;veg:verduras|pimiento|brocoli@200;fat:aceite"],
   ["N", "Ensalada de {prot} con patata", "prot:atun|huevo;carb:patata;veg:lechuga@80;veg:tomate@120;fat:aceite|aguacate"],
-  ["N", "Tortilla de espinacas con pan", "prot:huevo;carb:pan_int|pan;veg:espinacas@150;fat:aceite"]
+  ["N", "Tortilla de espinacas con pan", "prot:huevo;carb:pan_int|pan;veg:espinacas@150;fat:aceite"],
+  ["D", "Tostadas con tomate y {prot}", "carb:pan_int|pan|pan_centeno;fix:tomate@80;prot:serrano|pavo_fiambre|york;fat:aceite"],
+  ["D", "{Prot} con {carb} y fruta", `prot:skyr|yogur_desn;carb:granola|muesli;fix:${FRUIT}`],
+  ["D", "Tostadas con queso fresco, miel y nueces", "carb:pan_int|pan_centeno|pan;prot:queso_fresco|cottage;fix:miel@15;fat:nueces"],
+  ["S", "Tortitas de arroz con {prot} y queso fresco", "carb:tortitas;prot:pavo_fiambre|york;fix:queso_fresco@40"],
+  ["S", "Fruta y un puñado de frutos secos", `carb:${FRUIT};fat:almendras|nueces|pistachos|anacardos`],
+  ["S", "Huevos cocidos con tomate y una tostada", "prot:huevo;fix:tomate@100;carb:pan_int|pan;fat:aceite"],
+  ["C", "Paella de {prot}", "carb:arroz;prot:pollo|gambas|conejo;veg:verduras|pimiento@120;fat:aceite"],
+  ["C", "Macarrones con {prot} y tomate", "carb:pasta|pasta_int;prot:picada|pavo;fix:tomate_frito@60;fat:aceite"],
+  ["C", "Espaguetis con gambas y {veg}", "carb:pasta|pasta_int;prot:gambas;veg:calabacin|espinacas|champi@150;fat:aceite"],
+  ["C", "Garbanzos con bacalao y espinacas", "carb:garbanzos;prot:bacalao;veg:espinacas@150;fat:aceite"],
+  ["C", "{Prot} al curry con arroz", "carb:arroz|arroz_int;prot:pollo|pavo;veg:cebolla@80;fat:aceite"],
+  ["C", "{Prot} con pimientos y patata", "carb:patata;prot:lomo|solomillo|pollo;veg:pimiento@150;fat:aceite"],
+  ["C", "Ternera salteada con {veg} y {carb}", "carb:arroz|noodles;prot:ternera;veg:pimiento|brocoli|verduras@150;fat:aceite"],
+  ["C", "{Prot} en salsa verde con patata y guisantes", "carb:patata;prot:merluza|bacalao;veg:guisantes@60;fat:aceite"],
+  ["C", "Ensalada de garbanzos con {prot}", "carb:garbanzos;prot:atun|huevo;veg:tomate@100;veg:pepino|pimiento@80;fat:aceite"],
+  ["C", "Ensalada de pasta con {prot}", "carb:pasta;prot:atun|pollo;veg:tomate@100;fix:maiz@40;fat:aceite"],
+  ["C", "{Prot} al horno con patata y {veg}", "carb:patata;prot:lubina|dorada;veg:cebolla|pimiento@100;fat:aceite"],
+  ["N", "{Prot} a la plancha con ensalada y pan", "prot:merluza|lubina|dorada|bacalao;veg:lechuga@80;veg:tomate@120;carb:pan_int|pan;fat:aceite"],
+  ["N", "Pisto con huevo y pan", "veg:pisto@200;prot:huevo;carb:pan_int|pan"],
+  ["N", "Sándwich de {prot} con ensalada", "carb:pan_molde|pan_int;prot:pavo_fiambre|york|pollo;fix:queso_lonchas@20;veg:lechuga@40;veg:tomate@60"],
+  ["N", "Wrap de {prot} con maíz y aguacate", "carb:wrap;prot:atun|pollo;veg:lechuga@60;fix:maiz@40;fat:aguacate"],
+  ["N", "Calabacín relleno de {prot} con pan", "veg:calabacin@250;prot:picada|pavo;fix:tomate_frito@40;carb:pan_int|pan;fat:aceite"],
+  ["N", "Tortilla de patatas con ensalada", "carb:tortilla_pat;veg:lechuga@80;veg:tomate@120;fat:aceite"],
+  ["N", "{Prot} a la plancha con patata y ensalada", "prot:calamar|pulpo;carb:patata;veg:lechuga@80;fat:aceite"],
+  ["N", "Hamburguesa casera con ensalada", "prot:hamburguesa;carb:pan_burger;veg:lechuga@40;veg:tomate@60"]
 ].map(([k, name, parts]) => ({ k, name, parts: parts.split(";").map(p => { const [r, rest] = p.split(":"), [ids, g] = rest.split("@"); return { r, ids: ids.split("|").filter(id => byId[id]), g: g ? +g : 0 }; }) }));
 
 const CAT = {
-  carne: "pollo muslo pavo pavo_fiambre ternera picada lomo hamburguesa york serrano",
-  pescado: "salmon atun merluza gambas sardinas",
-  lacteo: "leche leche_semi leche_desn yogur griego skyr queso_fresco cottage whey mozzarella queso_curado",
-  cerdo: "lomo york serrano",
-  huevo: "huevo clara"
+  carne: "pollo muslo pavo pavo_fiambre ternera picada lomo hamburguesa york serrano chorizo salchicha costillas cordero conejo pollo_asado alitas nuggets empanado solomillo iberico lomo_emb fuet morcilla bacon kebab",
+  pescado: "salmon atun atun_aceite merluza gambas sardinas lubina dorada bacalao emperador caballa boquerones anchoas mejillones calamar calamares_rom pulpo surimi trucha rape salmon_ahum atun_fresco",
+  lacteo: "leche leche_semi leche_desn yogur griego skyr queso_fresco cottage whey mozzarella queso_curado kefir yogur_desn yogur_az natillas flan arroz_leche queso_cabra queso_lonchas feta queso_crema nata helado batido_cacao cafe_leche mantequilla",
+  cerdo: "lomo york serrano chorizo salchicha costillas solomillo iberico lomo_emb fuet morcilla bacon",
+  huevo: "huevo clara tortilla_pat"
 };
 for (const k in CAT) CAT[k] = new Set(CAT[k].split(" "));
 const DIETS = [["veg", "Vegetariano", ["carne", "pescado"]], ["lact", "Sin lactosa", ["lacteo"]], ["fish", "Sin pescado", ["pescado"]], ["pork", "Sin cerdo", ["cerdo"]], ["egg", "Sin huevo", ["huevo"]]];
-const WLIM = { pollo: [80, 250], muslo: [100, 250], pavo: [80, 250], ternera: [80, 250], lomo: [80, 250], hamburguesa: [100, 240], picada: [80, 200], salmon: [80, 220], merluza: [100, 300], gambas: [80, 250], atun: [56, 168], tofu: [80, 250], huevo: [60, 180], clara: [99, 330], skyr: [125, 300], griego: [125, 250], yogur: [125, 250], cottage: [100, 250], queso_fresco: [50, 150], pavo_fiambre: [30, 120], york: [30, 120], whey: [20, 40], pan_int: [30, 90], pan: [30, 90], wrap: [40, 120], avena: [30, 100], cereales: [30, 80], arroz: [80, 250], arroz_int: [80, 250], pasta: [80, 250], quinoa: [80, 220], cuscus: [80, 220], patata: [100, 350], boniato: [100, 300], lentejas: [150, 300], garbanzos: [150, 300], alubias: [150, 300], aceite: [5, 20], nueces: [10, 40], almendras: [10, 40], crema_cac: [10, 30], aguacate: [40, 150], hummus: [30, 100], miel: [10, 30], platano: [120, 240], manzana: [180, 180], pera: [170, 170], naranja: [160, 320], kiwi: [75, 150], fresas: [100, 250], arandanos: [80, 200] };
+const WLIM = { pollo: [80, 250], muslo: [100, 250], pavo: [80, 250], ternera: [80, 250], lomo: [80, 250], hamburguesa: [100, 240], picada: [80, 200], salmon: [80, 220], merluza: [100, 300], gambas: [80, 250], atun: [56, 168], tofu: [80, 250], huevo: [60, 180], clara: [99, 330], skyr: [125, 300], griego: [125, 250], yogur: [125, 250], cottage: [100, 250], queso_fresco: [50, 150], pavo_fiambre: [30, 120], york: [30, 120], whey: [20, 40], pan_int: [30, 90], pan: [30, 90], wrap: [40, 80], avena: [30, 100], cereales: [30, 80], arroz: [80, 300], arroz_int: [80, 300], pasta: [80, 300], pasta_int: [80, 300], noodles: [100, 300], quinoa: [80, 250], cuscus: [80, 250], patata: [100, 300], tortilla_pat: [100, 250], pan_centeno: [30, 90], pan_molde: [50, 75], pan_burger: [60, 60], tortitas: [16, 40], granola: [30, 70], muesli: [30, 80], yogur_desn: [125, 250], conejo: [100, 250], bacalao: [100, 300], lubina: [120, 300], dorada: [120, 300], solomillo: [80, 250], calamar: [100, 300], pulpo: [100, 250], pistachos: [10, 40], anacardos: [10, 40], boniato: [100, 300], lentejas: [150, 300], garbanzos: [150, 280], alubias: [150, 280], aceite: [5, 20], nueces: [10, 40], almendras: [10, 40], crema_cac: [10, 30], aguacate: [40, 120], hummus: [30, 100], miel: [10, 30], platano: [120, 240], manzana: [180, 180], pera: [170, 170], naranja: [160, 320], kiwi: [75, 150], fresas: [100, 250], arandanos: [80, 200] };
 const COUNTED = ["huevo", "rebanada", "loncha", "yogur", "lata", "clara", "tortilla", "plátano", "kiwi", "naranja"];
 
-const SHORT = { pollo: "pollo", muslo: "pollo", pavo: "pavo", ternera: "ternera", lomo: "lomo", picada: "carne picada", hamburguesa: "hamburguesa", salmon: "salmón", merluza: "merluza", gambas: "gambas", atun: "atún", tofu: "tofu", huevo: "huevo", clara: "claras", skyr: "skyr", griego: "yogur griego", yogur: "yogur", cottage: "requesón", queso_fresco: "queso fresco", pavo_fiambre: "pavo", york: "jamón cocido", arroz: "arroz", arroz_int: "arroz integral", quinoa: "quinoa", cuscus: "cuscús", patata: "patata", boniato: "boniato", platano: "plátano", avena: "avena", zanahoria: "zanahoria", pepino: "pepino", brocoli: "brócoli", judias_verdes: "judías verdes", esparragos: "espárragos", calabacin: "calabacín", berenjena: "berenjena", champi: "champiñones", espinacas: "espinacas" };
+const SHORT = { granola: "granola", muesli: "muesli", noodles: "fideos de arroz", yogur_desn: "yogur desnatado", lubina: "lubina", dorada: "dorada", bacalao: "bacalao", calamar: "calamar", pulpo: "pulpo", solomillo: "solomillo", conejo: "conejo", serrano: "jamón", pollo: "pollo", muslo: "pollo", pavo: "pavo", ternera: "ternera", lomo: "lomo", picada: "carne picada", hamburguesa: "hamburguesa", salmon: "salmón", merluza: "merluza", gambas: "gambas", atun: "atún", tofu: "tofu", huevo: "huevo", clara: "claras", skyr: "skyr", griego: "yogur griego", yogur: "yogur", cottage: "requesón", queso_fresco: "queso fresco", pavo_fiambre: "pavo", york: "jamón cocido", arroz: "arroz", arroz_int: "arroz integral", quinoa: "quinoa", cuscus: "cuscús", patata: "patata", boniato: "boniato", platano: "plátano", avena: "avena", zanahoria: "zanahoria", pepino: "pepino", brocoli: "brócoli", judias_verdes: "judías verdes", esparragos: "espárragos", calabacin: "calabacín", berenjena: "berenjena", champi: "champiñones", espinacas: "espinacas" };
 const shortN = id => SHORT[id] || byId[id].name.toLowerCase();
 function dishName(dish, items) {
   return dish.name.replace(/\{(prot|carb|veg|fat|Prot|Carb)\}/g, (m, r) => { const x = items.find(i => i.r === r.toLowerCase()); const n = x ? shortN(x.id) : ""; return r[0] === r[0].toUpperCase() ? n.charAt(0).toUpperCase() + n.slice(1) : n; });
@@ -1035,7 +1062,7 @@ function roundG(id, g, mn) {
 // choose one food per part (respecting tastes) and scale protein, carbs and fat to the meal's targets
 function cook(dish, t, r) {
   // smaller meals allow smaller minimum portions (never less than one egg, slice or can)
-  const sc = Math.min(1, Math.max(0.5, t.kcal / 400)), small = (id, mn) => { const f = byId[id]; return f.unit && COUNTED.includes(f.unit) ? Math.max(f.u, Math.round(mn * sc / f.u) * f.u) : Math.max(5, Math.round(mn * sc / 5) * 5); };
+  const sc = Math.min(1, Math.max(0.5, t.kcal / 400)), big = Math.min(1.3, Math.max(1, t.kcal / 800)), small = (id, mn) => { const f = byId[id]; return f.unit && COUNTED.includes(f.unit) ? Math.max(f.u, Math.round(mn * sc / f.u) * f.u) : Math.max(5, Math.round(mn * sc / 5) * 5); };
   const items = [];
   for (const p of dish.parts) {
     const ok = p.ids.filter(allowed);
@@ -1045,48 +1072,49 @@ function cook(dish, t, r) {
     const id = pool[Math.floor(r() * pool.length)];
     items.push({ id, r: p.r, g: p.g || byId[id].u });
   }
-  const name = dishName(dish, items), named = id => norm(name).includes(norm(shortN(id)).split(" ")[0]) || (/frutos secos/.test(name) && /almendras|nueces/.test(id));
+  const name = dishName(dish, items);
   for (let it = 0; it < 3; it++) for (const role of ["prot", "carb", "fat"]) {
     const x = items.find(i => i.r === role); if (!x) continue;
     const f = byId[x.id], key = role, others = totals(items.filter(i => i !== x));
     if (!f[key]) continue;
-    const [mn0, mx] = WLIM[x.id] || [role === "fat" ? 5 : 30, role === "fat" ? 40 : 300], mn = small(x.id, mn0);
+    const [mn0, mx0] = WLIM[x.id] || [role === "fat" ? 5 : 30, role === "fat" ? 40 : 300], mn = small(x.id, mn0), mx = x.id === "aceite" ? mx0 : mx0 * big;
     const g = (t[key] - others[key]) / f[key] * 100;
     x.g = roundG(x.id, Math.min(Math.max(g, mn), mx), mn);
   }
-  // calorie correction: grow or shrink carbs, fat and extras until the meal is within about 6% of its target
-  const kc = () => totals(items).kcal, lim = x => { const [a, b] = WLIM[x.id] || [x.r === "fat" ? 5 : 30, x.r === "fat" ? 40 : 300]; return [small(x.id, a), b]; };
-  const refit = () => { const x = items.find(i => i.r === "prot" && !i.gone); if (!x || !byId[x.id].prot) return; const [mn, mx] = lim(x), others = totals(items.filter(i => i !== x && !i.gone)); x.g = roundG(x.id, Math.min(Math.max((t.prot - others.prot) / byId[x.id].prot * 100, mn), mx), mn); };
+  // calorie correction with the dish's own ingredients only, never beyond a normal portion: carbs first, then fat (oil stays modest)
+  const kc = () => totals(items).kcal, lim = x => { const [a, b] = WLIM[x.id] || [x.r === "fat" ? 5 : 30, x.r === "fat" ? 20 : 300]; return [small(x.id, a), x.id === "aceite" ? b : b * big]; };
+  const refit = () => { const x = items.find(i => i.r === "prot"); if (!x || !byId[x.id].prot) return; const [mn, mx] = lim(x), others = totals(items.filter(i => i !== x)); x.g = roundG(x.id, Math.min(Math.max((t.prot - others.prot) / byId[x.id].prot * 100, mn), mx), mn); };
   for (let it = 0; it < 10; it++) {
     refit();
     const diff = t.kcal - kc();
     if (Math.abs(diff) <= t.kcal * 0.06) break;
     let moved = false;
-    for (const role of diff > 0 ? ["carb", "extra"] : ["extra", "fat", "fix", "carb"]) {
-      const x = items.find(i => i.r === role && !i.gone); if (!x) continue;
-      const f = byId[x.id], [mn, mx] = lim(x), per = f.kcal / 100;
-      if (!per) continue;
-      if (diff > 0) {
-        if ((role === "fat" || x.id === "aceite") && totals(items.filter(i => !i.gone)).fat >= t.fat * 1.1) continue;
-        const cap = role === "prot" ? mx : mx * 1.15, g = roundG(x.id, Math.min(x.g + diff / per, cap), mn);
-        if (g > x.g) { x.g = g; moved = true; break; }
-      } else {
-        const floor = role === "extra" ? byId[x.id].u * 0.5 : role === "fix" ? Math.max(30, (byId[x.id].u || 60) * 0.5) : role === "carb" || role === "prot" ? mn : 5, want = x.g + diff / per;
-        if (want < floor * (role === "extra" ? 1 : 0.75) && (role === "fat" || role === "extra") && !named(x.id) && items.filter(i => !i.gone).length > 2) { x.gone = true; moved = true; break; }
-        const g = roundG(x.id, Math.max(want, floor), Math.min(floor, x.g));
-        if (g < x.g) { x.g = g; moved = true; break; }
-      }
+    for (const role of diff > 0 ? ["carb", "fat"] : ["fat", "carb", "prot"]) {
+      const x = items.find(i => i.r === role); if (!x) continue;
+      const per = byId[x.id].kcal / 100, [mn, mx] = lim(x); if (!per) continue;
+      if (diff > 0 && role === "fat" && totals(items).fat >= t.fat) continue;
+      const g = roundG(x.id, Math.min(Math.max(x.g + diff / per, mn), mx), mn);
+      if (diff > 0 ? g > x.g : g < x.g) { x.g = g; moved = true; break; }
     }
-    if (!moved && diff > 0) {
-      const extra = ["D", "S"].includes(dish.k) ? ["platano", "pan_int", "manzana", "naranja", "almendras"] : ["pan_int", "pan", "platano", "manzana", "naranja"];
-      const fatFull = totals(items.filter(i => !i.gone)).fat >= t.fat * 1.1;
-      const id = extra.find(z => allowed(z) && !items.some(i => i.id === z) && !(fatFull && byId[z].fat > 20));
-      if (!id) break;
-      items.push({ id, r: "extra", g: byId[id].u });
-    } else if (!moved) break;
+    if (!moved) break;
+  }
+  // still clearly short: one dessert apart (fruit or yogurt) for lunch and dinner, or a piece of fruit at breakfast
+  const short = t.kcal - kc(), has = ids => items.some(i => ids.includes(i.id));
+  if (short > t.kcal * 0.08 && dish.k !== "S") {
+    const fruits = POSTRE.fruta.filter(allowed), yogs = POSTRE.yogur.filter(allowed);
+    let pool = [];
+    if (dish.k === "D") pool = has(POSTRE.fruta) ? [] : fruits;
+    else pool = totals(items).prot < t.prot * 0.9 && yogs.length ? yogs : fruits.length ? fruits : yogs;
+    const fav = pool.filter(id => W.prefs[id] === 1), use = fav.length && r() < 0.8 ? fav : pool;
+    if (use.length) { const id = use[Math.floor(r() * use.length)]; items.push({ id, r: "post", g: byId[id].u }); }
+  }
+  const left = t.kcal - kc(), bread = ["pan", "pan_int"].filter(allowed);
+  if (left > t.kcal * 0.1 && (dish.k === "C" || dish.k === "N") && bread.length && !items.some(i => /pan|wrap|tortitas|biscotes/.test(i.id))) {
+    const id = bread.find(z => W.prefs[z] === 1) || bread[Math.floor(r() * bread.length)];
+    items.push({ id, r: "side", g: Math.min(90, Math.max(30, Math.round(left / (byId[id].kcal / 100) / 30) * 30)) });
   }
   const merged = [];
-  for (const i of items.filter(z => !z.gone && z.g > 0)) { const m = merged.find(z => z.id === i.id); if (m) m.g += i.g; else merged.push({ id: i.id, g: i.g, r: i.r }); }
+  for (const i of items.filter(z => z.g > 0)) { const m = merged.find(z => z.id === i.id); if (m) m.g += i.g; else merged.push({ id: i.id, g: i.g, r: i.r }); }
   return { items: merged, name };
 }
 const DAYS = [["Lunes", 1], ["Martes", 2], ["Miércoles", 3], ["Jueves", 4], ["Viernes", 5], ["Sábado", 6], ["Domingo", 0]];
@@ -1114,7 +1142,7 @@ function buildWeek(tg) {
       if (!cooked) { day.meals.push({ mn, t, none: true }); return; }
       const items = cooked.items;
       items.filter(x => x.r === "prot").forEach(x => protUsed.add(x.id));
-      day.meals.push({ mn, t, dish: cooked.name, items, n: cands.length });
+      day.meals.push({ mn, k, t, dish: cooked.name, items, n: cands.length });
     });
     day.t = dayT; day.sum = totals(day.meals.flatMap(m => m.items || []));
     week.push(day);
@@ -1146,7 +1174,7 @@ function renderWeek() {
   const box = $("week"); if (!box) return;
   $("wkN").innerHTML = [3, 4, 5, 6].map(n => `<button type="button" class="pill" data-wn="${n}" aria-pressed="${W.n === n}">${n} comidas</button>`).join("");
   $("wkDiet").innerHTML = DIETS.map(([k, l]) => `<button type="button" class="pill" data-wd="${k}" aria-pressed="${!!W.diet[k]}">${l}</button>`).join("");
-  const used = [...new Set(DISHES.flatMap(x => x.parts.flatMap(p => p.ids)))].sort((a, b) => byId[a].name.localeCompare(byId[b].name, "es"));
+  const used = [...new Set(DISHES.flatMap(x => x.parts.flatMap(p => p.ids)).concat(POSTRE.fruta, POSTRE.yogur))].filter(id => byId[id]).sort((a, b) => byId[a].name.localeCompare(byId[b].name, "es"));
   $("wkFoods").innerHTML = used.map(id => { const s = W.prefs[id] || 0, off = !allowed(id) && s !== -1; return `<button type="button" class="fd" data-wf="${id}" data-s="${s}"${off ? " disabled" : ""} aria-label="${esc(byId[id].name)}: ${s === 1 ? "me gusta" : s === -1 ? "no lo quiero" : "normal"}">${s === 1 ? "♥ " : ""}${esc(byId[id].name)}</button>`; }).join("");
   $("wkGo").textContent = W.on ? "Hacer otra semana" : "Planear mi semana";
   const tg = targets(S.profile);
@@ -1159,9 +1187,10 @@ function renderWeek() {
   box.innerHTML = `<div class="wdays" role="group" aria-label="Día de la semana">${week.map((x, i) => `<button type="button" data-wday="${i}" aria-pressed="${i === di}"${i === todayI ? ' class="hoy"' : ""}>${x.name.slice(0, 3)}${x.train ? '<i aria-label="día de entreno"></i>' : ""}</button>`).join("")}</div>
     <div class="dhead"><h3>${d.name}${d.train ? " · día de entreno" : ""}</h3><p>${fmtK(d.sum.kcal)} kcal de ${fmtK(d.t.kcal)} · Proteína ${r0(d.sum.prot)} g · Carbohidratos ${r0(d.sum.carb)} g · Grasa ${r0(d.sum.fat)} g</p></div>
     <div class="pms wk">${d.meals.map((m, i) => m.none ? `<article class="pm"><h3>${m.mn}</h3><p class="note">Con tus gustos no encuentro un plato para esta comida. Quita algún «no lo quiero» o algún atajo.</p></article>`
-      : `<article class="pm" style="--i:${i}"><h3>${m.mn} · ${fmtK(totals(m.items).kcal)} kcal</h3><p class="dish">${esc(m.dish)}</p><ul>${m.items.map(x => `<li>${esc(amount(x.id, x.g))}</li>`).join("")}</ul>
+      : `<article class="pm" style="--i:${i}"><h3>${m.mn} · ${fmtK(totals(m.items).kcal)} kcal</h3><p class="dish">${esc(m.dish)}</p><ul>${m.items.filter(x => x.r !== "post" && x.r !== "side").map(x => `<li>${esc(amount(x.id, x.g))}</li>`).join("")}</ul>${m.items.filter(x => x.r === "side").map(x => `<p class="post">Para acompañar: ${esc(amount(x.id, x.g))}</p>`).join("")}${m.items.filter(x => x.r === "post").map(x => `<p class="post">${m.k === "D" ? "Y de fruta" : "De postre"}: ${esc(amount(x.id, x.g))}</p>`).join("")}
       ${m.n > 1 ? `<button type="button" class="swap" data-wswap="${di}-${i}">Cambiar plato</button>` : ""}</article>`).join("")}</div>
-    ${(tg.kcal < 1600 && W.n >= 5) || (tg.kcal < 1300 && W.n >= 4) ? `<p class="note">Con pocas calorías, en 5 o 6 comidas las raciones mínimas suman más de la cuenta: con 3 o 4 comidas cuadra mejor.</p>` : ""}
+    ${(tg.kcal < 1600 && W.n >= 5) || (tg.kcal < 1300 && W.n >= 4) ? `<p class="note">Con pocas calorías, en 5 o 6 comidas las raciones normales suman más de la cuenta: con 3 o 4 comidas cuadra mejor.</p>` : ""}
+    ${d.sum.kcal < d.t.kcal * 0.9 ? `<p class="note">Los platos llevan raciones normales, sin añadir cosas solo para cuadrar, así que este día se queda algo corto.${W.n < 6 ? " Con más comidas al día te cuadrará mejor." : " Puedes sumar un puñado de frutos secos o un vaso de leche entre horas."}</p>` : ""}
     <p class="note">Pesos de arroz, pasta, patata y legumbres ya cocinados. ${trainDays().length ? "Los días de entreno de tu rutina llevan algo más de carbohidrato y los de descanso algo menos." : "Si montas tu rutina en «Rutinas», los días de entreno llevarán algo más de carbohidrato."}</p>
     <details class="shop"><summary>Lista de la compra de la semana</summary>${shopList(week).map(([n, l]) => `<h4>${n}</h4><ul>${l.map(x => `<li>${esc(x)}</li>`).join("")}</ul>`).join("")}
       <div class="row" style="margin-top:12px"><button type="button" id="wkCopy">Copiar la lista</button><span class="note" id="wkCopyMsg" aria-live="polite"></span></div></details>`;
