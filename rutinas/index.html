@@ -118,6 +118,14 @@ button:disabled:hover{border-color:var(--line)}
 .cxin{display:flex;flex-wrap:wrap;gap:6px 10px;margin-top:6px}
 .cxin label{display:grid;gap:2px;font-size:13px;color:var(--soft);font-weight:600}
 .cxin input{width:92px;padding:6px 8px}
+.exb{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.swl{display:grid;gap:8px;padding:14px 16px 18px}
+.swl h3{font-size:15px;margin:8px 0 0}
+.swr{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:center}
+.swr .lc{animation:none;border:1px solid var(--line)}
+.swr>button:last-child{min-height:44px;padding:0 12px;font-size:14px}
+.swback{justify-self:start;min-height:44px;padding:0 14px}
+@media(max-width:620px){details.day .ex{grid-template-columns:28px minmax(0,1fr)}details.day .ex .exb{grid-column:2;justify-content:flex-start}}
 .cxb{grid-column:1/-1;display:flex;gap:6px;justify-content:flex-end;flex-wrap:wrap}
 .cxb button{min-height:40px;min-width:44px;padding:0 10px;font-size:14px}
 .addx{display:flex;gap:8px;padding:10px 12px;flex-wrap:wrap;background:var(--panel);border-top:1px solid var(--line)}
@@ -299,6 +307,11 @@ body.sub .hero,body.sub [data-main]{display:none}
     <p>© 2026 Higea · Un lugar para cuidar tu cuerpo</p>
   </div>
 </footer>
+
+<dialog id="swap" aria-labelledby="swTitle">
+  <div class="vh"><h2 id="swTitle" style="font-size:22px">Cambiar ejercicio</h2><button type="button" id="swClose" aria-label="Cerrar">×</button></div>
+  <div class="swl" id="swList"></div>
+</dialog>
 
 <dialog id="viewer" aria-labelledby="vTitle">
   <div class="vh"><h2 id="vTitle" style="font-size:24px">Ejercicio</h2><button type="button" id="vClose" aria-label="Cerrar">×</button></div>
@@ -734,7 +747,7 @@ if (!R || !R.opts) {
   const dg = diet && diet.profile && diet.profile.goal;
   R = { opts: { place: "casa", goal: { perder: "perder", ganar: "ganar", rendimiento: "fuerza", mantener: "forma" }[dg] || "ganar", days: "3", time: "45", level: "1" }, log: [] };
 }
-R.opts.mode = R.opts.mode || "auto"; R.opts.rot = R.opts.rot || "0"; if (!R.custom || !Array.isArray(R.custom.days)) R.custom = { days: [] };
+R.opts.mode = R.opts.mode || "auto"; R.opts.rot = R.opts.rot || "0"; if (!R.custom || !Array.isArray(R.custom.days)) R.custom = { days: [] }; if (!R.swaps || typeof R.swaps !== "object") R.swaps = {};
 const save = () => { try { localStorage.setItem(KEY, JSON.stringify(R)); } catch (e) {} };
 for (const k in OPT) $("o-" + k).innerHTML = OPT[k].map(([v, l]) => `<label><input type="radio" name="${k}" id="o-${k}-${v}" value="${v}"${R.opts[k] === v ? " checked" : ""}><span>${l}</span></label>`).join("");
 $("dietLink").innerHTML = diet && diet.profile && diet.profile.goal ? "He elegido el objetivo que pusiste en la calculadora de dieta. Los días que entrenas, la dieta te lo recordará." : "Si usas también la <a href=\"../\">calculadora de dieta</a>, las dos se combinan: la dieta sabrá qué días entrenas.";
@@ -801,12 +814,24 @@ function makePlan(o) {
       let ex = top[(di + seen[slot] - 1) % top.length];
       if (rp) { const pool = cands.filter(c => (pref[c.eq] || 0) >= best - 1); let hs = 0; for (const ch of slot) hs = (hs * 31 + ch.charCodeAt(0)) | 0; ex = pool[((Math.imul(rp, 2654435761) ^ Math.imul(di + 1, 40503) ^ Math.imul(seen[slot], 69069) ^ hs) >>> 0) % pool.length]; }
       used.add(ex.id);
-      items.push({ id: ex.id, ...rx(ex, o, slot, items.length) });
+      items.push({ id: ex.id, slot, ...rx(ex, o, slot, items.length) });
     }
     return { name, items, finisher: o.goal === "perder" && !items.some(it => byId[it.id].g === "cardio") };
   });
 }
-function plan() { return R.opts.mode === "custom" ? R.custom.days : makePlan(R.opts); }
+function plan() {
+  if (R.opts.mode === "custom") return R.custom.days;
+  // exercises the person swapped for another stay swapped, day by day, until the suggestion itself changes
+  return makePlan(R.opts).map((d, di) => {
+    const ids = new Set(d.items.map(it => it.id));
+    d.items = d.items.map((it, j) => {
+      const s = R.swaps[di + ":" + it.id];
+      if (!s || !byId[s] || ids.has(s)) return it;
+      ids.add(s); return { ...rx(byId[s], R.opts, it.slot, j), id: s, slot: it.slot, orig: it.id };
+    });
+    return d;
+  });
+}
 function weekdays() { return R.opts.mode === "custom" ? R.custom.days.map(d => d.wd) : WEEK[R.opts.days]; }
 function todayIdx() { return weekdays().indexOf(new Date().getDay()); }
 function rxText(it) { if (/min$/.test(it.reps)) return String(it.reps).replace(" ", "\u00a0") + " a ritmo cómodo"; return `${it.sets}\u00a0×\u00a0${String(it.reps).replace(" ", "\u00a0")}${/s$/.test(it.reps) ? "" : "\u00a0rep."} · descanso ${it.rest >= 120 ? (it.rest / 60).toString().replace(".", ",") + "\u00a0min" : it.rest + "\u00a0s"}`; }
@@ -828,7 +853,7 @@ function customDay(d, i) {
   return `<article class="day"><header class="ch"><select data-cd="${i}" data-k="wd" aria-label="Día de la semana">${wd}</select><input type="text" data-cd="${i}" data-k="name" value="${esc(d.name)}" maxlength="40" aria-label="Nombre de la sesión del ${DAYN[d.wd].toLowerCase()}"><button type="button" data-delday="${i}">Quitar día</button></header>
     ${d.items.map((it, j) => { const ex = byId[it.id]; if (!ex) return ""; const k = `${i}.${j}`; return `<div class="ex cx">${img(it.id)}<div><b>${esc(ex.n)}</b>
       <div class="cxin"><label>Series<input type="number" min="1" max="20" inputmode="numeric" data-ci="${k}" data-k="sets" value="${esc(it.sets)}"></label><label>Repeticiones<input type="text" data-ci="${k}" data-k="reps" value="${esc(it.reps)}" maxlength="12"></label><label>Descanso (s)<input type="number" min="0" max="600" step="15" inputmode="numeric" data-ci="${k}" data-k="rest" value="${esc(it.rest)}"></label></div></div>
-      <div class="cxb"><button type="button" data-see="${it.id}" data-rx="${esc(rxText(it))}">Ver</button><button type="button" data-mv="${k}.-1" aria-label="Subir ${esc(ex.n)}"${j === 0 ? " disabled" : ""}>↑</button><button type="button" data-mv="${k}.1" aria-label="Bajar ${esc(ex.n)}"${j === d.items.length - 1 ? " disabled" : ""}>↓</button><button type="button" data-rm="${k}" aria-label="Quitar ${esc(ex.n)}">Quitar</button></div></div>`; }).join("")}
+      <div class="cxb"><button type="button" data-see="${it.id}" data-rx="${esc(rxText(it))}">Ver</button><button type="button" data-sw="${k}" aria-label="Cambiar ${esc(ex.n)} por otro ejercicio">Cambiar</button><button type="button" data-mv="${k}.-1" aria-label="Subir ${esc(ex.n)}"${j === 0 ? " disabled" : ""}>↑</button><button type="button" data-mv="${k}.1" aria-label="Bajar ${esc(ex.n)}"${j === d.items.length - 1 ? " disabled" : ""}>↓</button><button type="button" data-rm="${k}" aria-label="Quitar ${esc(ex.n)}">Quitar</button></div></div>`; }).join("")}
     <div class="addx"><select id="add-${i}" aria-label="Ejercicio para añadir al ${DAYN[d.wd].toLowerCase()}">${exOptions()}</select><button type="button" data-add="${i}">Añadir</button></div></article>`;
 }
 function renderToday() {
@@ -842,7 +867,7 @@ function renderPlan() {
   $("autoOpts").hidden = custom; $("customOpts").hidden = !custom;
   const ri = rotInfo(R.opts.rot);
   $("rotNote").textContent = ri.next ? `Te cambiaré parte de los ejercicios el ${fmtDay(ri.next)}. Tus registros se guardan igual.` : "Los ejercicios se mantienen hasta que cambies alguna opción.";
-  $("planNote").textContent = !P.length ? "" : custom ? `${P.length} ${P.length === 1 ? "día" : "días"} · hecha por ti` : `${P.length} sesiones · ${P[0].items.length} ejercicios cada una`;
+  $("planNote").textContent = !P.length ? "" : custom ? `${P.length} ${P.length === 1 ? "día" : "días"} · hecha por ti` : `${P.length} sesiones · ${P[0].items.length} ejercicios cada una. Si alguno no te gusta, toca «Cambiar».`;
   renderToday();
   if (custom) {
     $("days").innerHTML = (P.length ? P.map(customDay).join("") : `<p class="empty">Todavía no tienes días. Añade el primero y elige sus ejercicios.</p>`) + `<button type="button" class="go" id="addDay">+ Añadir día</button>`;
@@ -850,7 +875,7 @@ function renderPlan() {
   }
   const ti = todayIdx(), openI = ti >= 0 ? ti : 0;
   $("days").innerHTML = P.map((d, i) => `<details class="day${i === ti ? " today-on" : ""}"${i === openI ? " open" : ""}><summary><h3>${DAYN[w[i]]} · ${esc(d.name)}</h3><span>${i === ti ? "Hoy · " : ""}${d.items.length} ejercicios</span></summary>
-    ${d.items.map((it, j) => `<div class="ex" style="--i:${j}"><span class="num">${j + 1}</span><div><b>${esc(byId[it.id].n)}</b><small>${esc(rxText(it))}</small></div><button type="button" data-see="${it.id}" data-rx="${esc(rxText(it))}">Ver</button></div>`).join("")}
+    ${d.items.map((it, j) => `<div class="ex" style="--i:${j}"><span class="num">${j + 1}</span><div><b>${esc(byId[it.id].n)}</b><small>${esc(rxText(it))}${it.orig ? " · cambiado por ti" : ""}</small></div><div class="exb"><button type="button" data-see="${it.id}" data-rx="${esc(rxText(it))}">Ver</button><button type="button" data-sw="${i}.${j}" aria-label="Cambiar ${esc(byId[it.id].n)} por otro ejercicio">Cambiar</button></div></div>`).join("")}
     ${d.finisher ? `<div class="fin" style="--i:${d.items.length}"><b>Para acabar:</b> ${R.opts.place === "gym" ? "15 minutos de cinta inclinada o bici a un ritmo que te deje hablar." : "6 minutos alternando 30 s de saltos de tijera o escaladores y 30 s de descanso."}</div>` : ""}</details>`).join("");
 }
 function lastFor(id) {
@@ -938,6 +963,45 @@ document.addEventListener("click", e => {
   const av = t.closest("[data-addv]");
   if (av) { const i = +$("vAddDay").value, d = D[i]; if (!d) return; d.items.push(newItem(av.dataset.addv)); save(); renderAll(); $("vAddMsg").textContent = `Añadido al ${DAYN[d.wd].toLowerCase()} (${d.name}).`; }
 });
+
+// ---------- swap an exercise for another one ----------
+let swapAt = null;
+function swapOptions(cur, dayIds, custom) {
+  const ex = byId[cur.id], o = R.opts, av = AVAIL[o.place];
+  const slots = cur.slot ? [cur.slot] : ex.p;
+  const fits = e => e.id !== cur.id && !dayIds.has(e.id) && (custom || av.includes(e.eq));
+  const lvOk = e => e.lv <= +o.level ? 1 : 0, byFit = (a, b) => (av.includes(b.eq) - av.includes(a.eq)) || (lvOk(b) - lvOk(a)) || a.lv - b.lv || a.n.localeCompare(b.n, "es");
+  const same = EX.filter(e => fits(e) && e.p.some(p => slots.includes(p))).sort(byFit);
+  const seen = new Set(same.map(e => e.id));
+  const more = EX.filter(e => fits(e) && !seen.has(e.id) && e.g === ex.g).sort(byFit);
+  return { same, more };
+}
+function openSwap(key) {
+  const custom = R.opts.mode === "custom", [i, j] = key.split(".").map(Number), P = plan(), d = P[i], it = d && d.items[j]; if (!it) return;
+  swapAt = { i, j, custom, cur: it.id, orig: it.orig || it.id };
+  const { same, more } = swapOptions(it, new Set(d.items.map(x => x.id)), custom);
+  const row = e => `<div class="swr"><button class="lc" type="button" data-pick="${e.id}"><img class="lt" src="img/${e.id}.webp?v=4" alt="" width="60" height="60" loading="lazy" decoding="async"><span><b>${esc(e.n)}</b><small>${EQ[e.eq]} · ${["", "Principiante", "Intermedio", "Avanzado"][e.lv]}</small></span><span class="arr" aria-hidden="true">›</span></button><button type="button" data-see="${e.id}" aria-label="Ver ${esc(e.n)} en 3D">Ver</button></div>`;
+  $("swTitle").textContent = "Cambiar " + byId[it.id].n.charAt(0).toLowerCase() + byId[it.id].n.slice(1);
+  $("swList").innerHTML = (it.orig ? `<button type="button" class="swback" data-pick="${it.orig}">Volver al que te propuse: ${esc(byId[it.orig].n)}</button>` : "")
+    + `<p class="note" style="margin:0">Elige otro ejercicio para el ${DAYN[weekdays()[i]].toLowerCase()}. ${custom ? "" : "Solo salen los que puedes hacer con tu material; primero, los de tu nivel."}</p>`
+    + (same.length ? `<h3>Trabajan lo mismo</h3>${same.map(row).join("")}` : "")
+    + (more.length ? `<h3>Más de ${esc(GROUPS[byId[it.id].g].toLowerCase())}</h3>${more.map(row).join("")}` : "")
+    + (!same.length && !more.length ? `<p class="empty">No hay otros ejercicios de este grupo con tu material. Prueba a cambiar dónde entrenas.</p>` : "");
+  const dlg = $("swap"); if (!dlg.open) dlg.showModal(); $("swList").scrollTop = 0;
+}
+function pickSwap(id) {
+  const a = swapAt; if (!a || !byId[id]) return;
+  if (a.custom) { const it = R.custom.days[a.i] && R.custom.days[a.i].items[a.j]; if (it) { const n = newItem(id); it.id = id; if (byId[id].eq === "cardio" || byId[id].u === "time" || /min$|s$/.test(String(it.reps))) { it.sets = n.sets; it.reps = n.reps; it.rest = n.rest; } } }
+  else { const k = a.i + ":" + a.orig; if (id === a.orig) delete R.swaps[k]; else R.swaps[k] = id; }
+  save(); $("swap").close(); swapAt = null; renderAll();
+  const b = document.querySelector(`[data-sw="${a.i}.${a.j}"]`); if (b) b.focus();
+}
+document.addEventListener("click", e => {
+  const sw = e.target.closest("[data-sw]"); if (sw) { openSwap(sw.dataset.sw); return; }
+  const pk = e.target.closest("[data-pick]"); if (pk) pickSwap(pk.dataset.pick);
+});
+$("swClose").addEventListener("click", () => $("swap").close());
+$("swap").addEventListener("click", e => { if (e.target === $("swap")) $("swap").close(); });
 
 $("logDay").addEventListener("change", () => { renderLog(); fillThumbs(); });
 $("filters").addEventListener("click", e => { const b = e.target.closest("[data-f]"); if (b) { filt = b.dataset.f; renderLib(); fillThumbs(); } });
