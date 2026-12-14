@@ -216,7 +216,7 @@ body.sub .hero,body.sub [data-main]{display:none}
       <h1 class="up" style="--d:1">Tu rutina de gimnasio o en casa, explicada en 3D</h1>
       <p class="lead up" style="--d:2">Elige dónde entrenas, tu objetivo y tus días, y te preparo la semana por grupos musculares. O móntala tú a tu medida. Cada ejercicio te lo enseña nuestro entrenador en 3D.</p>
       <div class="hchips up" style="--d:3">
-        <span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9v6M6 6.5v11M18 6.5v11M21 9v6M6 12h12"/></svg><span id="nEx">95</span> ejercicios en 3D</span>
+        <span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9v6M6 6.5v11M18 6.5v11M21 9v6M6 12h12"/></svg><b id="nEx" style="font:inherit">95</b>&nbsp;ejercicios en 3D</span>
         <span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 11L12 4l8.5 7M6 9.5V20h12V9.5"/></svg>Casa o gimnasio</span>
         <span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Gratis y sin registro</span>
       </div>
@@ -318,6 +318,7 @@ body.sub .hero,body.sub [data-main]{display:none}
 </dialog>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/GLTFLoader.js"></script>
 <script>
 document.documentElement.classList.add("js");
 {
@@ -412,7 +413,7 @@ const EX = [
  { id: "triceps_m", n: "Extensión de tríceps con mancuerna", g: "brazos", p: ["tri"], eq: "db", lv: 1, hi: ["ua", "fa"], m: ["Tríceps"],
    s: ["Sujeta una mancuerna con las dos manos por encima de la cabeza.", "Baja el peso detrás de la cabeza doblando los codos.", "Los codos apuntan al techo y no se abren.", "Estira los brazos para subir."],
    e: ["Abrir los codos hacia fuera.", "Arquear la espalda."], alt: "fondos_silla",
-   a: { prop: "db1", keys: [{ ua: [172, -8], fa: [178, -10] }, { ua: [168, -10], fa: [-20, -8] }] } },
+   a: { prop: "db1", keys: [{ ua: [172, -8], fa: [178, -10] }, { ua: [168, -10], fa: [340, -8] }] } },
  { id: "press_banca", n: "Press de banca", g: "pecho", p: ["chest_press"], eq: "bench", lv: 1, hi: ["torso", "ua"], m: ["Pecho", "Tríceps", "Hombros"],
    s: ["Túmbate en el banco con los ojos debajo de la barra y los pies apoyados.", "Agarra la barra algo más abierta que los hombros.", "Baja la barra hasta la mitad del pecho.", "Empuja hasta estirar los brazos."],
    e: ["Rebotar la barra en el pecho.", "Levantar la cadera del banco."], alt: "flexion",
@@ -428,7 +429,7 @@ const EX = [
  { id: "hip_thrust", n: "Hip thrust con barra", g: "gluteo", p: ["glute"], eq: "bench", lv: 2, hi: ["pelvis"], m: ["Glúteos", "Isquiotibiales"],
    s: ["Apoya la parte alta de la espalda en un banco y la barra sobre la cadera.", "Pies apoyados y rodillas dobladas.", "Sube la cadera hasta que el cuerpo quede recto de hombros a rodillas.", "Baja despacio."],
    e: ["Arquear la lumbar arriba.", "Pies demasiado lejos o demasiado cerca."], alt: "puente",
-   a: { anchor: "footL", prop: "benchCross barHip", floors: { chest: 0.44, footL: 0, footR: 0, pelvis: -9 }, keys: [{ t: -60, th: 118, sh: -2, ua: 40, fa: 30 }, { t: -96, th: 96, sh: -2, ua: 60, fa: 40 }] } },
+   a: { anchor: "footL", prop: "benchCross barHip", floors: { chest: 0.44, footL: 0, footR: 0, pelvis: -9 }, keys: [{ t: -60, th: 118, sh: -2, ua: 65, fa: 95 }, { t: -96, th: 96, sh: -2, ua: 84, fa: 104 }] } },
  { id: "dominadas", n: "Dominadas", g: "espalda", p: ["vpull"], eq: "pull", lv: 2, hi: ["torso", "ua"], m: ["Espalda", "Bíceps"],
    s: ["Cuélgate de la barra con las manos algo más abiertas que los hombros.", "Tira llevando los codos hacia abajo y atrás.", "Sube hasta que la barbilla pase la barra.", "Baja despacio hasta estirar los brazos."],
    e: ["Balancearte para subir.", "Hacer medio recorrido."], alt: "remo_barra",
@@ -652,11 +653,11 @@ const EX = [
  { id: "triceps_m_1", n: "Extensión de tríceps a una mano con mancuerna", g: "brazos", p: ["tri"], eq: "db", lv: 1, hi: ["ua", "fa"], m: ["Tríceps"],
    s: ["Sentado, sujeta una mancuerna con una mano por encima de la cabeza.", "El codo apunta al techo.", "Baja la mancuerna detrás de la cabeza doblando solo el codo.", "Estira el brazo y cambia de lado al terminar."],
    e: ["Dejar que el codo se abra hacia fuera.", "Arquear la espalda."], alt: "triceps_m",
-   a: { anchor: "pelvis", floors: { pelvis: 0.48 }, only: ["pelvis"], prop: "seat dbR", keys: [{ t: 0, th: 88, sh: -4, uaR: [174, -6], faR: [178, -8], uaL: [8, 22], faL: [40, 40] }, { t: 0, th: 88, sh: -4, uaR: [170, -8], faR: [-28, -6], uaL: [8, 22], faL: [40, 40] }] } },
+   a: { anchor: "pelvis", floors: { pelvis: 0.48 }, only: ["pelvis"], prop: "seat dbR", keys: [{ t: 0, th: 88, sh: -4, uaR: [174, -6], faR: [178, -8], uaL: [8, 22], faL: [40, 40] }, { t: 0, th: 88, sh: -4, uaR: [170, -8], faR: [332, -6], uaL: [8, 22], faL: [40, 40] }] } },
  { id: "triceps_barra", n: "Extensión de tríceps con barra por encima de la cabeza", g: "brazos", p: ["tri"], eq: "bar", lv: 2, hi: ["ua", "fa"], m: ["Tríceps"],
    s: ["Sentado con la espalda recta, sujeta la barra por encima de la cabeza.", "Agarre a la anchura de los hombros.", "Baja la barra detrás de la cabeza doblando solo los codos.", "Estira los brazos para subir."],
    e: ["Abrir los codos.", "Arquear la espalda baja."], alt: "triceps_m",
-   a: { anchor: "pelvis", floors: { pelvis: 0.48 }, only: ["pelvis"], prop: "seat barShort", keys: [{ t: 0, th: 88, sh: -4, ua: [174, 10], fa: [178, 10] }, { t: 0, th: 88, sh: -4, ua: [168, 10], fa: [-24, 10] }] } },
+   a: { anchor: "pelvis", floors: { pelvis: 0.48 }, only: ["pelvis"], prop: "seat barShort", keys: [{ t: 0, th: 88, sh: -4, ua: [174, 10], fa: [178, 10] }, { t: 0, th: 88, sh: -4, ua: [168, 10], fa: [336, 10] }] } },
  { id: "patada_m", n: "Patada de tríceps con mancuerna", g: "brazos", p: ["tri"], eq: "db", lv: 1, hi: ["fa", "ua"], m: ["Tríceps"],
    s: ["Inclina el tronco hacia delante con las rodillas un poco dobladas y la espalda recta.", "Sube los codos hasta que los brazos queden pegados al cuerpo.", "Estira los brazos hacia atrás sin mover los codos.", "Vuelve despacio hasta que el antebrazo quede vertical."],
    e: ["Balancear el brazo entero.", "Curvar la espalda."], alt: "triceps_m",
@@ -883,7 +884,7 @@ const GICON = { pierna: "M9 3v7l-2 11h3l2-8 2 8h3l-2-11V3", gluteo: "M5 8c0 7 3 
 function renderLib() {
   $("filters").innerHTML = [["todos", "Todos"], ...Object.entries(GROUPS)].map(([k, l]) => `<button type="button" data-f="${k}" aria-pressed="${filt === k}">${l}</button>`).join("");
   const list = EX.filter(e => filt === "todos" || e.g === filt);
-  $("lib").innerHTML = list.map((e, i) => `<button class="lc" type="button" data-see="${e.id}" style="--i:${Math.min(i, 30)}"><img class="lt" src="img/${e.id}.webp?v=1" alt="" width="60" height="60" loading="lazy" decoding="async"><span><b>${esc(e.n)}</b><small>${GROUPS[e.g]} · ${EQ[e.eq]} · ${["", "Principiante", "Intermedio", "Avanzado"][e.lv]}</small></span><span class="arr" aria-hidden="true">›</span></button>`).join("");
+  $("lib").innerHTML = list.map((e, i) => `<button class="lc" type="button" data-see="${e.id}" style="--i:${Math.min(i, 30)}"><img class="lt" src="img/${e.id}.webp?v=3" alt="" width="60" height="60" loading="lazy" decoding="async"><span><b>${esc(e.n)}</b><small>${GROUPS[e.g]} · ${EQ[e.eq]} · ${["", "Principiante", "Intermedio", "Avanzado"][e.lv]}</small></span><span class="arr" aria-hidden="true">›</span></button>`).join("");
 }
 function fillThumbs() { for (const el of document.querySelectorAll("img[data-thumb]")) { const t = thumbs[el.dataset.thumb]; if (t && el.getAttribute("src") !== t) el.src = t; } }
 function renderAll() { renderPlan(); renderLog(); renderLib(); fillThumbs(); }
@@ -966,21 +967,21 @@ function full(k) {
 function mix(a, b, t) { const o = { t: a.t + (b.t - a.t) * t }; for (const k in a) if (k !== "t") o[k] = [a[k][0] + (b[k][0] - a[k][0]) * t, a[k][1] + (b[k][1] - a[k][1]) * t]; return o; }
 function dir(a, b, s) { const A = a * D2R, B = b * D2R; return [s * Math.sin(B), -Math.cos(A) * Math.cos(B), Math.sin(A) * Math.cos(B)]; }
 const add = (p, d, l) => [p[0] + d[0] * l, p[1] + d[1] * l, p[2] + d[2] * l];
-const L = { torso: 0.52, thigh: 0.44, shin: 0.44, ua: 0.30, fa: 0.27 };
+const L = { torso: 0.571, thigh: 0.4288, shin: 0.4588, ua: 0.2511, fa: 0.2436, hand: 0.085, hipX: 0.114, shX: 0.212, shY: -0.065, head: 0.16, toe: 0.2, toeDn: 0.06, heel: 0.086 };
 function solve(pose, ex) {
   const a = ex.a, P = [0, 0, 0], td = [0, Math.cos(pose.t * D2R), Math.sin(pose.t * D2R)];
   const pts = { pelvis: P }, neck = add(P, td, L.torso);
-  pts.neck = neck; pts.head = add(neck, td, 0.17); pts.chest = add(P, td, 0.36);
+  pts.neck = neck; pts.head = add(neck, td, L.head); pts.chest = add(P, td, 0.39);
   for (const [S, s] of [["L", 1], ["R", -1]]) {
-    const hip = [s * 0.1, 0, 0], knee = add(hip, dir(pose["th" + S][0], pose["th" + S][1], s), L.thigh), ankle = add(knee, dir(pose["sh" + S][0], pose["sh" + S][1], s), L.shin);
+    const hip = [s * L.hipX, 0, 0], knee = add(hip, dir(pose["th" + S][0], pose["th" + S][1], s), L.thigh), ankle = add(knee, dir(pose["sh" + S][0], pose["sh" + S][1], s), L.shin);
     const fd = dir(pose["fo" + S][0], 0, s), nrm = [0, -fd[2], fd[1]];
     pts["hip" + S] = hip; pts["knee" + S] = knee; pts["ankle" + S] = ankle; pts["fd" + S] = fd;
-    pts["toe" + S] = add(add(ankle, fd, 0.17), nrm, 0.03); pts["heel" + S] = add(ankle, nrm, 0.07);
-    const up = Math.min(1, Math.max(0, (pose["ua" + S][0] - 80) / 100, ((pose["ua" + S][1] || 0) - 80) / 100)), sh = add(add(neck, td, -0.04 + 0.035 * up), [s, 0, 0], 0.205), el = add(sh, dir(pose["ua" + S][0], pose["ua" + S][1], s), L.ua), fdir = dir(pose["fa" + S][0], pose["fa" + S][1], s), wr = add(el, fdir, L.fa);
-    pts["sh" + S] = sh; pts["el" + S] = el; pts["wr" + S] = wr; pts["hand" + S] = add(wr, fdir, 0.05);
+    pts["toe" + S] = add(add(ankle, fd, L.toe), nrm, L.toeDn); pts["heel" + S] = add(add(ankle, nrm, L.heel), fd, -0.03);
+    const up = Math.min(1, Math.max(0, (pose["ua" + S][0] - 80) / 100, ((pose["ua" + S][1] || 0) - 80) / 100)), sh = add(add(neck, td, L.shY + 0.03 * up), [s, 0, 0], L.shX), el = add(sh, dir(pose["ua" + S][0], pose["ua" + S][1], s), L.ua), fdir = dir(pose["fa" + S][0], pose["fa" + S][1], s), wr = add(el, fdir, L.fa);
+    pts["sh" + S] = sh; pts["el" + S] = el; pts["wr" + S] = wr; pts["hand" + S] = add(wr, fdir, L.hand);
   }
   // contact points: [name, radius, part]
-  const C = [["head", 0.11, "head"], ["pelvis", 0.12, "pelvis"], ["chest", 0.11, "chest"], ["kneeL", 0.06, "kneeL"], ["kneeR", 0.06, "kneeR"], ["elL", 0.05, "elL"], ["elR", 0.05, "elR"], ["handL", 0.045, "handL"], ["handR", 0.045, "handR"], ["toeL", 0.02, "footL"], ["toeR", 0.02, "footR"], ["heelL", 0, "footL"], ["heelR", 0, "footR"]];
+  const C = [["head", 0.12, "head"], ["pelvis", 0.13, "pelvis"], ["chest", 0.13, "chest"], ["kneeL", 0.06, "kneeL"], ["kneeR", 0.06, "kneeR"], ["elL", 0.05, "elL"], ["elR", 0.05, "elR"], ["handL", 0.045, "handL"], ["handR", 0.045, "handR"], ["toeL", 0.02, "footL"], ["toeR", 0.02, "footR"], ["heelL", 0, "footL"], ["heelR", 0, "footR"]];
   const fl = a.floors || {};
   let dy;
   if (a.hang) dy = a.hang - Math.max(pts.handL[1], pts.handR[1]);
@@ -1016,104 +1017,20 @@ function initThree() {
   const T = window.THREE;
   const scene = new T.Scene();
   const cam = new T.PerspectiveCamera(36, 1, 0.1, 50);
-  scene.add(new T.HemisphereLight(0xfff8f0, 0xb8987a, 0.42));
-  const fill = new T.DirectionalLight(0xffe6d0, 0.16); fill.position.set(-3, 2.2, 1.5); scene.add(fill);
-  const rim = new T.DirectionalLight(0xffffff, 0.18); rim.position.set(-1, 3, -4); scene.add(rim);
-  const sun = new T.DirectionalLight(0xffffff, 0.62); sun.position.set(2.5, 5, 3); sun.castShadow = true; sun.shadow.mapSize.set(2048, 2048); sun.shadow.bias = -0.0004; sun.shadow.normalBias = 0.015;
+  scene.add(new T.HemisphereLight(0xfdfbf7, 0x9c8f84, 0.75));
+  const fill = new T.DirectionalLight(0xdfe9ff, 0.35); fill.position.set(-3, 2.2, 1.5); scene.add(fill);
+  const rim = new T.DirectionalLight(0xffffff, 0.7); rim.position.set(-1.5, 3, -4); scene.add(rim);
+  const sun = new T.DirectionalLight(0xfff4e8, 1.35); sun.position.set(2.5, 5, 3); sun.castShadow = true; sun.shadow.mapSize.set(2048, 2048); sun.shadow.bias = -0.0004; sun.shadow.normalBias = 0.02;
   Object.assign(sun.shadow.camera, { left: -2.5, right: 2.5, top: 3, bottom: -2.5 }); scene.add(sun);
   const floor = new T.Mesh(new T.CircleGeometry(4, 48), new T.ShadowMaterial({ opacity: 0.2 }));
   floor.rotation.x = -Math.PI / 2; floor.receiveShadow = true; scene.add(floor);
   const mat = new T.Mesh(new T.CircleGeometry(1.15, 48), new T.MeshStandardMaterial({ color: 0xea580c, transparent: true, opacity: 0.1, roughness: 1 }));
   mat.rotation.x = -Math.PI / 2; mat.position.y = 0.001; scene.add(mat);
-  // ---- comic-book hero (our own design): heroic build, bold outline and muscle lines, full training suit. Worked muscles turn orange ----
-  const ramp = new T.DataTexture(new Uint8Array([105, 105, 105, 255, 185, 185, 185, 255, 255, 255, 255, 255]), 3, 1, T.RGBAFormat);
-  ramp.minFilter = ramp.magFilter = T.NearestFilter; ramp.generateMipmaps = false; ramp.needsUpdate = true;
-  const toon = (color, extra) => new T.MeshToonMaterial(Object.assign({ color, gradientMap: ramp }, extra || {}));
-  const skin = toon(0xf0b088), hot = toon(0xff6d1a), suit = toon(0x14907c), tights = toon(0x262b33), belt = toon(0x15171b, { side: T.DoubleSide });
-  const shoe = toon(0xf4f4f4), sole = toon(0x262b33), hair = toon(0x1c1612), white = toon(0xffffff);
-  const eye = new T.MeshBasicMaterial({ color: 0x1a120c }), line = new T.MeshBasicMaterial({ color: 0x15100c, side: T.BackSide });
-  const OL = 0.0095;                                                   // outline thickness in metres
-  const body = new T.Group(); scene.add(body);
-  const SPH = new T.SphereGeometry(1, 28, 20), MUS = {};
-  const shadow = m => { m.castShadow = true; return m; };           // no self-shadow: cleaner comic look
-  const outline = (m, sx, sy, sz) => { const o = new T.Mesh(m.geometry, line); o.scale.set(sx, sy, sz); m.add(o); return m; };
-  const grp = () => { const g = new T.Group(); body.add(g); return g; };
-  // ln: outline width factor (0 = none, 0.5 = thin muscle line)
-  const blob = (g, p, r, mat, tag, rot, ln = 1) => {
-    const m = shadow(new T.Mesh(SPH, mat)); m.position.set(...p); m.scale.set(...r); if (rot) m.rotation.set(...rot); g.add(m);
-    if (ln) outline(m, 1 + OL * ln / r[0], 1 + OL * ln / r[1], 1 + OL * ln / r[2]);
-    if (tag) { (MUS[tag] = MUS[tag] || []).push(m); m.userData.base = mat; const h = Math.hypot(p[0], p[2]) || 1; m.userData.p0 = p.slice(); m.userData.sink = [-p[0] / h, 0, -p[2] / h].map(v => g === M.torso ? v * Math.min(...r) * 0.2 : 0); }
-    return m;
-  };
-  const lathe = (g, prof, mat, rMid) => { const m = shadow(new T.Mesh(new T.LatheGeometry(prof.map(([r, y]) => new T.Vector2(r, y)), 28), mat)); g.add(m); outline(m, 1 + OL / rMid, 1.015, 1 + OL / rMid); return m; };
-  const sph = (r, mat) => { const m = shadow(new T.Mesh(SPH, mat || suit)); m.scale.setScalar(r); body.add(m); outline(m, 1 + OL / r, 1 + OL / r, 1 + OL / r); return m; };
-  // every limb group: origin at the near joint, +y along the bone, +z its front; the outer side of side s is local x = -s
-  const M = { torso: grp(), head: grp(), neck: shadow(new T.Mesh(new T.CylinderGeometry(0.056, 0.066, 1, 18), skin)) };
-  body.add(M.neck); outline(M.neck, 1 + OL / 0.06, 1, 1 + OL / 0.06);
-  const tr = M.torso;
-  blob(tr, [0, 0.35, -0.01], [0.172, 0.18, 0.112], suit);            // big ribcage
-  blob(tr, [0, 0.17, 0], [0.118, 0.15, 0.088], suit);                // narrow waist
-  blob(tr, [0, 0.025, -0.008], [0.145, 0.1, 0.104], tights);         // hips
-  const bl = shadow(new T.Mesh(new T.CylinderGeometry(0.128, 0.13, 0.04, 28, 1, true), belt)); bl.position.y = 0.105; bl.scale.z = 0.8; tr.add(bl);
-  blob(tr, [0, 0.37, -0.075], [0.12, 0.125, 0.05], suit, "mid", null, 0.5);
-  for (const s of [1, -1]) {
-    blob(tr, [s * 0.074, 0.385, 0.072], [0.088, 0.068, 0.046], suit, "pec", [0, 0, s * 0.18], 0.6);
-    blob(tr, [s * 0.1, 0.18, 0.018], [0.036, 0.11, 0.064], suit, "obl", null, 0.5);
-    blob(tr, [s * 0.122, 0.31, -0.035], [0.064, 0.15, 0.08], suit, "lat", [0, 0, -s * 0.22], 0.5);
-    blob(tr, [s * 0.062, 0.475, -0.026], [0.095, 0.05, 0.065], suit, "trap", [0, 0, s * 0.32], 0.5);
-    blob(tr, [s * 0.034, 0.16, -0.066], [0.03, 0.115, 0.03], suit, "low", null, 0);
-    blob(tr, [s * 0.06, -0.03, -0.066], [0.074, 0.08, 0.06], tights, "glute", null, 0.6);
-    for (const y of [0.115, 0.18, 0.245]) blob(tr, [s * 0.03, y, 0.072], [0.03, 0.03, 0.02], suit, "abs", null, 0.45);
-  }
-  const hd = M.head;
-  blob(hd, [0, 0.004, 0.002], [0.08, 0.098, 0.09], skin);            // skull and face
-  blob(hd, [0, -0.052, 0.03], [0.07, 0.048, 0.066], skin, null, null, 0.6);   // square jaw
-  blob(hd, [0, -0.074, 0.06], [0.034, 0.02, 0.026], skin, null, null, 0);     // chin
-  blob(hd, [0, 0.036, -0.016], [0.087, 0.082, 0.093], hair);         // hair
-  blob(hd, [0, 0.074, 0.034], [0.064, 0.03, 0.055], hair, null, [0.4, 0, 0]); // quiff
-  blob(hd, [0, -0.012, -0.044], [0.08, 0.075, 0.062], hair, null, null, 0);
-  blob(hd, [0, -0.016, 0.092], [0.012, 0.02, 0.014], skin, null, null, 0);    // nose
-  for (const s of [1, -1]) {
-    blob(hd, [s * 0.081, -0.008, -0.004], [0.015, 0.025, 0.011], skin);
-    blob(hd, [s * 0.03, 0.008, 0.08], [0.019, 0.014, 0.01], white, null, null, 0);
-    blob(hd, [s * 0.028, 0.007, 0.088], [0.009, 0.01, 0.005], eye, null, null, 0);
-    blob(hd, [s * 0.032, 0.032, 0.084], [0.024, 0.006, 0.009], hair, null, [0, 0, s * -0.22], 0);
-  }
-  for (const S of ["L", "R"]) {
-    const s = S === "L" ? 1 : -1;
-    const th = M["thigh" + S] = grp();
-    lathe(th, [[0.001, 0], [0.074, 0.004], [0.09, 0.05], [0.085, 0.2], [0.066, 0.34], [0.052, 0.42], [0.032, 0.44], [0.001, 0.44]], tights, 0.075);
-    blob(th, [-s * 0.012, 0.2, 0.034], [0.07, 0.16, 0.06], tights, "quad", null, 0.5);
-    blob(th, [s * 0.032, 0.35, 0.03], [0.038, 0.06, 0.036], tights, "quad", null, 0.5);
-    blob(th, [0, 0.21, -0.036], [0.066, 0.15, 0.054], tights, "ham", null, 0.4);
-    const sn = M["shin" + S] = grp();
-    lathe(sn, [[0.001, 0], [0.048, 0.003], [0.055, 0.04], [0.052, 0.15], [0.042, 0.3], [0.034, 0.42], [0.02, 0.44], [0.001, 0.44]], tights, 0.047);
-    blob(sn, [-s * 0.008, 0.13, -0.032], [0.056, 0.105, 0.05], tights, "calf", null, 0.5);
-    const ua = M["ua" + S] = grp();
-    lathe(ua, [[0.001, 0], [0.054, 0.004], [0.058, 0.05], [0.05, 0.18], [0.043, 0.28], [0.027, 0.3], [0.001, 0.3]], suit, 0.05);
-    blob(ua, [-s * 0.016, 0.035, 0.024], [0.068, 0.095, 0.056], suit, "delt", null, 0.6);
-    blob(ua, [-s * 0.016, 0.035, -0.026], [0.064, 0.09, 0.054], suit, "rdelt", null, 0.4);
-    blob(ua, [0, 0.165, 0.026], [0.045, 0.085, 0.042], suit, "bi", null, 0.5);
-    blob(ua, [0, 0.15, -0.028], [0.048, 0.095, 0.045], suit, "tri", null, 0.4);
-    const fa = M["fa" + S] = grp();
-    lathe(fa, [[0.001, 0], [0.044, 0.003], [0.05, 0.05], [0.044, 0.13], [0.033, 0.23], [0.032, 0.27], [0.001, 0.27]], suit, 0.042);
-    blob(fa, [0, 0.075, 0.01], [0.052, 0.09, 0.042], suit, "fore", null, 0.4);
-    const cuff = shadow(new T.Mesh(new T.CylinderGeometry(0.038, 0.036, 0.03, 20), tights)); cuff.position.y = 0.255; fa.add(cuff);
-    const hn = M["hand" + S] = grp();
-    blob(hn, [0, 0.042, 0], [0.046, 0.058, 0.03], skin);
-    blob(hn, [-s * 0.038, 0.036, 0.02], [0.016, 0.034, 0.016], skin);
-    const fl = M["flat" + S] = grp();                                  // open hand pressing on the floor: +y towards the fingers, +z up
-    blob(fl, [0, 0.005, -0.035], [0.036, 0.03, 0.03], skin, null, null, 0);
-    blob(fl, [0, 0.06, -0.062], [0.048, 0.072, 0.019], skin);
-    blob(fl, [s * 0.046, 0.05, -0.062], [0.016, 0.034, 0.014], skin, null, [0, 0, -s * 0.5]);
-    const ft = M["foot" + S] = grp();                                  // +y up from the sole, +z towards the toes
-    blob(ft, [0, -0.028, 0.072], [0.058, 0.05, 0.135], shoe);
-    blob(ft, [0, -0.066, 0.075], [0.06, 0.013, 0.138], sole);
-    M["kneeJ" + S] = sph(0.058, tights); M["hipJ" + S] = sph(0.074, tights); M["elJ" + S] = sph(0.047); M["shJ" + S] = sph(0.066); M["ankJ" + S] = sph(0.04, tights); M["wrJ" + S] = sph(0.036, tights);
-  }
   const props = new T.Group(); scene.add(props);
-  const metal = toon(0x7d8a93), plate = toon(0x2d3338), pad = toon(0x3b3431);
-  three = { T, scene, cam, M, MUS, body, props, hot, metal, plate, pad, renderer: null, canvas: null };
+  const std = (color, r, m) => new T.MeshStandardMaterial({ color, roughness: r, metalness: m || 0 });
+  const metal = std(0x9aa5ad, 0.32, 0.55), plate = std(0x2a2f34, 0.55, 0.1), pad = std(0x3b3431, 0.75);
+  three = { T, scene, cam, props, metal, plate, pad, renderer: null, canvas: null, hero: null };
+  three.ready = loadHero();
   return three;
 }
 const UP = [0, 1, 0];
@@ -1142,7 +1059,7 @@ function buildProps(ex) {
     if (p === "dbR") out.dbR = dumb(true);
     if (p === "kb2") { const kb = () => { const g = new T.Group(); const b = mk(new T.SphereGeometry(0.075, 20, 14), plate); b.position.y = -0.1; g.add(b); const h = mk(new T.TorusGeometry(0.045, 0.011, 8, 18), metal); h.position.y = -0.03; g.add(h); return put(g); }; out.kbL = kb(); out.kbR = kb(); }
     if (p === "plateHand") { out.pH = mk(new T.CylinderGeometry(0.15, 0.15, 0.035, 26), plate); out.pH.rotation.x = Math.PI / 2; put(out.pH); }
-    if (p === "band") { const bm = new T.MeshToonMaterial({ color: 0xff6d1a }); out.bandL = rod(0.008, bm); out.bandR = rod(0.008, bm); }
+    if (p === "band") { const bm = new T.MeshStandardMaterial({ color: 0xff6d1a, roughness: 0.6 }); out.bandL = rod(0.008, bm); out.bandR = rod(0.008, bm); }
     if (p === "cable2") { for (const x of [-0.95, 0.95]) { const post = mk(new T.BoxGeometry(0.12, 2.1, 0.12), metal); post.position.set(x, 1.05, 0); put(post); } out.w2L = rod(0.005, metal); out.w2R = rod(0.005, metal); }
     if (p === "padUA") { out.padUA = put(mk(new T.BoxGeometry(0.44, 0.06, 0.26), pad)); out.padUAPost = rod(0.03, metal); }
     if (p === "padChest") { out.padC = put(mk(new T.BoxGeometry(0.34, 0.06, 0.75), pad)); out.padCPost = rod(0.035, metal); }
@@ -1186,34 +1103,210 @@ function orient(g, o, yd, zr) {
   const x = new T.Vector3().crossVectors(y, z), m = three.m4 || (three.m4 = new T.Matrix4());
   g.position.set(...o); g.quaternion.setFromRotationMatrix(m.makeBasis(x, y, z));
 }
+// ---------- realistic trainer: a rigged human (CC0 model by Quaternius) driven by the same joint points ----------
+function tuneRenderer(rd) { const T = window.THREE; rd.outputEncoding = T.sRGBEncoding; rd.toneMapping = T.ACESFilmicToneMapping; rd.toneMappingExposure = 1.05; }
+const GRIP = { curl: "sup", curl_barra: "sup", curl_21: "sup", curl_z: "sup", drag_curl: "sup", curl_polea: "sup", curl_inclinado: "sup", curl_concentracion: "sup", spider_barra: "sup", spider_m: "sup", scott_barra: "sup", scott_m: "sup", curl_maquina: "sup", curl_polea_1: "sup", curl_polea_espalda: "sup", curl_polea_alta: "sup", curl_trx: "sup", curl_kb: "sup", zottman: "sup", triceps_polea_supino: "sup", curl_invertido: "pro", curl_invertido_m: "pro", curl_invertido_polea: "pro" };
+const HOLD = /\b(bar|barShort|barBack|barHip|db1|db2|dbR|kb2|cable|cable2|handles|pullbar|parallels|plateHand|band|bike)\b/;
+function loadHero() {
+  return new Promise(res => {
+    const T = three.T; if (!T.GLTFLoader) { res(false); return; }
+    const ld = new T.GLTFLoader(), base = "m/";
+    ld.load(base + "hero.json", g => {
+      const root = g.scene; three.scene.add(root);
+      let body = null;
+      root.traverse(o => { if (o.isMesh) { o.castShadow = true; o.frustumCulled = false; if (/Hair/.test(o.material.name)) o.material.color.setHex(0x3a2c22); if (o.isSkinnedMesh && /Superhero/.test(o.material.name)) body = o; } });
+      if (!body) { res(false); return; }
+      const B = {}; for (const b of body.skeleton.bones) B[b.name] = b;
+      root.updateMatrixWorld(true);
+      const rest = {}, order = [];
+      (function walk(b) { order.push(b); for (const c of b.children) if (c.isBone) walk(c); })(B.root);
+      for (const b of order) rest[b.name] = { q: b.getWorldQuaternion(new T.Quaternion()), p: b.getWorldPosition(new T.Vector3()), lq: b.quaternion.clone() };
+      for (const b of order) if (b.parent && b.parent.isBone) { const r = rest[b.name], pr = rest[b.parent.name]; r.off = r.p.clone().sub(pr.p).applyQuaternion(pr.q.clone().invert()); }
+      const H = three.hero = { root, body, B, rest, order, K: {}, Wq: {}, Wp: {}, q: new T.Quaternion(), m: new T.Matrix4(), headRest: B.Head.matrixWorld.clone(), hl: null };
+      // rest frames: (bone direction, reference) in the T-pose, so a target frame turns straight into a world rotation
+      const P = n => rest[n].p, dirTo = (a, b) => unit(sub(P(b).toArray(), P(a).toArray())), Z = [0, 0, 1], UPV = [0, 1, 0], X = [1, 0, 0], DN = [0, -1, 0];
+      const setK = (key, bone, d0, r0) => { H.K[key] = frameQ(d0, r0).invert().multiply(rest[bone].q.clone()); };
+      for (const n of ["pelvis", "spine_01", "spine_02", "spine_03", "neck_01", "Head"]) setK(n, n, UPV, Z);
+      for (const s of ["l", "r"]) {
+        setK("upperarm_" + s, "upperarm_" + s, dirTo("upperarm_" + s, "lowerarm_" + s), Z);
+        setK("lowerarm_" + s, "lowerarm_" + s, dirTo("lowerarm_" + s, "hand_" + s), Z);
+        setK("lowerarmP_" + s, "lowerarm_" + s, dirTo("lowerarm_" + s, "hand_" + s), DN);
+        setK("hand_" + s, "hand_" + s, dirTo("hand_" + s, "middle_01_" + s), DN);
+        setK("thigh_" + s, "thigh_" + s, dirTo("thigh_" + s, "calf_" + s), Z);
+        setK("calf_" + s, "calf_" + s, dirTo("calf_" + s, "foot_" + s), Z);
+        setK("foot_" + s, "foot_" + s, dirTo("foot_" + s, "ball_" + s), X);
+      }
+      // fingers curl towards the palm around the world z axis of the T-pose
+      H.curl = {};
+      for (const s of ["l", "r"]) for (const f of ["index", "middle", "ring", "pinky", "thumb"]) for (const j of ["01", "02", "03"]) {
+        const n = `${f}_${j}_${s}`; if (!B[n]) continue;
+        const ax = new T.Vector3(0, 0, s === "l" ? -1 : 1).applyQuaternion(rest[n].q.clone().invert()).normalize();
+        H.curl[n] = { ax, k: f === "thumb" ? [0.25, 0.35, 0.35][+j - 1] : [1.25, 1.55, 0.95][+j - 1] };
+      }
+      const hb = rest.thigh_l.p.clone().add(rest.thigh_r.p).multiplyScalar(0.5);
+      H.pelvisOff = rest.pelvis.p.clone().sub(hb).toArray();
+      setupLooks(H);
+      ld.load(base + "hair.json", h => {
+        h.scene.updateMatrixWorld(true);
+        const ms = []; h.scene.traverse(o => { if (o.isMesh) ms.push(o); });
+        const inv = H.headRest.clone().invert();
+        for (const m of ms) { const M = inv.clone().multiply(m.matrixWorld); m.parent.remove(m); M.decompose(m.position, m.quaternion, m.scale); m.material.alphaTest = 0.45; m.material.side = T.DoubleSide; m.material.color.setHex(0x3a2c22); m.castShadow = true; B.Head.add(m); }
+        res(true);
+      }, undefined, () => res(true));
+    }, undefined, () => res(false));
+  });
+}
+function frameQ(d, r) {
+  const T = three.T, y = new T.Vector3(...d).normalize(), z = new T.Vector3(...r);
+  z.addScaledVector(y, -z.dot(y));
+  if (z.lengthSq() < 1e-6) { z.set(0, 0, 1).addScaledVector(y, -y.z); if (z.lengthSq() < 1e-6) z.set(0, 1, 0).addScaledVector(y, -y.y); }
+  z.normalize();
+  const x = new T.Vector3().crossVectors(y, z);
+  return new T.Quaternion().setFromRotationMatrix(new T.Matrix4().makeBasis(x, y, z));
+}
+// clothes and muscle zones painted straight on the skin, so the worked muscles light up in orange
+function setupLooks(H) {
+  const T = three.T, body = H.body, g = body.geometry, n = g.attributes.position.count;
+  const ss = (a, b, x) => { const t = Math.min(1, Math.max(0, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
+  const band = (x, a, b, e = 0.02) => ss(a - e, a + e, x) * (1 - ss(b - e, b + e, x));
+  const v = new T.Vector3(), mus = {}, G = ["pec", "abs", "obl", "lat", "mid", "trap", "low", "glute", "delt", "rdelt", "bi", "tri", "fore", "quad", "ham", "calf"];
+  for (const k of G) mus[k] = new Float32Array(n);
+  const base = new Float32Array(n * 4), lin = h => new T.Color(h).convertSRGBToLinear();
+  const shorts = lin(0x23272e), shoe = lin(0x3a4048), sole = lin(0xeeeeee);
+  body.updateMatrixWorld(true);
+  for (let i = 0; i < n; i++) {
+    v.fromBufferAttribute(g.attributes.position, i); body.boneTransform(i, v); v.applyMatrix4(body.matrixWorld);
+    const x = Math.abs(v.x), y = v.y, z = v.z, arm = x > 0.2 && Math.abs(y - 1.455) < 0.1, front = z > -0.02;
+    const W = {
+      pec: band(y, 1.29, 1.46) * ss(-0.01, 0.03, z) * (1 - ss(0.17, 0.2, x)),
+      abs: band(y, 0.99, 1.28) * ss(0.0, 0.04, z) * (1 - ss(0.075, 0.095, x)),
+      obl: band(y, 0.99, 1.27) * band(x, 0.09, 0.17) * ss(-0.06, -0.03, z),
+      lat: band(y, 1.12, 1.42) * band(x, 0.06, 0.19) * (1 - ss(-0.04, 0.0, z)) * (arm ? 0 : 1),
+      mid: band(y, 1.3, 1.47) * (1 - ss(0.09, 0.11, x)) * (1 - ss(-0.06, -0.03, z)),
+      trap: band(y, 1.44, 1.56, 0.015) * (1 - ss(0.17, 0.2, x)) * (1 - ss(0.0, 0.03, z)),
+      low: band(y, 0.98, 1.13) * (1 - ss(0.08, 0.1, x)) * (1 - ss(-0.05, -0.02, z)),
+      glute: band(y, 0.79, 0.99) * (1 - ss(0.17, 0.2, x)) * (1 - ss(-0.07, -0.04, z)),
+      delt: band(x, 0.165, 0.3) * ss(1.39, 1.43, y) * ss(-0.08, -0.05, z),
+      rdelt: band(x, 0.165, 0.3) * ss(1.39, 1.43, y) * (1 - ss(-0.08, -0.05, z)),
+      bi: (arm ? 1 : 0) * band(x, 0.29, 0.45) * ss(-0.075, -0.06, z),
+      tri: (arm ? 1 : 0) * band(x, 0.29, 0.45) * (1 - ss(-0.075, -0.06, z)),
+      fore: (arm ? 1 : 0) * band(x, 0.47, 0.68),
+      quad: band(y, 0.57, 0.93) * ss(-0.045, -0.025, z) * (1 - ss(0.2, 0.24, x)),
+      ham: band(y, 0.57, 0.93) * (1 - ss(-0.045, -0.025, z)) * (1 - ss(0.2, 0.24, x)),
+      calf: band(y, 0.15, 0.5) * (1 - ss(-0.06, -0.04, z))
+    };
+    for (const k of G) mus[k][i] = W[k];
+    // outfit: bare chest, shorts to mid-thigh, trainers
+    const st = ss(0.68, 0.7, y) * (1 - ss(0.975, 0.995, y));
+    const so = 1 - ss(0.12, 0.14, y), sl = 1 - ss(0.026, 0.036, y);
+    let c = null, a = 0;
+    if (st > a) { c = shorts; a = st; } if (so > a) { c = sl > 0.5 ? sole : shoe; a = so; }
+    if (c) { base[i * 4] = c.r; base[i * 4 + 1] = c.g; base[i * 4 + 2] = c.b; base[i * 4 + 3] = a; }
+  }
+  H.mus = mus; H.base = base;
+  g.setAttribute("tint", new T.BufferAttribute(base.slice(), 4));
+  const mat = body.material;
+  mat.onBeforeCompile = sh => {
+    sh.vertexShader = "attribute vec4 tint;\nvarying vec4 vTint;\n" + sh.vertexShader.replace("#include <begin_vertex>", "#include <begin_vertex>\n vTint = tint;");
+    sh.fragmentShader = "varying vec4 vTint;\n" + sh.fragmentShader.replace("#include <map_fragment>", "#include <map_fragment>\n diffuseColor.rgb = mix(diffuseColor.rgb, vTint.rgb, vTint.a);").replace("#include <roughnessmap_fragment>", "#include <roughnessmap_fragment>\n roughnessFactor = mix(roughnessFactor, 0.78, vTint.a);");
+  };
+  mat.needsUpdate = true;
+}
+function paintMuscles(H, ex) {
+  if (H.hl === ex.id) return; H.hl = ex.id;
+  const T = three.T, on = [...new Set((ex.m || []).flatMap(n => MUSMAP[n] || []))].filter(k => H.mus[k]), at = H.body.geometry.attributes.tint, out = at.array, base = H.base;
+  const hot = new T.Color(0xe0763c).convertSRGBToLinear(), n = out.length / 4;
+  for (let i = 0; i < n; i++) {
+    let w = 0; for (const k of on) w = Math.max(w, H.mus[k][i]);
+    const a = base[i * 4 + 3], k = w * 0.5;
+    for (let j = 0; j < 3; j++) out[i * 4 + j] = (a > 0 ? base[i * 4 + j] : hot.toArray()[j]) * (1 - k) + hot.toArray()[j] * k;
+    out[i * 4 + 3] = Math.max(a, k);
+  }
+  at.needsUpdate = true;
+}
+// limb aim: the bend decides the hinge once the joint is a little bent; a straight limb falls back to the body's own front
+function limbRef(a, bend, td, tf) {
+  const at = a[0] * td[0] + a[1] * td[1] + a[2] * td[2], af = a[0] * tf[0] + a[1] * tf[1] + a[2] * tf[2];
+  const fb = unit(plus(plus(plus([0, 0, 0], tf, -at), td, af), perp(tf, a), 1.25)), pa = perp(bend, a);
+  // a joint bent the "wrong" way (past straight) keeps the straight-limb twist instead of flipping round
+  const al = pa[0] * fb[0] + pa[1] * fb[1] + pa[2] * fb[2], side = plus(pa, fb, -al), K = 8;
+  return plus(plus([0, 0, 0], fb, 1 + K * Math.max(al, 0)), side, K);
+}
+// child bone of a hinge (forearm, shin): the parent's frame swung onto the new direction, plus an optional twist about it
+function hingeQ(H, parent, nm, a, b) {
+  const T = three.T, sw = new T.Quaternion().setFromUnitVectors(new T.Vector3(...a), new T.Vector3(...b));
+  return sw.multiply(H.Wq[parent].clone()).multiply(H.rest[nm].lq);
+}
+function twistTo(qH, qT, b, w, lim) {
+  const T = three.T, d = qT.clone().multiply(qH.clone().invert()), p = d.x * b[0] + d.y * b[1] + d.z * b[2];
+  let ang = 2 * Math.atan2(p, d.w); ang = Math.atan2(Math.sin(ang), Math.cos(ang));
+  // a target close to half a turn away is ambiguous: fade it out so the forearm never spins over
+  const A = Math.abs(ang), f = A < 1.6 ? 1 : A > 2.7 ? 0 : 1 - (A - 1.6) / 1.1; ang = Math.sign(ang) * Math.min(A, lim) * w * f * f * (3 - 2 * f);
+  return new T.Quaternion().setFromAxisAngle(new T.Vector3(...b), ang).multiply(qH);
+}
+function driveHero(ex, pts, td, tf) {
+  const H = three.hero; if (!H) return;
+  const T = three.T, { B, rest, K, Wq, Wp } = H;
+  paintMuscles(H, ex);
+  const tq = frameQ(td, tf), R = tq.clone().multiply(frameQ([0, 1, 0], [0, 0, 1]).invert());
+  const look = Math.max(0, -tf[1]) * 0.6, hdir = unit([td[0], td[1] + look, td[2]]), ndir = unit(plus(td, hdir, 1));
+  const grip = GRIP[ex.id] || (/\b(bar|barShort|barBack|barHip|pullbar)\b/.test(ex.a.prop || "") ? "pro" : null);
+  const flat = ex.a.anchor === "handL" && !ex.a.hang && !/parallels/.test(ex.a.prop || "");
+  const props = ex.a.prop || "", hold = HOLD.test(props);
+  const holds = { l: hold && !(/\bdbR\b/.test(props) && !/\bdb2\b/.test(props)) && !(ex.a.hand === "R" && !/\b(db2|bar)/.test(props)), r: hold };
+  const tgt = {};
+  const aimArm = s => {
+    const S = s === "l" ? "L" : "R", sh = Wp["upperarm_" + s].toArray(), a = unit(sub(pts["el" + S], sh)), b = unit(sub(pts["wr" + S], pts["el" + S]));
+    return { a, b };
+  };
+  for (const bone of H.order) {
+    const nm = bone.name, P = bone.parent, isRoot = !P || !P.isBone;
+    let q;
+    if (isRoot) { Wq[nm] = rest[nm].q.clone(); Wp[nm] = rest[nm].p.clone(); continue; }
+    // position from the parent (pelvis is placed on the hips of the joint points)
+    const pq = Wq[P.name], pp = Wp[P.name];
+    if (nm === "pelvis") Wp[nm] = new T.Vector3(...pts.pelvis).add(new T.Vector3(...H.pelvisOff).applyQuaternion(R));
+    else Wp[nm] = (Wp[nm] || new T.Vector3()).copy(rest[nm].off).applyQuaternion(pq).add(pp);
+    const s = nm.slice(-1), S = s === "l" ? "L" : "R";
+    if (nm === "pelvis" || nm === "spine_01" || nm === "spine_02") q = tq.clone().multiply(K[nm]);
+    else if (/^clavicle_/.test(nm)) {
+      const a = unit(sub(pts["el" + S], pts["sh" + S])), up = Math.min(1, Math.max(0, (a[0] * td[0] + a[1] * td[1] + a[2] * td[2] - 0.25) / 0.75));
+      q = H.q.setFromAxisAngle(new T.Vector3(...tf), (s === "l" ? 1 : -1) * up * 0.22).clone().multiply(pq.clone().multiply(rest[nm].lq));
+    }
+    else if (nm === "spine_03") q = tq.clone().multiply(H.q.setFromAxisAngle(new T.Vector3(1, 0, 0), -0.025 * Math.sin(performance.now() / 650))).multiply(K[nm]);
+    else if (nm === "neck_01") q = frameQ(ndir, [0, -ndir[2], ndir[1]]).multiply(K[nm]);
+    else if (nm === "Head") q = frameQ(hdir, [0, -hdir[2], hdir[1]]).multiply(K[nm]);
+    else if (/^upperarm_/.test(nm)) {
+      const { a, b } = aimArm(s); tgt[s] = { a, b };
+      q = frameQ(a, limbRef(a, b, td, tf)).multiply(K[nm]);
+    } else if (/^lowerarm_/.test(nm)) {
+      const a = tgt[s].a, b = unit(sub(pts["wr" + S], Wp[nm].toArray()));
+      const ua = unit(sub(Wp[nm].toArray(), Wp["upperarm_" + s].toArray()));
+      q = hingeQ(H, "upperarm_" + s, nm, ua, b);
+      if (grip) { const c = [0, b[2], -b[1]], m = Math.hypot(...c), w = Math.min(1, Math.max(0, (m - 0.1) / 0.3)); if (w > 0) q = twistTo(q, frameQ(b, unit(c).map(x => x * (grip === "sup" ? -1 : 1))).multiply(K["lowerarmP_" + s]), b, w, 1.9); }
+    } else if (/^hand_/.test(nm) && flat) q = frameQ([0, 0, 1], [0, -1, 0]).multiply(K[nm]);
+    else if (/^thigh_/.test(nm)) {
+      const u = unit(sub(pts["knee" + S], Wp[nm].toArray())), w = unit(sub(pts["ankle" + S], pts["knee" + S]));
+      q = frameQ(u, limbRef(u, [-w[0], -w[1], -w[2]], td, tf)).multiply(K[nm]);
+    } else if (/^calf_/.test(nm)) {
+      const u = unit(sub(Wp[nm].toArray(), Wp["thigh_" + s].toArray())), w = unit(sub(pts["ankle" + S], Wp[nm].toArray()));
+      q = hingeQ(H, "thigh_" + s, nm, u, w);
+    } else if (/^foot_/.test(nm)) {
+      const fd = pts["fd" + S], nr = [0, -fd[2], fd[1]];
+      q = frameQ(unit(plus(plus([0, 0, 0], fd, 0.143), nr, 0.071)), [1, 0, 0]).multiply(K[nm]);
+    } else if (H.curl[nm]) {
+      const c = H.curl[nm], amt = flat ? 0.08 : holds[s] ? 1 : 0.28;
+      bone.quaternion.copy(rest[nm].lq).multiply(H.q.setFromAxisAngle(c.ax, c.k * amt));
+      Wq[nm] = pq.clone().multiply(bone.quaternion); continue;
+    } else { bone.quaternion.copy(rest[nm].lq); Wq[nm] = pq.clone().multiply(bone.quaternion); continue; }
+    Wq[nm] = q;
+    bone.quaternion.copy(pq.clone().invert().multiply(q));
+    if (nm === "pelvis") { P.updateMatrixWorld(true); bone.position.copy(P.worldToLocal(Wp[nm].clone())); }
+  }
+}
 function pose(ex, pts) {
-  const { M, hot } = three;
-  if (three.hiFor !== ex.id) {
-    three.hiFor = ex.id;
-    const on = new Set((ex.m || []).flatMap(n => MUSMAP[n] || []));
-    // worked muscles are painted, not puffed up: same shape, no outline of their own, so they read as colour on the suit
-    for (const k in three.MUS) for (const m of three.MUS[k]) { const h = on.has(k); m.material = h ? hot : m.userData.base; for (const c of m.children) c.visible = !h; const p0 = m.userData.p0, sk = m.userData.sink; m.position.set(p0[0] + (h ? sk[0] : 0), p0[1], p0[2] + (h ? sk[2] : 0)); }
-  }
   const td = unit(sub(pts.neck, pts.pelvis)), tf = [0, -td[2], td[1]];
-  orient(M.torso, pts.pelvis, td, tf);
-  const look = Math.max(0, -tf[1]) * 0.6, hdir = unit([td[0], td[1] + look, td[2]]);   // face down: lift the head and look ahead
-  orient(M.head, pts.head, hdir, [0, -hdir[2], hdir[1]]);
-  placeSeg(M.neck, pts.neck, plus(pts.neck, td, 0.1));
-  for (const S of ["L", "R"]) {
-    const u = unit(sub(pts["knee" + S], pts["hip" + S])), v = unit(sub(pts["ankle" + S], pts["knee" + S]));
-    orient(M["thigh" + S], pts["hip" + S], u, plus(swingFront(u), perp([-v[0], -v[1], -v[2]], u), 3));
-    orient(M["shin" + S], pts["knee" + S], v, plus(swingFront(v), perp(u, v), 3));
-    const a = unit(sub(pts["el" + S], pts["sh" + S])), b = unit(sub(pts["wr" + S], pts["el" + S]));
-    const faFront = plus(swingFront(b), perp([-a[0], -a[1], -a[2]], b), 3);
-    orient(M["ua" + S], pts["sh" + S], a, plus(swingFront(a), perp(b, a), 3));
-    orient(M["fa" + S], pts["el" + S], b, faFront);
-    const flat = ex.a.anchor === "handL" && !ex.a.hang && !/parallels/.test(ex.a.prop || "");
-    M["hand" + S].visible = !flat; M["flat" + S].visible = flat;
-    if (flat) orient(M["flat" + S], pts["wr" + S], [0, 0, 1], [0, 1, 0]); else orient(M["hand" + S], pts["wr" + S], b, faFront);
-    const fd = pts["fd" + S];
-    orient(M["foot" + S], pts["ankle" + S], [0, fd[2], -fd[1]], fd);
-    for (const [j, q] of [["kneeJ", "knee"], ["hipJ", "hip"], ["elJ", "el"], ["shJ", "sh"], ["ankJ", "ankle"], ["wrJ", "wr"]]) M[j + S].position.set(...pts[q + S]);
-  }
+  driveHero(ex, pts, td, tf);
   const mid = (a, b) => [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2, (a[2] + b[2]) / 2], T = three.T, V = (x, y, z) => new T.Vector3(x, y, z);
   const hm = mid(pts.handL, pts.handR);
   if (PR.bar) { if (/barHip/.test(ex.a.prop)) PR.bar.position.set(pts.pelvis[0], pts.pelvis[1] + 0.17, pts.pelvis[2] + 0.02); else PR.bar.position.set(0, hm[1], hm[2]); }
@@ -1243,11 +1336,11 @@ function pose(ex, pts) {
 }
 // ---------- viewer ----------
 let cur = null, playing = true, slow = false, az = 58, auto = false, tStart = 0, raf = 0, frame = null;
-function ease(x) { return (1 - Math.cos(Math.PI * x)) / 2; }
+function ease(x) { x = Math.min(1, Math.max(0, x)); return x * x * x * (x * (6 * x - 15) + 10); }
 function phase(ex, t) {
-  const d = (ex.a.dur || 1.8) * (slow ? 2.2 : 1), cyc = d * 2 + 0.5, u = (t % cyc);
+  const d = (ex.a.dur || 1.8) * (slow ? 2.2 : 1), cyc = d * 2 + 0.7, u = (t % cyc);
   if (ex.a.cont) { const v = t % (2 * d); return v < d ? ease(v / d) : 1 - ease((v - d) / d); }
-  if (u < 0.25) return 0; if (u < 0.25 + d) return ease((u - 0.25) / d); if (u < 0.5 + d) return 1; return 1 - ease((u - 0.5 - d) / d);
+  if (u < 0.35) return 0; if (u < 0.35 + d) return ease((u - 0.35) / d); if (u < 0.7 + d) return 1; return 1 - ease((u - 0.7 - d) / d);
 }
 // two-bone reach: elbow or knee placed so the hand or foot lands on the target, bending towards the pole
 function reach(root, tgt, l1, l2, bend, fb, soft) {
@@ -1272,7 +1365,7 @@ function bodyAt(ex, fr, u) {
     const [m, e] = reach(pts[root], [a[0] + (b[0] - a[0]) * u, a[1] + (b[1] - a[1]) * u, a[2] + (b[2] - a[2]) * u], l1, l2, bd, arm ? [0, 0, -1] : [0, 0.3, 1], arm);
     const S = end.slice(-1), de = sub(e, pts[end]);
     pts[mid] = m; pts[end] = e;
-    if (arm) pts["hand" + S] = plus(e, unit(sub(e, m)), 0.05);
+    if (arm) pts["hand" + S] = plus(e, unit(sub(e, m)), L.hand);
     else { pts["toe" + S] = plus(pts["toe" + S], de, 1); pts["heel" + S] = plus(pts["heel" + S], de, 1); }
   }
   return pts;
@@ -1299,7 +1392,7 @@ function setCam(W, H, fr = frame, a = az) {
 function ensureRenderer() {
   if (three.renderer) return true;
   try {
-    const rd = new three.T.WebGLRenderer({ antialias: true, alpha: true }); rd.setPixelRatio(Math.min(devicePixelRatio || 1, 2)); rd.shadowMap.enabled = true; rd.shadowMap.type = three.T.PCFSoftShadowMap;
+    const rd = new three.T.WebGLRenderer({ antialias: true, alpha: true }); rd.setPixelRatio(Math.min(devicePixelRatio || 1, 2)); rd.shadowMap.enabled = true; rd.shadowMap.type = three.T.PCFSoftShadowMap; tuneRenderer(rd);
     three.renderer = rd; three.canvas = rd.domElement; $("stage").prepend(rd.domElement); bindDrag(rd.domElement); return true;
   } catch (e) { return false; }
 }
@@ -1326,6 +1419,7 @@ function openViewer(id, rxTxt) {
   const dlg = $("viewer"); if (!dlg.open) dlg.showModal();
   const fail = $("stage").querySelector(".fail"); if (fail) fail.remove();
   if (!initThree() || !ensureRenderer()) { $("stage").insertAdjacentHTML("beforeend", `<div class="fail">No se ha podido cargar el muñeco 3D en este navegador. Sigue los pasos de la derecha.</div>`); return; }
+  if (!three.hero) { $("stage").insertAdjacentHTML("beforeend", `<div class="fail">Cargando…</div>`); three.ready.then(ok => { if (cur === ex && $("viewer").open) openViewer(id, rxTxt); else if (!ok) {} }); return; }
   PR = buildProps(ex); frame = frameFor(ex); tStart = 0; az = /bar|bench/.test(ex.a.prop || "") ? 28 : 58;
   cancelAnimationFrame(raf); loop.last = 0; raf = requestAnimationFrame(loop);
 }
@@ -1345,10 +1439,10 @@ function bindDrag(el) {
 }
 // ---------- thumbnails (rendered once with the same mannequin) ----------
 function makeThumbs() {
-  if (!initThree()) return;
+  if (!initThree() || !three.hero) return;
   let rd;
   try { rd = new three.T.WebGLRenderer({ antialias: true, alpha: true, preserveDrawingBuffer: true }); } catch (e) { return; }
-  thumbsBusy = true; rd.setPixelRatio(1); rd.setSize(240, 180, false); rd.shadowMap.enabled = true; rd.shadowMap.type = three.T.PCFSoftShadowMap;
+  thumbsBusy = true; rd.setPixelRatio(1); rd.setSize(240, 180, false); rd.shadowMap.enabled = true; rd.shadowMap.type = three.T.PCFSoftShadowMap; tuneRenderer(rd);
   let i = 0;
   const step = () => {
     if (i >= EX.length) { thumbsBusy = false; rd.dispose(); rd.forceContextLoss && rd.forceContextLoss(); return; }
@@ -1390,9 +1484,10 @@ function heroLoop(now) {
 }
 function startHero() {
   if (!HERO.length || !initThree()) return;
+  if (!three.hero) { three.ready.then(ok => { if (ok) startHero(); }); return; }
   let rd;
   try { rd = new three.T.WebGLRenderer({ antialias: true, alpha: true }); } catch (e) { return; }
-  rd.setPixelRatio(Math.min(devicePixelRatio || 1, 2)); rd.shadowMap.enabled = true; rd.shadowMap.type = three.T.PCFSoftShadowMap;
+  rd.setPixelRatio(Math.min(devicePixelRatio || 1, 2)); rd.shadowMap.enabled = true; rd.shadowMap.type = three.T.PCFSoftShadowMap; tuneRenderer(rd);
   rd.domElement.setAttribute("aria-hidden", "true");
   $("hstage").prepend(rd.domElement);
   hero = { rd, i: 0, t: 0, clock: 0, last: 0, vis: true, still: matchMedia("(prefers-reduced-motion: reduce)").matches };
