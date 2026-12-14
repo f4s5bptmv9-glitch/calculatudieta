@@ -909,7 +909,7 @@ const GICON = { pierna: "M9 3v7l-2 11h3l2-8 2 8h3l-2-11V3", gluteo: "M5 8c0 7 3 
 function renderLib() {
   $("filters").innerHTML = [["todos", "Todos"], ...Object.entries(GROUPS)].map(([k, l]) => `<button type="button" data-f="${k}" aria-pressed="${filt === k}">${l}</button>`).join("");
   const list = EX.filter(e => filt === "todos" || e.g === filt);
-  $("lib").innerHTML = list.map((e, i) => `<button class="lc" type="button" data-see="${e.id}" style="--i:${Math.min(i, 30)}"><img class="lt" src="img/${e.id}.webp?v=4" alt="" width="60" height="60" loading="lazy" decoding="async"><span><b>${esc(e.n)}</b><small>${GROUPS[e.g]} · ${EQ[e.eq]} · ${["", "Principiante", "Intermedio", "Avanzado"][e.lv]}</small></span><span class="arr" aria-hidden="true">›</span></button>`).join("");
+  $("lib").innerHTML = list.map((e, i) => `<button class="lc" type="button" data-see="${e.id}" style="--i:${Math.min(i, 30)}"><img class="lt" src="img/${e.id}.webp?v=6" alt="" width="60" height="60" loading="lazy" decoding="async"><span><b>${esc(e.n)}</b><small>${GROUPS[e.g]} · ${EQ[e.eq]} · ${["", "Principiante", "Intermedio", "Avanzado"][e.lv]}</small></span><span class="arr" aria-hidden="true">›</span></button>`).join("");
 }
 function fillThumbs() { for (const el of document.querySelectorAll("img[data-thumb]")) { const t = thumbs[el.dataset.thumb]; if (t && el.getAttribute("src") !== t) el.src = t; } }
 function renderAll() { renderPlan(); renderLog(); renderLib(); fillThumbs(); }
@@ -980,7 +980,7 @@ function openSwap(key) {
   const custom = R.opts.mode === "custom", [i, j] = key.split(".").map(Number), P = plan(), d = P[i], it = d && d.items[j]; if (!it) return;
   swapAt = { i, j, custom, cur: it.id, orig: it.orig || it.id };
   const { same, more } = swapOptions(it, new Set(d.items.map(x => x.id)), custom);
-  const row = e => `<div class="swr"><button class="lc" type="button" data-pick="${e.id}"><img class="lt" src="img/${e.id}.webp?v=4" alt="" width="60" height="60" loading="lazy" decoding="async"><span><b>${esc(e.n)}</b><small>${EQ[e.eq]} · ${["", "Principiante", "Intermedio", "Avanzado"][e.lv]}</small></span><span class="arr" aria-hidden="true">›</span></button><button type="button" data-see="${e.id}" aria-label="Ver ${esc(e.n)} en 3D">Ver</button></div>`;
+  const row = e => `<div class="swr"><button class="lc" type="button" data-pick="${e.id}"><img class="lt" src="img/${e.id}.webp?v=6" alt="" width="60" height="60" loading="lazy" decoding="async"><span><b>${esc(e.n)}</b><small>${EQ[e.eq]} · ${["", "Principiante", "Intermedio", "Avanzado"][e.lv]}</small></span><span class="arr" aria-hidden="true">›</span></button><button type="button" data-see="${e.id}" aria-label="Ver ${esc(e.n)} en 3D">Ver</button></div>`;
   $("swTitle").textContent = "Cambiar " + byId[it.id].n.charAt(0).toLowerCase() + byId[it.id].n.slice(1);
   $("swList").innerHTML = (it.orig ? `<button type="button" class="swback" data-pick="${it.orig}">Volver al que te propuse: ${esc(byId[it.orig].n)}</button>` : "")
     + `<p class="note" style="margin:0">Elige otro ejercicio para el ${DAYN[weekdays()[i]].toLowerCase()}. ${custom ? "" : "Solo salen los que puedes hacer con tu material; primero, los de tu nivel."}</p>`
@@ -1088,11 +1088,11 @@ function initThree() {
   Object.assign(sun.shadow.camera, { left: -2.5, right: 2.5, top: 3, bottom: -2.5 }); scene.add(sun);
   const floor = new T.Mesh(new T.CircleGeometry(4, 48), new T.ShadowMaterial({ opacity: 0.2 }));
   floor.rotation.x = -Math.PI / 2; floor.receiveShadow = true; scene.add(floor);
-  const mat = new T.Mesh(new T.CircleGeometry(1.15, 48), new T.MeshStandardMaterial({ color: 0xea580c, transparent: true, opacity: 0.1, roughness: 1 }));
+  const mat = new T.Mesh(new T.CircleGeometry(1.15, 48), new T.MeshStandardMaterial({ color: 0x8a9096, transparent: true, opacity: 0.08, roughness: 1 }));
   mat.rotation.x = -Math.PI / 2; mat.position.y = 0.001; scene.add(mat);
   const props = new T.Group(); scene.add(props);
   const std = (color, r, m) => new T.MeshStandardMaterial({ color, roughness: r, metalness: m || 0 });
-  const metal = std(0x9aa5ad, 0.32, 0.55), plate = std(0x2a2f34, 0.55, 0.1), pad = std(0x3b3431, 0.75);
+  const metal = std(0xa7adb3, 0.35, 0.5), plate = std(0x26282b, 0.5, 0.1), pad = std(0x2e3033, 0.7);
   three = { T, scene, cam, props, metal, plate, pad, renderer: null, canvas: null, hero: null };
   three.ready = loadHero();
   return three;
@@ -1175,7 +1175,7 @@ function loadHero() {
   return new Promise(res => {
     const T = three.T; if (!T.GLTFLoader) { res(false); return; }
     const ld = new T.GLTFLoader(), base = "m/";
-    ld.load(base + "hero.json", g => {
+    ld.load(base + "hero.json?v=2", g => {
       const root = g.scene; three.scene.add(root);
       let body = null;
       root.traverse(o => { if (o.isMesh) { o.castShadow = true; o.frustumCulled = false; if (/Hair/.test(o.material.name)) o.material.color.setHex(0x3a2c22); if (o.isSkinnedMesh && /Superhero/.test(o.material.name)) body = o; } });
@@ -1209,6 +1209,7 @@ function loadHero() {
       }
       const hb = rest.thigh_l.p.clone().add(rest.thigh_r.p).multiplyScalar(0.5);
       H.pelvisOff = rest.pelvis.p.clone().sub(hb).toArray();
+      H.skins = []; root.traverse(o => { if (o.isSkinnedMesh) H.skins.push(o); });
       setupLooks(H);
       ld.load(base + "hair.json", h => {
         h.scene.updateMatrixWorld(true);
@@ -1228,65 +1229,83 @@ function frameQ(d, r) {
   const x = new T.Vector3().crossVectors(y, z);
   return new T.Quaternion().setFromRotationMatrix(new T.Matrix4().makeBasis(x, y, z));
 }
-// clothes and muscle zones painted straight on the skin, so the worked muscles light up in orange
+// anatomy-chart look: light grey skin that keeps the muscle relief, shorts and trainers painted on,
+// and the worked muscles drawn in red per pixel from the body's rest shape, so their edges stay sharp
+const MUSC = ["pec", "abs", "obl", "lat", "mid", "trap", "low", "glute", "delt", "rdelt", "bi", "tri", "fore", "quad", "ham", "calf"];
+const MUSGLSL = `
+float ell(vec3 p, vec3 c, vec3 r) { vec3 d = (p - c) / r; return 1.0 - smoothstep(0.86, 1.0, dot(d, d)); }
+float side(float z, float a, float b) { return smoothstep(a - 0.008, a + 0.008, z) * (1.0 - smoothstep(b - 0.008, b + 0.008, z)); }
+float musc(int k, vec3 p) {
+  vec3 q = vec3(abs(p.x), p.y, p.z);
+  if (k == 0) return ell(q, vec3(0.078, 1.375, 0.07), vec3(0.088, 0.072, 0.075)) * side(q.z, 0.015, 1.0);
+  if (k == 1) return ell(q, vec3(0.0, 1.13, 0.08), vec3(0.07, 0.165, 0.075)) * side(q.z, 0.03, 1.0);
+  if (k == 2) return ell(q, vec3(0.13, 1.1, 0.02), vec3(0.045, 0.12, 0.09)) * side(q.z, -0.05, 1.0) * (1.0 - ell(q, vec3(0.0, 1.13, 0.08), vec3(0.07, 0.165, 0.075)));
+  if (k == 3) return ell(q, vec3(0.12, 1.25, -0.1), vec3(0.075, 0.16, 0.09)) * side(q.z, -1.0, -0.035);
+  if (k == 4) return ell(q, vec3(0.055, 1.37, -0.15), vec3(0.07, 0.085, 0.07));
+  if (k == 5) return ell(q, vec3(0.06, 1.48, -0.1), vec3(0.12, 0.09, 0.08)) * side(q.z, -1.0, -0.035);
+  if (k == 6) return ell(q, vec3(0.035, 1.04, -0.1), vec3(0.045, 0.09, 0.07)) * side(q.z, -1.0, -0.05);
+  if (k == 7) return ell(q, vec3(0.085, 0.89, -0.09), vec3(0.095, 0.105, 0.08)) * side(q.z, -1.0, -0.02);
+  if (k == 8) return ell(q, vec3(0.215, 1.465, -0.07), vec3(0.09, 0.09, 0.115)) * side(q.z, -0.1, 1.0);
+  if (k == 9) return ell(q, vec3(0.215, 1.465, -0.07), vec3(0.09, 0.09, 0.115)) * side(q.z, -1.0, -0.075);
+  if (k == 10) return ell(q, vec3(0.345, 1.44, -0.015), vec3(0.09, 0.055, 0.045));
+  if (k == 11) return ell(q, vec3(0.335, 1.44, -0.13), vec3(0.105, 0.06, 0.05));
+  if (k == 12) return ell(q, vec3(0.57, 1.45, -0.07), vec3(0.115, 0.055, 0.065));
+  if (k == 13) return ell(q, vec3(0.112, 0.72, 0.03), vec3(0.078, 0.2, 0.065));
+  if (k == 14) return ell(q, vec3(0.112, 0.74, -0.09), vec3(0.072, 0.18, 0.06));
+  return ell(q, vec3(0.1, 0.33, -0.1), vec3(0.06, 0.13, 0.065));
+}`;
 function setupLooks(H) {
   const T = three.T, body = H.body, g = body.geometry, n = g.attributes.position.count;
   const ss = (a, b, x) => { const t = Math.min(1, Math.max(0, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
-  const band = (x, a, b, e = 0.02) => ss(a - e, a + e, x) * (1 - ss(b - e, b + e, x));
-  const v = new T.Vector3(), mus = {}, G = ["pec", "abs", "obl", "lat", "mid", "trap", "low", "glute", "delt", "rdelt", "bi", "tri", "fore", "quad", "ham", "calf"];
-  for (const k of G) mus[k] = new Float32Array(n);
-  const base = new Float32Array(n * 4), lin = h => new T.Color(h).convertSRGBToLinear();
-  const shorts = lin(0x23272e), shoe = lin(0x3a4048), sole = lin(0xeeeeee);
+  const v = new T.Vector3(), base = new Float32Array(n * 4), bp = new Float32Array(n * 3), lin = h => new T.Color(h).convertSRGBToLinear();
+  const shorts = lin(0x202327), shoe = lin(0x2d3238), sole = lin(0xe8e8e8);
   body.updateMatrixWorld(true);
   for (let i = 0; i < n; i++) {
     v.fromBufferAttribute(g.attributes.position, i); body.boneTransform(i, v); v.applyMatrix4(body.matrixWorld);
-    const x = Math.abs(v.x), y = v.y, z = v.z, arm = x > 0.2 && Math.abs(y - 1.455) < 0.1, front = z > -0.02;
-    const W = {
-      pec: band(y, 1.29, 1.46) * ss(-0.01, 0.03, z) * (1 - ss(0.17, 0.2, x)),
-      abs: band(y, 0.99, 1.28) * ss(0.0, 0.04, z) * (1 - ss(0.075, 0.095, x)),
-      obl: band(y, 0.99, 1.27) * band(x, 0.09, 0.17) * ss(-0.06, -0.03, z),
-      lat: band(y, 1.12, 1.42) * band(x, 0.06, 0.19) * (1 - ss(-0.04, 0.0, z)) * (arm ? 0 : 1),
-      mid: band(y, 1.3, 1.47) * (1 - ss(0.09, 0.11, x)) * (1 - ss(-0.06, -0.03, z)),
-      trap: band(y, 1.44, 1.56, 0.015) * (1 - ss(0.17, 0.2, x)) * (1 - ss(0.0, 0.03, z)),
-      low: band(y, 0.98, 1.13) * (1 - ss(0.08, 0.1, x)) * (1 - ss(-0.05, -0.02, z)),
-      glute: band(y, 0.79, 0.99) * (1 - ss(0.17, 0.2, x)) * (1 - ss(-0.07, -0.04, z)),
-      delt: band(x, 0.165, 0.3) * ss(1.39, 1.43, y) * ss(-0.08, -0.05, z),
-      rdelt: band(x, 0.165, 0.3) * ss(1.39, 1.43, y) * (1 - ss(-0.08, -0.05, z)),
-      bi: (arm ? 1 : 0) * band(x, 0.29, 0.45) * ss(-0.075, -0.06, z),
-      tri: (arm ? 1 : 0) * band(x, 0.29, 0.45) * (1 - ss(-0.075, -0.06, z)),
-      fore: (arm ? 1 : 0) * band(x, 0.47, 0.68),
-      quad: band(y, 0.57, 0.93) * ss(-0.045, -0.025, z) * (1 - ss(0.2, 0.24, x)),
-      ham: band(y, 0.57, 0.93) * (1 - ss(-0.045, -0.025, z)) * (1 - ss(0.2, 0.24, x)),
-      calf: band(y, 0.15, 0.5) * (1 - ss(-0.06, -0.04, z))
-    };
-    for (const k of G) mus[k][i] = W[k];
-    // outfit: bare chest, shorts to mid-thigh, trainers
-    const st = ss(0.68, 0.7, y) * (1 - ss(0.975, 0.995, y));
-    const so = 1 - ss(0.12, 0.14, y), sl = 1 - ss(0.026, 0.036, y);
+    bp[i * 3] = v.x; bp[i * 3 + 1] = v.y; bp[i * 3 + 2] = v.z;
+    const y = v.y, st = ss(0.79, 0.81, y) * (1 - ss(0.975, 0.995, y)), so = 1 - ss(0.12, 0.14, y), sl = 1 - ss(0.026, 0.036, y);
     let c = null, a = 0;
     if (st > a) { c = shorts; a = st; } if (so > a) { c = sl > 0.5 ? sole : shoe; a = so; }
     if (c) { base[i * 4] = c.r; base[i * 4 + 1] = c.g; base[i * 4 + 2] = c.b; base[i * 4 + 3] = a; }
   }
-  H.mus = mus; H.base = base;
-  g.setAttribute("tint", new T.BufferAttribute(base.slice(), 4));
+  g.setAttribute("tint", new T.BufferAttribute(base, 4));
+  g.setAttribute("bp", new T.BufferAttribute(bp, 3));
   const mat = body.material;
+  H.uOn = { value: new Array(16).fill(0) }; H.uDbg = { value: 0 };
+  if (mat.normalScale) mat.normalScale.set(1.4, 1.4);
+  mat.extensions = Object.assign(mat.extensions || {}, { derivatives: true });
+  for (const t of [mat.map, mat.normalMap, mat.roughnessMap]) if (t) { t.anisotropy = 8; t.needsUpdate = true; }
   mat.onBeforeCompile = sh => {
-    sh.vertexShader = "attribute vec4 tint;\nvarying vec4 vTint;\n" + sh.vertexShader.replace("#include <begin_vertex>", "#include <begin_vertex>\n vTint = tint;");
-    sh.fragmentShader = "varying vec4 vTint;\n" + sh.fragmentShader.replace("#include <map_fragment>", "#include <map_fragment>\n diffuseColor.rgb = mix(diffuseColor.rgb, vTint.rgb, vTint.a);").replace("#include <roughnessmap_fragment>", "#include <roughnessmap_fragment>\n roughnessFactor = mix(roughnessFactor, 0.78, vTint.a);");
+    sh.uniforms.uOn = H.uOn; sh.uniforms.uDbg = H.uDbg;
+    sh.vertexShader = "attribute vec4 tint;\nattribute vec3 bp;\nvarying vec4 vTint;\nvarying vec3 vBp;\n" + sh.vertexShader.replace("#include <begin_vertex>", "#include <begin_vertex>\n vTint = tint; vBp = bp;");
+    sh.fragmentShader = "varying vec4 vTint;\nvarying vec3 vBp;\nuniform float uOn[16];\nuniform float uDbg;\n" + MUSGLSL + "\n" + sh.fragmentShader
+      .replace("#include <map_fragment>", `#include <map_fragment>
+ float lum = dot(diffuseColor.rgb, vec3(0.299, 0.587, 0.114));
+ vec3 skin = diffuseColor.rgb;
+ float mw = 0.0; vec3 dc = vec3(0.0);
+ for (int k = 0; k < 16; k++) { float m = musc(k, vBp); if (uDbg > 0.5) { if (m > mw) { mw = m; dc = 0.5 + 0.5 * cos(6.2831 * (float(k) / 16.0 + vec3(0.0, 0.33, 0.67))); } } else mw = max(mw, m * uOn[k]); }
+ vec3 red = (uDbg > 0.5 ? dc : vec3(0.02, 0.13, 0.95)) * clamp(lum / 0.3, 0.6, 1.25);
+ float sy = vBp.y, aw = fwidth(sy) + 0.001;
+ float shorts = smoothstep(0.8 - aw, 0.8 + aw, sy) * (1.0 - smoothstep(0.985 - aw, 0.985 + aw, sy)) * step(abs(vBp.x), 0.3);
+ float shoe = 1.0 - smoothstep(0.13 - aw, 0.13 + aw, sy), sole = 1.0 - smoothstep(0.03 - aw, 0.03 + aw, sy);
+ vec4 vT = vec4(mix(vec3(0.016, 0.018, 0.02), mix(vec3(0.04, 0.046, 0.055), vec3(0.85), sole), shoe), max(shorts, shoe));
+ #define vTint vT
+ float isSkin = 1.0 - vTint.a;
+ float vMw = mw * step(0.15, vBp.y);
+ diffuseColor.rgb = mix(mix(skin, vTint.rgb, vTint.a), red, vMw);`)
+      .replace("#include <roughnessmap_fragment>", "#include <roughnessmap_fragment>\n roughnessFactor = mix(roughnessFactor, 0.82, vTint.a); roughnessFactor = mix(roughnessFactor, 0.5, vMw);")
+      .replace("#include <normal_fragment_maps>", `#include <normal_fragment_maps>
+ #ifdef TANGENTSPACE_NORMALMAP
+ float cav = smoothstep(0.05, 0.42, 1.0 - mapN.z);
+ diffuseColor.rgb *= 1.0 - cav * mix(0.06, 0.45, vMw) * max(isSkin, vMw);
+ #endif`);
   };
   mat.needsUpdate = true;
 }
 function paintMuscles(H, ex) {
   if (H.hl === ex.id) return; H.hl = ex.id;
-  const T = three.T, on = [...new Set((ex.m || []).flatMap(n => MUSMAP[n] || []))].filter(k => H.mus[k]), at = H.body.geometry.attributes.tint, out = at.array, base = H.base;
-  const hot = new T.Color(0x1d5cff).convertSRGBToLinear(), n = out.length / 4;
-  for (let i = 0; i < n; i++) {
-    let w = 0; for (const k of on) w = Math.max(w, H.mus[k][i]);
-    const a = base[i * 4 + 3], k = w * 0.88;
-    for (let j = 0; j < 3; j++) out[i * 4 + j] = (a > 0 ? base[i * 4 + j] : hot.toArray()[j]) * (1 - k) + hot.toArray()[j] * k;
-    out[i * 4 + 3] = Math.max(a, k);
-  }
-  at.needsUpdate = true;
+  const on = new Set((ex.m || []).flatMap(n => MUSMAP[n] || []));
+  for (let k = 0; k < 16; k++) H.uOn.value[k] = on.has(MUSC[k]) ? 1 : 0;
 }
 // limb aim: the bend decides the hinge once the joint is a little bent; a straight limb falls back to the body's own front
 function limbRef(a, bend, td, tf) {
@@ -1310,6 +1329,8 @@ function twistTo(qH, qT, b, w, lim) {
 }
 function driveHero(ex, pts, td, tf) {
   const H = three.hero; if (!H) return;
+  // the hero card and the viewer each have their own renderer; the skin must be re-posed for whichever draws next
+  for (const m of H.skins || [H.body]) m.skeleton.frame = -1;
   const T = three.T, { B, rest, K, Wq, Wp } = H;
   paintMuscles(H, ex);
   const tq = frameQ(td, tf), R = tq.clone().multiply(frameQ([0, 1, 0], [0, 0, 1]).invert());
@@ -1402,9 +1423,13 @@ function pose(ex, pts) {
 let cur = null, playing = true, slow = false, az = 58, auto = false, tStart = 0, raf = 0, frame = null;
 function ease(x) { x = Math.min(1, Math.max(0, x)); return x * x * x * (x * (6 * x - 15) + 10); }
 function phase(ex, t) {
-  const d = (ex.a.dur || 1.8) * (slow ? 2.2 : 1), cyc = d * 2 + 0.7, u = (t % cyc);
-  if (ex.a.cont) { const v = t % (2 * d); return v < d ? ease(v / d) : 1 - ease((v - d) / d); }
-  if (u < 0.35) return 0; if (u < 0.35 + d) return ease((u - 0.35) / d); if (u < 0.7 + d) return 1; return 1 - ease((u - 0.7 - d) / d);
+  // human tempo: a minimum-jerk stroke (how people really move a weight), lifting a bit quicker than lowering,
+  // a short squeeze at the top and a touch at the bottom; cardio moves keep an even wave with no stops
+  const d = (ex.a.dur || 1.8) * (slow ? 2.2 : 1);
+  if (ex.a.cont) { const v = t % (2 * d); return 0.5 - 0.5 * Math.cos(Math.PI * v / d); }
+  const con = ex.a._con !== false, up = d * 0.86, dn = d * 1.14, hT = 0.17, hB = 0.06;
+  const s1 = con ? up : dn, s2 = con ? dn : up, h1 = con ? hT : hB, h2 = con ? hB : hT, u = t % (s1 + s2 + h1 + h2);
+  if (u < s1) return ease(u / s1); if (u < s1 + h1) return 1; if (u < s1 + h1 + s2) return 1 - ease((u - s1 - h1) / s2); return 0;
 }
 // two-bone reach: elbow or knee placed so the hand or foot lands on the target, bending towards the pole
 function reach(root, tgt, l1, l2, bend, fb, soft) {
@@ -1441,6 +1466,11 @@ function frameFor(ex) {
   for (const S of ["L", "R"]) {
     const ua = q => sub(q["el" + S], q["sh" + S]), fa = q => sub(q["wr" + S], q["el" + S]);
     cmp[S] = !ex.a.cont && angBetween(ua(pA), ua(pB)) > 25 && Math.abs(angBetween(ua(pA), fa(pA)) - angBetween(ua(pB), fa(pB))) > 30;
+  }
+  if (ex.a._con === undefined) {
+    const hm = q => q.handL.map((v, i) => (v + q.handR[i]) / 2), hand = ex.a.hand ? (q => q["hand" + ex.a.hand]) : hm;
+    if (/\bcable/.test(ex.a.prop || "") && ex.a.cable) { const c = ex.a.cable, dd = q => Math.hypot(...sub(hand(q), c)); ex.a._con = dd(pB) > dd(pA); }
+    else { const load = HOLD.test(ex.a.prop || "") && !/pullbar|parallels|handles/.test(ex.a.prop || "") ? hand : (q => q.chest); ex.a._con = load(pB)[1] >= load(pA)[1] - 0.02; }
   }
   let mn = [9, 9, 9], mx = [-9, -9, -9];
   for (const p of [pA, pB]) for (const k in p) if (!/^fd/.test(k)) for (let i = 0; i < 3; i++) { mn[i] = Math.min(mn[i], p[k][i]); mx[i] = Math.max(mx[i], p[k][i]); }
@@ -1538,8 +1568,8 @@ function heroLoop(now) {
   if (!hero.vis || document.hidden || $("viewer").open || thumbsBusy) return;
   const cv = hero.rd.domElement, W = cv.clientWidth, H = cv.clientHeight; if (!W || !H) return;
   const rd = hero.rd; if (cv.width !== Math.round(W * rd.getPixelRatio()) || cv.height !== Math.round(H * rd.getPixelRatio())) rd.setSize(W, H, false);
-  const ex = hero.ex, d = ex.a.dur || 1.8, cyc = ex.a.cont ? 2 * d : 2 * d + 0.5;
-  if (!hero.still) { hero.t += dt; hero.clock += dt; if (hero.t > cyc * 2 + 0.3) heroSwap(hero.i + 1); }
+  const ex = hero.ex, d = ex.a.dur || 1.8, cyc = ex.a.cont ? 2 * d : 2 * d + 0.23;
+  if (!hero.still) { hero.t += dt; hero.clock += dt; if (hero.t > cyc * 2) heroSwap(hero.i + 1); }
   if (propsFor !== ex.id) PR = buildProps(ex);
   const base = /bar|bench/.test(ex.a.prop || "") ? 30 : 42;
   pose(ex, bodyAt(ex, hero.fr, hero.still ? 0.85 : phase(ex, hero.t)));
