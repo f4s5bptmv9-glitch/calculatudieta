@@ -81,6 +81,7 @@ button:disabled{opacity:.55;cursor:wait}
 .t-r,.t-ia{background:color-mix(in srgb,var(--prot) 14%,transparent);color:light-dark(#b2342a,#ff8a7f)}
 .t-no{background:var(--line);color:var(--soft)}
 .add{display:grid;grid-template-columns:minmax(0,1fr) 92px auto;gap:8px;margin-top:12px}
+.mine{margin-top:10px;padding:12px;border:1px dashed var(--line);border-radius:12px}.mine p{margin:0 0 8px}.mine .g4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}.mine label{font-size:12px;opacity:.75;display:block;margin-bottom:2px}.mine input{width:100%;box-sizing:border-box}.mine .row{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
 .save{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;margin-top:16px;padding-top:16px;border-top:1px dashed var(--line)}
 @media(max-width:480px){.add{grid-template-columns:minmax(0,1fr) 84px}.add button{grid-column:1/-1}}
 @media(min-width:861px){.picwrap{position:sticky;top:12px}}
@@ -250,7 +251,7 @@ header.band.hero{background:radial-gradient(circle at 88% 12%,rgba(153,246,228,.
       <p class="lead up" style="--d:2">Escribe o dicta lo que lleva tu plato y te digo sus calorías, proteínas, carbohidratos y grasas. Al guardarlo en tu día, te digo qué te falta y qué comer para completarlo.</p>
       <div class="hchips up" style="--d:3">
         <span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Gratis y sin registro</span>
-        <span><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4"/></svg>Más de 200 alimentos</span>
+        <span><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4"/></svg>Más de 280 alimentos</span>
         <span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19V9M10 19V5M16 19v-7M22 19H2"/></svg>Te dice qué te falta en el día</span>
       </div>
       <div class="hcta up" style="--d:4"><a class="pri" href="#calc" id="goCalc">Calcular mi plato</a><a class="sec" href="rutinas/">Ver mi rutina de ejercicio</a></div>
@@ -302,6 +303,16 @@ header.band.hero{background:radial-gradient(circle at 88% 12%,rgba(153,246,228,.
           <button id="addBtn" type="button">Añadir</button>
         </div>
         <datalist id="foods"></datalist>
+        <div class="mine" id="mine" hidden>
+          <p class="note">No tengo «<b id="mineName"></b>» en la lista. Mira la etiqueta y pon los valores <b>por 100 g</b>: lo guardo como alimento tuyo y te saldrá siempre que lo escribas.</p>
+          <div class="g4">
+            <div><label for="mK">Kcal</label><input id="mK" type="number" min="0" inputmode="decimal"></div>
+            <div><label for="mP">Proteína</label><input id="mP" type="number" min="0" inputmode="decimal"></div>
+            <div><label for="mC">Hidratos</label><input id="mC" type="number" min="0" inputmode="decimal"></div>
+            <div><label for="mF">Grasa</label><input id="mF" type="number" min="0" inputmode="decimal"></div>
+          </div>
+          <div class="row"><button class="go" id="mineSave" type="button">Guardar y añadir</button><button id="mineCancel" type="button">Cancelar</button></div>
+        </div>
 
         <div class="save">
           <select id="mealType" aria-label="Comida del día">
@@ -409,7 +420,7 @@ document.documentElement.classList.add("js");
 {
 // [id, nombre, kcal, proteína, carbohidratos, grasa, fibra (por 100 g), g por unidad o ración, nombre de la unidad ("" = ración), alias]
 const RAW = [
-["arroz","Arroz blanco cocido",130,2.7,28.2,0.3,0.4,200,"","arroz|arroz blanco|arroz cocido"],
+["arroz","Arroz blanco cocido",130,2.7,28.2,0.3,0.4,200,"","arroz|arroz blanco|arroz cocido|arroz basmati|arroz jazmin|arroz vaporizado"],
 ["arroz_crudo","Arroz blanco crudo",360,6.7,79,0.6,1.3,80,"","arroz crudo|arroz en crudo"],
 ["arroz_int","Arroz integral cocido",123,2.7,25.6,1,1.6,200,"","arroz integral"],
 ["pasta","Pasta cocida",158,5.8,30.9,0.9,1.8,200,"","pasta|macarrones|espaguetis|spaghetti|tallarines|fideos|penne|lacitos"],
@@ -448,7 +459,7 @@ const RAW = [
 ["gambas","Gambas o langostinos cocidos",99,24,0.2,0.3,0,100,"","gambas|langostinos|marisco"],
 ["sardinas","Sardinas en aceite (escurridas)",208,24.6,0,11.5,0,85,"lata","sardinas|sardinillas"],
 ["huevo","Huevo",143,12.6,0.7,9.5,0,60,"huevo","huevo|huevos|huevo cocido|huevo frito|revuelto|tortilla francesa"],
-["clara","Clara de huevo",52,10.9,0.7,0.2,0,33,"clara","clara|claras|claras de huevo"],
+["clara","Clara de huevo",52,10.9,0.7,0.2,0,33,"clara","clara|claras|claras de huevo|claras liquidas|claras pasteurizadas"],
 ["tortilla_pat","Tortilla de patatas",160,6.5,12,9.5,1.2,150,"pincho","tortilla de patatas|tortilla espanola"],
 ["tofu","Tofu firme",144,17.3,2.8,8.7,2.3,100,"","tofu"],
 ["leche","Leche entera",61,3.2,4.8,3.3,0,250,"vaso","leche|leche entera"],
@@ -458,19 +469,19 @@ const RAW = [
 ["yogur","Yogur natural",61,3.5,4.7,3.3,0,125,"yogur","yogur|yogur natural|yogurt"],
 ["griego","Yogur griego",130,3.5,4.5,10.5,0,125,"yogur","yogur griego|griego"],
 ["skyr","Skyr o yogur proteico",63,11,4,0.2,0,150,"yogur","skyr|yogur proteico|yogur alto en proteinas"],
-["queso_fresco","Queso fresco",180,13,3,13,0,60,"","queso fresco|queso de burgos|queso batido"],
+["queso_fresco","Queso fresco",180,13,3,13,0,60,"","queso fresco|queso de burgos"],
 ["queso_curado","Queso curado",410,29,0.5,33,0,20,"loncha","queso curado|queso manchego|queso semicurado|queso"],
 ["mozzarella","Mozzarella",254,18,2.2,19.5,0,60,"","mozzarella|queso rallado|queso para pizza"],
 ["cottage","Queso cottage o requesón",98,11,3.4,4.3,0,100,"","cottage|requeson"],
 ["mantequilla","Mantequilla",717,0.9,0.1,81,0,10,"","mantequilla|margarina"],
 ["aceite","Aceite de oliva",884,0,0,100,0,10,"cucharada","aceite|aceite de oliva|aove|chorro de aceite"],
 ["almendras","Almendras",579,21,21.6,49.9,12.5,30,"puñado","almendras|almendra"],
-["nueces","Nueces",654,15.2,13.7,65.2,6.7,30,"puñado","nueces|nuez|frutos secos"],
+["nueces","Nueces",654,15.2,13.7,65.2,6.7,30,"puñado","nueces|nuez|frutos secos|macadamia|nueces de macadamia|nueces de brasil|pecanas"],
 ["cacahuetes","Cacahuetes",567,25.8,16,49,8.5,30,"puñado","cacahuetes|cacahuete|mani"],
 ["crema_cac","Crema de cacahuete",588,25,20,50,6,15,"cucharada","crema de cacahuete|mantequilla de cacahuete"],
 ["aguacate","Aguacate",160,2,8.5,14.7,6.7,150,"aguacate","aguacate|guacamole"],
 ["aceitunas","Aceitunas",145,1,3.8,15.3,3.3,30,"","aceitunas|olivas"],
-["tomate","Tomate",18,0.9,3.9,0.2,1.2,120,"tomate","tomate|tomates|tomate natural"],
+["tomate","Tomate",18,0.9,3.9,0.2,1.2,120,"tomate","tomate|tomates|tomate natural|tomates cherry|cherry"],
 ["tomate_frito","Tomate frito",80,1.6,10,3.6,1.5,60,"","tomate frito|salsa de tomate"],
 ["lechuga","Lechuga",15,1.4,2.9,0.2,1.3,80,"","lechuga|ensalada|canonigos|rucula|brotes"],
 ["cebolla","Cebolla",40,1.1,9.3,0.1,1.7,100,"cebolla","cebolla"],
@@ -489,13 +500,13 @@ const RAW = [
 ["verduras","Verduras variadas",30,1.8,5.5,0.3,2.5,150,"","verduras|verdura|menestra|parrillada de verduras|salteado de verduras"],
 ["platano","Plátano",89,1.1,22.8,0.3,2.6,120,"plátano","platano|platanos|banana"],
 ["manzana","Manzana",52,0.3,13.8,0.2,2.4,180,"manzana","manzana|manzanas"],
-["naranja","Naranja",47,0.9,11.8,0.1,2.4,160,"naranja","naranja|naranjas|mandarina|mandarinas"],
+["naranja","Naranja",47,0.9,11.8,0.1,2.4,160,"naranja","naranja|naranjas"],
 ["pera","Pera",57,0.4,15,0.1,3.1,170,"pera","pera|peras"],
 ["kiwi","Kiwi",61,1.1,14.7,0.5,3,75,"kiwi","kiwi|kiwis"],
 ["fresas","Fresas",32,0.7,7.7,0.3,2,150,"","fresas|fresa"],
 ["uvas","Uvas",69,0.7,18,0.2,0.9,150,"","uvas"],
 ["arandanos","Arándanos",57,0.7,14.5,0.3,2.4,100,"","arandanos|frutos rojos"],
-["melon","Melón o sandía",32,0.7,8,0.2,0.7,250,"","melon|sandia"],
+["melon","Melón",32,0.7,8,0.2,0.7,250,"","melon"],
 ["fruta","Fruta (media)",55,0.7,13.5,0.2,2.2,150,"pieza","fruta|pieza de fruta"],
 ["zumo","Zumo de naranja",45,0.7,10.4,0.2,0.2,200,"vaso","zumo|zumo de naranja"],
 ["azucar","Azúcar",387,0,100,0,0,5,"cucharadita","azucar"],
@@ -526,7 +537,7 @@ const RAW = [
 ["calamar","Calamar o sepia a la plancha",105,18,3,1.5,0,150,"","calamar|calamares a la plancha|sepia|chipirones|choco"],
 ["calamares_rom","Calamares a la romana",200,11,15,10,0.5,150,"","calamares a la romana|calamares fritos|rabas|bocadillo de calamares"],
 ["pulpo","Pulpo cocido",164,29.8,4.4,2.1,0,150,"","pulpo|pulpo a la gallega"],
-["surimi","Palitos de surimi",95,8,13,1,0,15,"palito","surimi|palitos de cangrejo|palitos de mar"],
+["surimi","Palitos de surimi",95,8,13,1,0,15,"palito","surimi|palitos de cangrejo|palitos de mar|gulas"],
 ["trucha","Trucha cocinada",150,21,0,6.6,0,150,"","trucha"],
 ["rape","Rape cocinado",97,18.6,0,2,0,150,"","rape|rodaballo|lenguado|gallo"],
 ["salmon_ahum","Salmón ahumado",117,18.3,0,4.3,0,30,"","salmon ahumado"],
@@ -605,7 +616,7 @@ const RAW = [
 ["bolonesa","Pasta boloñesa",150,7,19,5,1.5,300,"","bolonesa|pasta bolonesa|espaguetis a la bolonesa|macarrones con carne"],
 ["fideua","Fideuá",165,7,22,5.5,1,350,"","fideua|arroz negro|arroz al horno|arroz caldoso"],
 ["pina","Piña",50,0.5,13,0.1,1.4,150,"","pina|anana"],
-["mango","Mango",60,0.8,15,0.4,1.6,200,"mango","mango|papaya"],
+["mango","Mango",60,0.8,15,0.4,1.6,200,"mango","mango|mango congelado"],
 ["melocoton","Melocotón",39,0.9,9.5,0.3,1.5,150,"melocotón","melocoton|nectarina|paraguayo|albaricoque"],
 ["cerezas","Cerezas",63,1,16,0.2,2.1,150,"","cerezas|picotas"],
 ["higos","Higos",74,0.8,19,0.3,2.9,50,"higo","higos|higo|brevas"],
@@ -631,8 +642,70 @@ const RAW = [
 ["crema_cacao","Crema de cacao",539,6.3,57,31,3,15,"cucharada","nutella|nocilla|crema de cacao|crema de avellanas"],
 ["condensada","Leche condensada",321,8,54,8.7,0,20,"cucharada","leche condensada"],
 ["barrita","Barrita de cereales",400,6,68,12,4,25,"barrita","barrita|barrita de cereales|barritas"],
-["barrita_prot","Barrita de proteínas",360,30,35,12,5,60,"barrita","barrita de proteinas|barrita proteica"]
+["barrita_prot","Barrita de proteínas",360,30,35,12,5,60,"barrita","barrita de proteinas|barrita proteica"],
+["crema_arroz","Crema de arroz (tipo Life Pro)",372,7,82,1,1.5,50,"","crema de arroz|crema de arroz life pro|cream of rice|harina de arroz|crema de arroz sabor"],
+["harina_avena","Harina de avena",375,13.5,62,7,10,40,"","harina de avena|avena en polvo|avena molida|avena instantanea"],
+["caseina","Proteína caseína",360,80,5,1.5,0,30,"cacito","caseina|proteina caseina|proteina de noche"],
+["prot_vegetal","Proteína vegetal en polvo",380,75,8,6,3,30,"cacito","proteina vegana|proteina vegetal|proteina de guisante|proteina de arroz"],
+["batido_rtd","Batido proteico listo para beber",60,8,4.5,1,0,330,"botella","batido proteico listo|batido de proteinas de bote|protein drink|batido proteico de bote"],
+["leche_prot","Leche o bebida proteica",55,6,4.8,1,0,250,"vaso","leche proteica|leche alta en proteinas|bebida proteica"],
+["leche_sin_lac","Leche sin lactosa",46,3.3,4.8,1.6,0,250,"vaso","leche sin lactosa"],
+["queso_batido","Queso fresco batido 0%",46,8,3.5,0.2,0,150,"","queso batido|queso fresco batido|quark|queso batido 0"],
+["gelatina_0","Gelatina 0%",5,1,0.2,0,0,100,"","gelatina 0|gelatina sin azucar|gelatina light"],
+["gelatina","Gelatina",62,1.2,14.2,0,0,100,"","gelatina"],
+["cacao_puro","Cacao puro en polvo",228,19.6,58,13.7,37,10,"cucharada","cacao puro|cacao desgrasado|cacao sin azucar|valor puro"],
+["crema_alm","Crema de almendras",614,21,19,56,10,15,"cucharada","crema de almendras|mantequilla de almendras|crema de anacardo"],
+["tahini","Tahini",595,17,21,54,9,15,"cucharada","tahini|tahin|pasta de sesamo"],
+["edulcorante","Edulcorante",0,0,0,0,0,2,"","edulcorante|sacarina|stevia|sucralosa"],
+["sirope","Sirope de agave o arce",290,0,72,0,0,15,"cucharada","sirope|sirope de agave|sirope de arce|agave"],
+["sirope_0","Sirope sin calorías",5,0,1,0,0,15,"cucharada","sirope sin calorias|sirope zero|sirope 0"],
+["creatina","Creatina",0,0,0,0,0,5,"","creatina"],
+["pan_prot","Pan proteico",260,25,15,10,10,30,"rebanada","pan proteico|pan alto en proteinas"],
+["tortitas_amer","Tortitas americanas o crepes",227,6.4,28,10,1,100,"","tortitas americanas|pancakes|crepes|creps|gofre|gofres"],
+["pollo_crudo","Pechuga de pollo cruda",120,22.5,0,2.6,0,180,"","pollo crudo|pechuga cruda|pechuga de pollo cruda|pollo en crudo"],
+["ternera_cruda","Ternera cruda",130,21,0,5,0,150,"","ternera cruda|filete crudo|ternera en crudo"],
+["picada_cruda","Carne picada cruda",200,18,0,14,0,125,"","carne picada cruda|picada cruda"],
+["salmon_crudo","Salmón crudo",208,20,0,13,0,150,"","salmon crudo|salmon en crudo"],
+["mortadela","Mortadela o chopped",311,15,2,27,0,15,"loncha","mortadela|chopped"],
+["cecina","Cecina",250,39,1,10,0,15,"loncha","cecina"],
+["parmesano","Queso parmesano",431,38,4,29,0,10,"","parmesano|grana padano"],
+["leche_coco","Leche de coco (lata)",197,2,3,21,0,50,"","leche de coco de lata|leche de coco para cocinar"],
+["papaya","Papaya",43,0.5,11,0.3,1.7,200,"","papaya"],
+["mandarina","Mandarina",53,0.8,13.3,0.3,1.8,80,"mandarina","mandarina|mandarinas|clementina|clementinas"],
+["limon","Limón",29,1.1,9.3,0.3,2.8,60,"limón","limon|lima|zumo de limon"],
+["coco","Coco",354,3.3,15,33,9,30,"","coco|coco rallado"],
+["maracuya","Maracuyá",97,2.2,23,0.7,10,20,"","maracuya|fruta de la pasion"],
+["chirimoya","Chirimoya",75,1.6,17.7,0.7,3,200,"","chirimoya"],
+["caqui","Caqui",70,0.6,18.6,0.2,3.6,170,"caqui","caqui|kaki|persimon"],
+["nisperos","Nísperos",47,0.4,12,0.2,1.7,50,"níspero","nisperos|nispero"],
+["pomelo","Pomelo",42,0.8,10.7,0.1,1.6,200,"","pomelo"],
+["sandia","Sandía",30,0.6,7.6,0.2,0.4,300,"","sandia"],
+["frutos_rojos","Frutos rojos congelados",45,0.9,10,0.3,4,100,"","frutos rojos congelados|frutas del bosque|mix de frutos rojos"],
+["ajo","Ajo",149,6.4,33,0.5,2.1,5,"diente","ajo|ajos|diente de ajo"],
+["apio","Apio",16,0.7,3,0.2,1.6,50,"","apio"],
+["brotes_soja","Brotes de soja",30,3,6,0.2,1.8,50,"","brotes de soja|soja germinada"],
+["pepinillos","Pepinillos",11,0.3,2.3,0.2,1.2,30,"","pepinillos|pepinillo|encurtidos|banderillas"],
+["palmito","Palmitos",28,2.5,4.6,0.6,2.4,60,"","palmito|palmitos"],
+["pan_pita","Pan de pita",275,9,55,1.2,2.2,60,"","pan de pita|pita|pan naan|naan"],
+["bagel","Bagel",257,10,50,1.5,2.2,90,"bagel","bagel"],
+["noquis","Ñoquis",133,3.3,28,0.4,1.5,200,"","noquis|gnocchi"],
+["pan_tomate","Pan con tomate",220,5.5,33,7,2.5,80,"","pan con tomate|pa amb tomaquet|tostada con tomate"],
+["macarrones_tom","Macarrones con tomate",140,5,24,3,1.5,300,"","macarrones con tomate|pasta con tomate|espaguetis con tomate"],
+["arroz_tres","Arroz tres delicias",165,5,24,5.5,1,300,"","arroz tres delicias|arroz frito|arroz chino"],
+["pescado_reb","Pescado rebozado",220,15,12,12,0.5,150,"","merluza rebozada|pescado rebozado|pescado frito|calamares rebozados"],
+["gominolas","Gominolas",340,6,79,0,0,30,"","gominolas|chuches|golosinas|gominola"],
+["choco_leche","Chocolate con leche",535,7.6,59,30,3.4,10,"onza","chocolate con leche|bombones|bombon"],
+["galletas_choc","Galletas con chocolate",480,5,65,22,2.5,12,"galleta","galletas con chocolate|cookies|galletas rellenas|oreo"],
+["turron","Turrón",480,10,50,26,3,30,"","turron|turron de jijona|turron de alicante|turron de chocolate"],
+["polvoron","Polvorón o mantecado",530,5,55,32,1.5,30,"polvorón","polvoron|polvorones|mantecado|mantecados"],
+["roscon","Roscón de Reyes",360,7,52,13,2,100,"","roscon|roscon de reyes"],
+["energetica","Bebida energética",45,0,11,0,0,500,"lata","bebida energetica|monster|red bull|burn"],
+["cerveza_sin","Cerveza sin alcohol",20,0.3,4.6,0,0,330,"lata","cerveza sin alcohol|cerveza 0,0|cerveza 0"],
+["kombucha","Kombucha",13,0,3,0,0,330,"botella","kombucha"],
+["cafe_bebida","Café con bebida vegetal",22,0.6,3.5,0.8,0.3,200,"taza","cafe con bebida de avena|cafe con leche de avena|cafe con bebida de soja|cafe con leche de soja|cafe con leche de almendras"]
 ];
+const MINE_KEY = "higea-mis-alimentos";
+try { for (const r of JSON.parse(localStorage.getItem(MINE_KEY) || "[]")) if (Array.isArray(r) && r.length === 10 && /^mio_/.test(r[0])) RAW.push(r); } catch (_) {}
 const norm = s => String(s || "").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/ñ/g, "n").trim();
 const DB = RAW.map(r => ({ id: r[0], name: r[1], kcal: r[2], prot: r[3], carb: r[4], fat: r[5], fib: r[6], u: r[7], unit: r[8], al: r[9].split("|").map(norm) }));
 const byId = Object.fromEntries(DB.map(f => [f.id, f]));
@@ -1016,7 +1089,7 @@ const DISHES = [
   ["S", "Fruta con {prot} y frutos secos", `carb:${FRUIT};prot:queso_fresco|cottage;fat:almendras|nueces`],
   ["S", "{Prot} con miel y frutos secos", "prot:cottage|queso_fresco;carb:miel;fat:nueces|almendras"],
   ["S", "Tostada con crema de cacahuete y plátano, y un skyr", "carb:pan_int|pan;fix:platano@120;fat:crema_cac;prot:skyr"],
-  ["S", "Batido de proteína con {carb}", "prot:whey;fix:leche_semi|leche_desn|bebida_avena@250;carb:platano|avena"],
+  ["S", "Batido de proteína con {carb}", "prot:whey;fix:leche_semi|leche_desn|bebida_avena@250;carb:platano|avena|crema_arroz"],
   ["S", "Tostada con atún y tomate", "carb:pan_int|pan;prot:atun;fix:tomate@60;fat:aceite"],
   ["S", "Hummus con {veg} y pan", "carb:pan_int|pan;fat:hummus;veg:zanahoria|pepino@100;prot:huevo|queso_fresco"],
   ["C", "{Carb} con {prot} y verduras", "carb:arroz|arroz_int;prot:pollo|pavo;veg:verduras|pimiento|calabacin@200;fat:aceite"],
@@ -1080,7 +1153,7 @@ const DIETS = [["veg", "Vegetariano", ["carne", "pescado"]], ["lact", "Sin lacto
 const WLIM = { pollo: [80, 250], muslo: [100, 250], pavo: [80, 250], ternera: [80, 250], lomo: [80, 250], hamburguesa: [100, 240], picada: [80, 200], salmon: [80, 220], merluza: [100, 300], gambas: [80, 250], atun: [56, 168], tofu: [80, 250], huevo: [60, 180], clara: [99, 330], skyr: [125, 300], griego: [125, 250], yogur: [125, 250], cottage: [100, 250], queso_fresco: [50, 150], pavo_fiambre: [30, 120], york: [30, 120], whey: [20, 40], pan_int: [30, 90], pan: [30, 90], wrap: [40, 80], avena: [30, 100], cereales: [30, 80], arroz: [80, 300], arroz_int: [80, 300], pasta: [80, 300], pasta_int: [80, 300], noodles: [100, 300], quinoa: [80, 250], cuscus: [80, 250], patata: [100, 300], tortilla_pat: [100, 250], pan_centeno: [30, 90], pan_molde: [50, 75], pan_burger: [60, 60], tortitas: [16, 40], granola: [30, 70], muesli: [30, 80], yogur_desn: [125, 250], conejo: [100, 250], bacalao: [100, 300], lubina: [120, 300], dorada: [120, 300], solomillo: [80, 250], calamar: [100, 300], pulpo: [100, 250], pistachos: [10, 40], anacardos: [10, 40], boniato: [100, 300], lentejas: [150, 300], garbanzos: [150, 280], alubias: [150, 280], aceite: [5, 20], nueces: [10, 40], almendras: [10, 40], crema_cac: [10, 30], aguacate: [40, 120], hummus: [30, 100], miel: [10, 30], platano: [120, 240], manzana: [180, 180], pera: [170, 170], naranja: [160, 320], kiwi: [75, 150], fresas: [100, 250], arandanos: [80, 200] };
 const COUNTED = ["huevo", "rebanada", "loncha", "yogur", "lata", "clara", "tortilla", "plátano", "kiwi", "naranja"];
 
-const SHORT = { granola: "granola", muesli: "muesli", noodles: "fideos de arroz", yogur_desn: "yogur desnatado", lubina: "lubina", dorada: "dorada", bacalao: "bacalao", calamar: "calamar", pulpo: "pulpo", solomillo: "solomillo", conejo: "conejo", serrano: "jamón", pollo: "pollo", muslo: "pollo", pavo: "pavo", ternera: "ternera", lomo: "lomo", picada: "carne picada", hamburguesa: "hamburguesa", salmon: "salmón", merluza: "merluza", gambas: "gambas", atun: "atún", tofu: "tofu", huevo: "huevo", clara: "claras", skyr: "skyr", griego: "yogur griego", yogur: "yogur", cottage: "requesón", queso_fresco: "queso fresco", pavo_fiambre: "pavo", york: "jamón cocido", arroz: "arroz", arroz_int: "arroz integral", quinoa: "quinoa", cuscus: "cuscús", patata: "patata", boniato: "boniato", platano: "plátano", avena: "avena", zanahoria: "zanahoria", pepino: "pepino", brocoli: "brócoli", judias_verdes: "judías verdes", esparragos: "espárragos", calabacin: "calabacín", berenjena: "berenjena", champi: "champiñones", espinacas: "espinacas" };
+const SHORT = { crema_arroz: "crema de arroz", granola: "granola", muesli: "muesli", noodles: "fideos de arroz", yogur_desn: "yogur desnatado", lubina: "lubina", dorada: "dorada", bacalao: "bacalao", calamar: "calamar", pulpo: "pulpo", solomillo: "solomillo", conejo: "conejo", serrano: "jamón", pollo: "pollo", muslo: "pollo", pavo: "pavo", ternera: "ternera", lomo: "lomo", picada: "carne picada", hamburguesa: "hamburguesa", salmon: "salmón", merluza: "merluza", gambas: "gambas", atun: "atún", tofu: "tofu", huevo: "huevo", clara: "claras", skyr: "skyr", griego: "yogur griego", yogur: "yogur", cottage: "requesón", queso_fresco: "queso fresco", pavo_fiambre: "pavo", york: "jamón cocido", arroz: "arroz", arroz_int: "arroz integral", quinoa: "quinoa", cuscus: "cuscús", patata: "patata", boniato: "boniato", platano: "plátano", avena: "avena", zanahoria: "zanahoria", pepino: "pepino", brocoli: "brócoli", judias_verdes: "judías verdes", esparragos: "espárragos", calabacin: "calabacín", berenjena: "berenjena", champi: "champiñones", espinacas: "espinacas" };
 const shortN = id => SHORT[id] || byId[id].name.toLowerCase();
 function dishName(dish, items) {
   return dish.name.replace(/\{(prot|carb|veg|fat|Prot|Carb)\}/g, (m, r) => { const x = items.find(i => i.r === r.toLowerCase()); const n = x ? shortN(x.id) : ""; return r[0] === r[0].toUpperCase() ? n.charAt(0).toUpperCase() + n.slice(1) : n; });
@@ -1333,11 +1406,33 @@ $("items").addEventListener("click", e => {
 $("addBtn").addEventListener("click", () => {
   const name = norm($("addName").value), g = parseFloat($("addG").value);
   if (!name) return;
-  const f = byName[name] || (ALIASES.find(([a]) => a === name) || [])[1] || (ALIASES.find(([a]) => name.includes(a)) || [])[1];
-  if (!f) { $("status").textContent = "No encuentro ese alimento en la lista. Elige uno de las sugerencias."; return; }
+  const exact = byName[name] || (ALIASES.find(([a]) => a === name) || [])[1], f = exact || (ALIASES.find(([a]) => name.includes(a)) || [])[1];
+  if (!f) { $("mineName").textContent = $("addName").value.trim(); $("mine").hidden = false; $("status").textContent = ""; $("mK").focus(); return; }
+  $("mine").hidden = true;
   aiRun++; S.draft.items.push({ id: f.id, g: g > 0 ? g : f.u, src: g > 0 ? "g" : f.unit ? "u" : "r" });
+  const typed = $("addName").value.trim();
   $("addName").value = ""; $("addG").value = ""; $("status").textContent = "";
   renderItems(); changed();
+  if (!exact) {
+    $("status").innerHTML = `He puesto «${esc(f.name)}». <button type="button" id="notThis" style="padding:2px 10px">¿No es eso? Pon los valores de la etiqueta</button>`;
+    $("notThis").addEventListener("click", () => { aiRun++; S.draft.items.pop(); renderItems(); changed(); $("addName").value = typed; $("mineName").textContent = typed; $("mine").hidden = false; $("status").textContent = ""; $("mK").focus(); }, { once: true });
+  }
+});
+$("mineCancel").addEventListener("click", () => { $("mine").hidden = true; });
+$("mineSave").addEventListener("click", () => {
+  const name = $("addName").value.trim().slice(0, 60), v = ["mK", "mP", "mC", "mF"].map(k => parseFloat(String($(k).value).replace(",", ".")));
+  if (!name) { $("mine").hidden = true; return; }
+  if (!(v[0] >= 0) || v.slice(1).some(x => !(x >= 0))) { $("status").textContent = "Rellena las kcal, proteína, hidratos y grasa por 100 g."; return; }
+  const n = norm(name), id = "mio_" + (n.replace(/[^a-z0-9]+/g, "_").slice(0, 30) || "x") + "_" + Date.now().toString(36);
+  const row = [id, name, r1(v[0]), r1(v[1]), r1(v[2]), r1(v[3]), 0, 100, "", n];
+  let mine = []; try { mine = JSON.parse(localStorage.getItem(MINE_KEY) || "[]"); } catch (_) {}
+  mine.push(row); try { localStorage.setItem(MINE_KEY, JSON.stringify(mine)); } catch (_) {}
+  const f = { id, name, kcal: row[2], prot: row[3], carb: row[4], fat: row[5], fib: 0, u: 100, unit: "", al: [n] };
+  DB.push(f); byId[id] = f; byName[n] = f; ALIASES.push([n, f]); ALIASES.sort((a, b) => b[0].length - a[0].length);
+  $("foods").insertAdjacentHTML("beforeend", `<option value="${esc(name)}"></option>`);
+  ["mK", "mP", "mC", "mF"].forEach(k => { $(k).value = ""; }); $("mine").hidden = true;
+  $("addBtn").click();
+  $("status").textContent = `Guardado «${name}» en tus alimentos.`;
 });
 $("clearPlate").addEventListener("click", () => { aiRun++; S.draft = { text: "", items: [], type: $("mealType").value, editing: null }; $("plateText").value = ""; $("status").textContent = ""; renderItems(); changed(); renderDay(); });
 $("plateText").addEventListener("input", e => { S.draft.text = e.target.value; save(); });
