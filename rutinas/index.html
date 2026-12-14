@@ -443,6 +443,114 @@ const EX = [
    s: ["De pie, agarra la barra con las palmas hacia delante.", "Codos pegados al cuerpo.", "Sube la barra doblando los codos.", "Baja despacio sin balancearte."],
    e: ["Balancear la espalda.", "Adelantar los codos."], alt: "curl",
    a: { prop: "barShort", keys: [{ ua: [3, 10], fa: [5, 10] }, { ua: [10, 10], fa: [150, 8] }] } },
+ { id: "curl_21", n: "Curl 21 con barra", g: "brazos", p: ["bi"], eq: "bar", lv: 2, hi: ["fa", "ua"], m: ["Bíceps", "Antebrazos"],
+   s: ["De pie, agarra la barra con las palmas hacia delante.", "Haz 7 repeticiones desde abajo hasta la mitad del recorrido.", "Luego 7 desde la mitad hasta arriba.", "Termina con 7 repeticiones completas, sin descansar entre bloques."],
+   e: ["Coger demasiado peso: el último bloque cuesta mucho.", "Balancear la espalda para terminar."], alt: "curl_barra",
+   a: { prop: "barShort", keys: [{ ua: [3, 10], fa: [5, 10] }, { ua: [10, 10], fa: [150, 8] }] } },
+ { id: "curl_z", n: "Curl de bíceps con barra Z", g: "brazos", p: ["bi"], eq: "bar", lv: 1, hi: ["fa", "ua"], m: ["Bíceps", "Antebrazos"],
+   s: ["De pie, agarra la barra Z por las curvas de dentro.", "Codos pegados al cuerpo.", "Sube la barra doblando los codos.", "Baja despacio sin balancearte."],
+   e: ["Balancear la espalda.", "Adelantar los codos."], alt: "curl_barra",
+   a: { prop: "barShort", keys: [{ ua: [3, 10], fa: [5, 10] }, { ua: [10, 10], fa: [150, 8] }] } },
+ { id: "drag_curl", n: "Drag curl con barra", g: "brazos", p: ["bi"], eq: "bar", lv: 2, hi: ["fa", "ua"], m: ["Bíceps"],
+   s: ["De pie, agarra la barra con las palmas hacia delante.", "Sube la barra rozando el cuerpo mientras llevas los codos hacia atrás.", "Para cuando la barra llegue a la parte baja del pecho.", "Baja despacio por el mismo camino."],
+   e: ["Separar la barra del cuerpo.", "Subir los hombros."], alt: "curl_barra",
+   a: { prop: "barShort", keys: [{ ua: [3, 10], fa: [5, 10] }, { ua: [-42, 12], fa: [148, 10] }] } },
+ { id: "curl_invertido", n: "Curl invertido con barra", g: "brazos", p: ["bi"], eq: "bar", lv: 1, hi: ["fa", "ua"], m: ["Antebrazos", "Bíceps"],
+   s: ["De pie, agarra la barra con las palmas hacia atrás.", "Codos pegados al cuerpo.", "Sube la barra doblando los codos, con las muñecas rectas.", "Baja despacio."],
+   e: ["Doblar las muñecas.", "Usar demasiado peso."], alt: "curl_barra",
+   a: { prop: "barShort", keys: [{ ua: [3, 10], fa: [5, 10] }, { ua: [10, 10], fa: [150, 8] }] } },
+ { id: "curl_martillo", n: "Curl martillo con mancuernas", g: "brazos", p: ["bi"], eq: "db", lv: 1, hi: ["fa", "ua"], m: ["Bíceps", "Antebrazos"],
+   s: ["De pie, una mancuerna en cada mano con las palmas mirándose.", "Codos pegados al cuerpo.", "Sube las mancuernas sin girar las muñecas.", "Baja despacio."],
+   e: ["Balancear el cuerpo.", "Adelantar los codos."], alt: "curl",
+   a: { prop: "db2", keys: [{ ua: [2, 8], fa: [6, 8] }, { ua: [10, 8], fa: [150, 6] }] } },
+ { id: "curl_martillo_cruzado", n: "Curl martillo cruzado", g: "brazos", p: ["bi"], eq: "db", lv: 1, hi: ["fa", "ua"], m: ["Bíceps", "Antebrazos"],
+   s: ["De pie, una mancuerna en cada mano con las palmas mirando al cuerpo.", "Sube una mancuerna cruzándola hacia el hombro contrario.", "Baja despacio.", "Alterna los brazos."],
+   e: ["Girar el tronco.", "Despegar el codo del cuerpo."], alt: "curl_martillo",
+   a: { prop: "db2", keys: [{ ua: [2, 8], fa: [6, 8] }, { ua: [8, 4], fa: [128, -38] }] } },
+ { id: "curl_invertido_m", n: "Curl invertido con mancuernas", g: "brazos", p: ["bi"], eq: "db", lv: 1, hi: ["fa", "ua"], m: ["Antebrazos", "Bíceps"],
+   s: ["De pie, una mancuerna en cada mano con las palmas hacia atrás.", "Codos pegados al cuerpo.", "Sube las mancuernas con las muñecas rectas.", "Baja despacio."],
+   e: ["Doblar las muñecas.", "Balancear el cuerpo."], alt: "curl",
+   a: { prop: "db2", keys: [{ ua: [2, 8], fa: [6, 8] }, { ua: [10, 8], fa: [150, 6] }] } },
+ { id: "zottman", n: "Curl Zottman con mancuernas", g: "brazos", p: ["bi"], eq: "db", lv: 2, hi: ["fa", "ua"], m: ["Bíceps", "Antebrazos"],
+   s: ["Sube las mancuernas con las palmas hacia arriba, como un curl normal.", "Arriba, gira las muñecas hasta que las palmas miren hacia abajo.", "Baja despacio con las palmas hacia abajo.", "Abajo, vuelve a girarlas y repite."],
+   e: ["Bajar rápido: la bajada es lo importante.", "Despegar los codos del cuerpo."], alt: "curl",
+   a: { prop: "db2", keys: [{ ua: [2, 8], fa: [6, 8] }, { ua: [10, 8], fa: [150, 6] }] } },
+ { id: "curl_camarero", n: "Curl de camarero con mancuerna", g: "brazos", p: ["bi"], eq: "db", lv: 1, hi: ["fa", "ua"], m: ["Bíceps"],
+   s: ["Sujeta una mancuerna en vertical con las dos palmas bajo el disco de arriba.", "Codos pegados al cuerpo.", "Sube la mancuerna doblando los codos, como una bandeja.", "Baja despacio."],
+   e: ["Dejar que la mancuerna se incline.", "Balancear el cuerpo."], alt: "curl",
+   a: { prop: "db1", keys: [{ ua: [3, 4], fa: [5, 2] }, { ua: [10, 4], fa: [150, 2] }] } },
+ { id: "curl_inclinado", n: "Curl inclinado sentado con mancuernas", g: "brazos", p: ["bi"], eq: "db", lv: 2, hi: ["fa", "ua"], m: ["Bíceps"],
+   s: ["Pon el banco inclinado y siéntate con la espalda apoyada.", "Deja los brazos colgando con las palmas hacia delante.", "Sube las mancuernas sin mover los codos.", "Baja despacio hasta estirar los brazos."],
+   e: ["Despegar la espalda del banco.", "Llevar los codos hacia delante."], alt: "curl",
+   a: { anchor: "pelvis", floors: { pelvis: 0.5 }, only: ["pelvis"], prop: "seat back db2", keys: [{ t: -35, th: 85, sh: -8, ua: [-14, 8], fa: [-10, 8] }, { t: -35, th: 85, sh: -8, ua: [-12, 8], fa: [128, 6] }] } },
+ { id: "curl_martillo_inclinado", n: "Curl martillo inclinado sentado", g: "brazos", p: ["bi"], eq: "db", lv: 2, hi: ["fa", "ua"], m: ["Bíceps", "Antebrazos"],
+   s: ["Pon el banco inclinado y siéntate con la espalda apoyada.", "Brazos colgando con las palmas mirándose.", "Sube las mancuernas sin girar las muñecas ni mover los codos.", "Baja despacio."],
+   e: ["Despegar la espalda del banco.", "Balancear las mancuernas."], alt: "curl_inclinado",
+   a: { anchor: "pelvis", floors: { pelvis: 0.5 }, only: ["pelvis"], prop: "seat back db2", keys: [{ t: -35, th: 85, sh: -8, ua: [-14, 8], fa: [-10, 8] }, { t: -35, th: 85, sh: -8, ua: [-12, 8], fa: [128, 6] }] } },
+ { id: "curl_concentracion", n: "Curl de concentración", g: "brazos", p: ["bi"], eq: "db", lv: 1, hi: ["fa", "ua"], m: ["Bíceps"],
+   s: ["Siéntate en un banco con las piernas abiertas.", "Apoya el codo en la cara interna del muslo, con la mancuerna colgando.", "Sube la mancuerna doblando solo el codo.", "Baja despacio y cambia de brazo al terminar."],
+   e: ["Mover el hombro para ayudarte.", "Separar el codo del muslo."], alt: "curl",
+   a: { anchor: "pelvis", floors: { pelvis: 0.48 }, only: ["pelvis"], prop: "seat dbR", keys: [{ t: 34, th: [84, 18], sh: [-4, 8], uaR: [8, -12], faR: [4, -6], uaL: [32, 22], faL: [62, 18] }, { t: 34, th: [84, 18], sh: [-4, 8], uaR: [8, -12], faR: [140, -8], uaL: [32, 22], faL: [62, 18] }] } },
+ { id: "spider_barra", n: "Curl spider con barra", g: "brazos", p: ["bi"], eq: "bench", lv: 2, hi: ["fa", "ua"], m: ["Bíceps"],
+   s: ["Túmbate boca abajo en un banco inclinado con el pecho apoyado.", "Deja los brazos colgando en vertical con la barra.", "Sube la barra doblando solo los codos.", "Baja despacio hasta estirar los brazos."],
+   e: ["Mover los hombros.", "Despegar el pecho del banco."], alt: "curl_barra",
+   a: { prop: "padChest barShort", keys: [{ t: 50, th: -14, sh: -14, fo: 70, ua: [0, 8], fa: [0, 8] }, { t: 50, th: -14, sh: -14, fo: 70, ua: [4, 8], fa: [142, 8] }] } },
+ { id: "spider_m", n: "Curl spider con mancuernas", g: "brazos", p: ["bi"], eq: "bench", lv: 2, hi: ["fa", "ua"], m: ["Bíceps"],
+   s: ["Túmbate boca abajo en un banco inclinado con el pecho apoyado.", "Deja los brazos colgando con una mancuerna en cada mano.", "Sube las mancuernas doblando solo los codos.", "Baja despacio hasta estirar los brazos."],
+   e: ["Mover los hombros.", "Despegar el pecho del banco."], alt: "spider_barra",
+   a: { prop: "padChest db2", keys: [{ t: 50, th: -14, sh: -14, fo: 70, ua: [0, 10], fa: [0, 10] }, { t: 50, th: -14, sh: -14, fo: 70, ua: [4, 10], fa: [142, 10] }] } },
+ { id: "scott_barra", n: "Curl en banco Scott con barra", g: "brazos", p: ["bi"], eq: "bench", lv: 1, hi: ["fa", "ua"], m: ["Bíceps"],
+   s: ["Siéntate en el banco Scott con la parte de atrás de los brazos sobre el cojín.", "Agarra la barra con las palmas hacia arriba.", "Sube la barra doblando los codos.", "Baja despacio sin estirar del todo de golpe."],
+   e: ["Despegar los brazos del cojín.", "Soltar la barra de golpe abajo."], alt: "curl_barra",
+   a: { anchor: "pelvis", floors: { pelvis: 0.55 }, only: ["pelvis"], prop: "seat padUA barShort", keys: [{ t: 14, th: 88, sh: -4, ua: [58, 10], fa: [52, 10] }, { t: 14, th: 88, sh: -4, ua: [58, 10], fa: [168, 8] }] } },
+ { id: "scott_m", n: "Curl en banco Scott con mancuernas", g: "brazos", p: ["bi"], eq: "bench", lv: 1, hi: ["fa", "ua"], m: ["Bíceps"],
+   s: ["Siéntate en el banco Scott con la parte de atrás de los brazos sobre el cojín.", "Una mancuerna en cada mano, palmas hacia arriba.", "Sube las mancuernas doblando los codos.", "Baja despacio."],
+   e: ["Despegar los brazos del cojín.", "Dejar caer el peso abajo."], alt: "scott_barra",
+   a: { anchor: "pelvis", floors: { pelvis: 0.55 }, only: ["pelvis"], prop: "seat padUA db2", keys: [{ t: 14, th: 88, sh: -4, ua: [58, 12], fa: [52, 12] }, { t: 14, th: 88, sh: -4, ua: [58, 12], fa: [168, 10] }] } },
+ { id: "curl_maquina", n: "Curl de bíceps en máquina", g: "brazos", p: ["bi"], eq: "machine", lv: 1, hi: ["fa", "ua"], m: ["Bíceps"],
+   s: ["Siéntate y apoya la parte de atrás de los brazos en el cojín.", "Agarra las asas con las palmas hacia arriba.", "Sube doblando los codos.", "Baja despacio sin soltar el peso de golpe."],
+   e: ["Levantarte del asiento.", "Despegar los brazos del cojín."], alt: "curl",
+   a: { anchor: "pelvis", floors: { pelvis: 0.55 }, only: ["pelvis"], prop: "seat padUA handles", keys: [{ t: 14, th: 88, sh: -4, ua: [58, 12], fa: [52, 12] }, { t: 14, th: 88, sh: -4, ua: [58, 12], fa: [168, 10] }] } },
+ { id: "curl_polea", n: "Curl de bíceps en polea", g: "brazos", p: ["bi"], eq: "cable", lv: 1, hi: ["fa", "ua"], m: ["Bíceps", "Antebrazos"],
+   s: ["De pie frente a la polea baja, agarra la barra con las palmas hacia arriba.", "Codos pegados al cuerpo.", "Sube la barra doblando los codos.", "Baja despacio sin balancearte."],
+   e: ["Balancear la espalda.", "Adelantar los codos."], alt: "curl_barra",
+   a: { prop: "cable", cable: [0, 0.3, 0.6], handle: 0.32, keys: [{ ua: [3, 10], fa: [5, 10] }, { ua: [10, 10], fa: [150, 8] }] } },
+ { id: "curl_martillo_polea", n: "Curl martillo en polea con cuerda", g: "brazos", p: ["bi"], eq: "cable", lv: 1, hi: ["fa", "ua"], m: ["Bíceps", "Antebrazos"],
+   s: ["De pie frente a la polea baja, agarra la cuerda con las palmas mirándose.", "Codos pegados al cuerpo.", "Sube la cuerda doblando los codos.", "Baja despacio."],
+   e: ["Balancear la espalda.", "Adelantar los codos."], alt: "curl_martillo",
+   a: { prop: "cable", cable: [0, 0.3, 0.6], handle: 0.12, keys: [{ ua: [3, 10], fa: [5, 10] }, { ua: [10, 10], fa: [150, 8] }] } },
+ { id: "curl_invertido_polea", n: "Curl invertido en polea", g: "brazos", p: ["bi"], eq: "cable", lv: 1, hi: ["fa", "ua"], m: ["Antebrazos", "Bíceps"],
+   s: ["De pie frente a la polea baja, agarra la barra con las palmas hacia atrás.", "Codos pegados al cuerpo.", "Sube la barra con las muñecas rectas.", "Baja despacio."],
+   e: ["Doblar las muñecas.", "Balancear la espalda."], alt: "curl_invertido",
+   a: { prop: "cable", cable: [0, 0.3, 0.6], handle: 0.32, keys: [{ ua: [3, 10], fa: [5, 10] }, { ua: [10, 10], fa: [150, 8] }] } },
+ { id: "curl_polea_1", n: "Curl en polea a una mano", g: "brazos", p: ["bi"], eq: "cable", lv: 1, hi: ["fa", "ua"], m: ["Bíceps"],
+   s: ["De pie junto a la polea baja, agarra el asa con una mano.", "Codo pegado al cuerpo.", "Sube el asa doblando el codo.", "Baja despacio y cambia de brazo al terminar."],
+   e: ["Girar el cuerpo.", "Adelantar el codo."], alt: "curl",
+   a: { prop: "cable", hand: "R", cable: [-0.2, 0.3, 0.6], handle: 0.08, keys: [{ uaR: [3, 8], faR: [5, 8], uaL: [4, 10], faL: [6, 10] }, { uaR: [10, 8], faR: [150, 6], uaL: [4, 10], faL: [6, 10] }] } },
+ { id: "curl_polea_espalda", n: "Curl en polea por detrás del cuerpo", g: "brazos", p: ["bi"], eq: "cable", lv: 2, hi: ["fa", "ua"], m: ["Bíceps"],
+   s: ["De espaldas a la polea baja, agarra el asa con una mano.", "Da un paso adelante para que el brazo quede un poco por detrás del cuerpo.", "Sube el asa doblando el codo, sin moverlo.", "Baja despacio y cambia de brazo al terminar."],
+   e: ["Adelantar el codo.", "Girar el tronco."], alt: "curl_polea_1",
+   a: { prop: "cable", hand: "R", cable: [-0.2, 0.3, -0.6], post: -0.7, handle: 0.08, keys: [{ t: 6, thL: 14, shL: 2, thR: -10, shR: -12, uaR: [-22, 6], faR: [-16, 6], uaL: [4, 10], faL: [6, 10] }, { t: 6, thL: 14, shL: 2, thR: -10, shR: -12, uaR: [-20, 6], faR: [128, 4], uaL: [4, 10], faL: [6, 10] }] } },
+ { id: "curl_polea_alta", n: "Curl en polea alta a dos manos", g: "brazos", p: ["bi"], eq: "cable", lv: 2, hi: ["fa", "ua"], m: ["Bíceps"],
+   s: ["De pie entre dos poleas altas, agarra un asa con cada mano.", "Brazos estirados hacia los lados, a la altura de los hombros.", "Dobla los codos llevando las manos hacia las orejas.", "Vuelve despacio sin bajar los codos."],
+   e: ["Bajar los codos.", "Inclinar el cuerpo."], alt: "curl_polea",
+   a: { prop: "cable2", keys: [{ ua: [0, 86], fa: [0, 86] }, { ua: [0, 86], fa: [178, 4] }] } },
+ { id: "curl_trx", n: "Curl de bíceps en suspensión", g: "brazos", p: ["bi"], eq: "trx", lv: 1, hi: ["fa", "ua"], m: ["Bíceps", "Espalda"],
+   s: ["De cara al anclaje, agarra las asas con las palmas hacia arriba.", "Inclínate hacia atrás con el cuerpo recto y los brazos estirados.", "Dobla los codos y lleva las manos hacia la frente.", "Vuelve despacio estirando los brazos."],
+   e: ["Hundir la cadera.", "Bajar los codos al subir."], alt: "curl",
+   a: { prop: "cable", cable: [0, 2.3, 1.15], post: 1.25, handle: 0.12, keys: [{ t: -28, th: 28, sh: 28, fo: 120, ua: [118, 10], fa: [118, 10] }, { t: -20, th: 20, sh: 20, fo: 112, ua: [112, 10], fa: [212, 8] }] } },
+ { id: "curl_kb", n: "Curl con pesa rusa", g: "brazos", p: ["bi"], eq: "kb", lv: 1, hi: ["fa", "ua"], m: ["Bíceps", "Antebrazos"],
+   s: ["De pie, una pesa rusa en cada mano agarrada por el asa.", "Codos pegados al cuerpo.", "Sube las pesas doblando los codos.", "Baja despacio sin balancearte."],
+   e: ["Balancear el cuerpo.", "Dejar que la pesa tire de la muñeca."], alt: "curl",
+   a: { prop: "kb2", keys: [{ ua: [2, 8], fa: [6, 8] }, { ua: [10, 8], fa: [150, 6] }] } },
+ { id: "curl_banda", n: "Curl martillo con banda elástica", g: "brazos", p: ["bi"], eq: "band", lv: 1, hi: ["fa", "ua"], m: ["Bíceps", "Antebrazos"],
+   s: ["Pisa la banda con los dos pies y agarra un extremo con cada mano.", "Palmas mirándose y codos pegados al cuerpo.", "Sube las manos doblando los codos.", "Baja despacio sin dejar que la banda tire de ti."],
+   e: ["Soltar de golpe al bajar.", "Adelantar los codos."], alt: "curl_martillo",
+   a: { prop: "band", keys: [{ ua: [2, 8], fa: [6, 8] }, { ua: [10, 8], fa: [150, 6] }] } },
+ { id: "curl_disco", n: "Curl de bíceps con disco", g: "brazos", p: ["bi"], eq: "plate", lv: 1, hi: ["fa", "ua"], m: ["Bíceps", "Antebrazos"],
+   s: ["De pie, sujeta un disco por los lados con las dos manos.", "Codos pegados al cuerpo.", "Sube el disco doblando los codos.", "Baja despacio."],
+   e: ["Balancear la espalda.", "Adelantar los codos."], alt: "curl",
+   a: { prop: "plateHand", keys: [{ ua: [3, 3], fa: [5, 1] }, { ua: [10, 3], fa: [150, 1] }] } },
  { id: "prensa", n: "Prensa de piernas", g: "pierna", p: ["quad_machine", "squat"], eq: "machine", lv: 1, hi: ["thigh", "pelvis"], m: ["Cuádriceps", "Glúteos"],
    s: ["Siéntate con la espalda apoyada y los pies en la plataforma, a la anchura de los hombros.", "Quita los seguros y baja doblando las rodillas.", "Baja hasta que las rodillas formen unos 90 grados.", "Empuja sin llegar a bloquear las rodillas."],
    e: ["Despegar la zona lumbar del respaldo.", "Bloquear las rodillas arriba."], alt: "sentadilla_goblet",
@@ -578,7 +686,7 @@ const EX = [
 ];
 const byId = Object.fromEntries(EX.map(e => [e.id, e]));
 const GROUPS = { pierna: "Pierna", gluteo: "Glúteo", pecho: "Pecho", espalda: "Espalda", hombro: "Hombro", brazos: "Brazos", core: "Core", cardio: "Cardio" };
-const EQ = { none: "Sin material", chair: "Silla", db: "Mancuernas", bar: "Barra", bench: "Banco", pull: "Barra de dominadas", cable: "Polea", machine: "Máquina", dip: "Paralelas", cardio: "Máquina de cardio", trx: "Cintas de suspensión" };
+const EQ = { none: "Sin material", chair: "Silla", db: "Mancuernas", bar: "Barra", bench: "Banco", pull: "Barra de dominadas", cable: "Polea", machine: "Máquina", dip: "Paralelas", cardio: "Máquina de cardio", trx: "Cintas de suspensión", kb: "Pesa rusa", band: "Banda elástica", plate: "Disco" };
 
 // ---------- options ----------
 const OPT = {
@@ -606,7 +714,7 @@ $("dietLink").innerHTML = diet && diet.profile && diet.profile.goal ? "He elegid
 
 // ---------- routine generator ----------
 const AVAIL = { casa: ["none", "chair"], casa_m: ["none", "chair", "db"], gym: ["none", "chair", "db", "bar", "bench", "pull", "cable", "machine", "dip", "cardio"] };
-const PREF = { casa: { none: 2, chair: 2 }, casa_m: { db: 3, none: 2, chair: 2 }, gym: { bar: 4, bench: 4, pull: 4, cable: 4, machine: 4, dip: 3, cardio: 4, db: 3, trx: 2, none: 1, chair: 1 } };
+const PREF = { casa: { none: 2, chair: 2 }, casa_m: { db: 3, kb: 2, band: 2, none: 2, chair: 2 }, gym: { bar: 4, bench: 4, pull: 4, cable: 4, machine: 4, dip: 3, cardio: 4, db: 3, trx: 2, kb: 2, plate: 1, band: 1, none: 1, chair: 1 } };
 // one session per muscle group: [name, slots by priority]
 const SES = {
   sup: ["Tren superior", ["chest_press", "row", "sh_press", "vpull", "chest_incline", "tri", "bi", "sh_lat"]],
@@ -736,7 +844,7 @@ function renderLog() {
     const l = lastFor(it.id), ex = byId[it.id];
     const lastTxt = l ? `Última vez: ${l.kg ? l.kg + " kg × " : ""}${l.reps || "?"}` : "Primera vez";
     return `<div class="ex">${img(it.id)}<div><b>${esc(ex.n)}</b><small>${esc(rxText(it))} · ${esc(lastTxt)}</small></div>
-      <div class="f">${ex.eq === "none" || ex.eq === "chair" || ex.u === "time" ? `<span></span>` : `<input type="number" min="0" step="0.5" inputmode="decimal" id="kg-${i}" placeholder="kg" aria-label="Kilos en ${esc(ex.n)}" value="${l && l.kg ? l.kg : ""}">`}
+      <div class="f">${ex.eq === "none" || ex.eq === "chair" || ex.eq === "band" || ex.u === "time" ? `<span></span>` : `<input type="number" min="0" step="0.5" inputmode="decimal" id="kg-${i}" placeholder="kg" aria-label="Kilos en ${esc(ex.n)}" value="${l && l.kg ? l.kg : ""}">`}
       <input type="number" min="0" inputmode="numeric" id="rp-${i}" placeholder="${ex.eq === "cardio" ? "min" : ex.u === "time" ? "seg" : "rep"}" aria-label="Repeticiones en ${esc(ex.n)}">
       <label class="chk"><input type="checkbox" id="ok-${i}">Hecho</label></div></div>`;
   }).join("");
@@ -1006,6 +1114,12 @@ function buildProps(ex) {
     if (p === "db2") { out.dbL = dumb(); out.dbR = dumb(); }
     if (p === "db1") out.db1 = dumb(true);
     if (p === "dbR") out.dbR = dumb(true);
+    if (p === "kb2") { const kb = () => { const g = new T.Group(); const b = mk(new T.SphereGeometry(0.075, 20, 14), plate); b.position.y = -0.1; g.add(b); const h = mk(new T.TorusGeometry(0.045, 0.011, 8, 18), metal); h.position.y = -0.03; g.add(h); return put(g); }; out.kbL = kb(); out.kbR = kb(); }
+    if (p === "plateHand") { out.pH = mk(new T.CylinderGeometry(0.15, 0.15, 0.035, 26), plate); out.pH.rotation.x = Math.PI / 2; put(out.pH); }
+    if (p === "band") { const bm = new T.MeshToonMaterial({ color: 0xff6d1a }); out.bandL = rod(0.008, bm); out.bandR = rod(0.008, bm); }
+    if (p === "cable2") { for (const x of [-0.95, 0.95]) { const post = mk(new T.BoxGeometry(0.12, 2.1, 0.12), metal); post.position.set(x, 1.05, 0); put(post); } out.w2L = rod(0.005, metal); out.w2R = rod(0.005, metal); }
+    if (p === "padUA") { out.padUA = put(mk(new T.BoxGeometry(0.44, 0.06, 0.26), pad)); out.padUAPost = rod(0.03, metal); }
+    if (p === "padChest") { out.padC = put(mk(new T.BoxGeometry(0.34, 0.06, 0.75), pad)); out.padCPost = rod(0.035, metal); }
     if (p === "plateHip") { out.plateHip = mk(new T.CylinderGeometry(0.16, 0.16, 0.04, 24), plate); out.plateHip.rotation.x = Math.PI / 2; put(out.plateHip); }
     if (p === "bench") { const b = mk(new T.BoxGeometry(0.32, 0.06, 1.15), pad); b.position.set(0, 0.41, -0.32); put(b); const leg = mk(new T.BoxGeometry(0.22, 0.38, 0.9), metal); leg.position.set(0, 0.19, -0.32); put(leg); }
     if (p === "benchCross") out.benchCross = put(mk(new T.BoxGeometry(1.1, 0.42, 0.36), pad));
@@ -1079,12 +1193,18 @@ function pose(ex, pts) {
   if (PR.bar) { if (/barHip/.test(ex.a.prop)) PR.bar.position.set(pts.pelvis[0], pts.pelvis[1] + 0.17, pts.pelvis[2] + 0.02); else PR.bar.position.set(0, hm[1], hm[2]); }
   if (PR.dbL) PR.dbL.position.set(...pts.handL);
   if (PR.dbR) PR.dbR.position.set(...pts.handR);
+  if (PR.kbL) { PR.kbL.position.set(...pts.handL); PR.kbR.position.set(...pts.handR); }
+  if (PR.pH) PR.pH.position.set(hm[0], hm[1] + 0.02, hm[2]);
+  if (PR.bandL) for (const S of ["L", "R"]) placeSeg(PR["band" + S], [pts["ankle" + S][0], 0.02, pts["ankle" + S][2] + 0.05], pts["hand" + S]);
+  if (PR.w2L) { placeSeg(PR.w2L, [0.95, 1.95, 0], pts.handL); placeSeg(PR.w2R, [-0.95, 1.95, 0], pts.handR); }
+  if (PR.padUA) { const sm = mid(pts.shL, pts.shR), em = mid(pts.elL, pts.elR), d = V(em[0] - sm[0], em[1] - sm[1], em[2] - sm[2]).normalize(), c = [sm[0] + (em[0] - sm[0]) * 0.72, sm[1] + (em[1] - sm[1]) * 0.72, sm[2] + (em[2] - sm[2]) * 0.72]; PR.padUA.quaternion.setFromUnitVectors(V(0, 0, 1), d); const n = V(0, 1, 0).applyQuaternion(PR.padUA.quaternion); PR.padUA.position.set(c[0] - n.x * 0.075, c[1] - n.y * 0.075, c[2] - n.z * 0.075); const top = PR.padUA.position.y - 0.05; PR.padUAPost.scale.y = Math.max(top, 0.01); PR.padUAPost.position.set(0, top / 2, PR.padUA.position.z); }
   if (PR.plateHip) PR.plateHip.position.set(pts.pelvis[0], pts.pelvis[1] - 0.2, pts.pelvis[2] + 0.2);
   if (PR.db1) PR.db1.position.set(0, hm[1] + 0.02, hm[2]);
   if (PR.chair) { if (PR.chairMode === "chairFootR") PR.chair.position.set(pts.toeR[0], 0, pts.ankleR[2] - 0.05); else if (PR.chairMode === "chairHandsF") PR.chair.position.set(0, 0, pts.handL[2] + 0.13); else if (PR.chairMode === "chairFeet") PR.chair.position.set(0, 0, (pts.toeL[2] + pts.toeR[2]) / 2 - 0.04); else PR.chair.position.set(0, 0, pts.handL[2] - 0.14); }
   if (PR.benchCross) PR.benchCross.position.set(0, 0.21, pts.chest[2] - 0.02);
   const tv = V(...td).normalize(), front = V(0, -tv.z, tv.y);
   if (PR.seat) { const top = pts.pelvis[1] - 0.12; PR.seat.scale.set(0.46, 0.06, 0.44); PR.seat.position.set(0, top - 0.03, pts.pelvis[2] + 0.04); PR.seatPost.scale.y = Math.max(top - 0.06, 0.01); PR.seatPost.position.set(0, (top - 0.06) / 2, pts.pelvis[2] + 0.04); }
+  if (PR.padC) { const c = pts.chest; PR.padC.quaternion.setFromUnitVectors(V(0, 0, 1), V(0, tv.y, tv.z).normalize().negate()); PR.padC.quaternion.setFromUnitVectors(V(0, 0, -1), tv); PR.padC.position.set(c[0] + front.x * 0.15 - tv.x * 0.1, c[1] + front.y * 0.15 - tv.y * 0.1, c[2] + front.z * 0.15 - tv.z * 0.1); const top = PR.padC.position.y - 0.25; PR.padCPost.scale.y = Math.max(top, 0.01); PR.padCPost.position.set(0, top / 2, PR.padC.position.z + 0.15); }
   if (PR.back) { const m = mid(pts.pelvis, pts.neck); PR.back.position.set(m[0] - front.x * 0.2, m[1] - front.y * 0.2, m[2] - front.z * 0.2); PR.back.quaternion.setFromUnitVectors(V(0, 1, 0), tv); }
   const hc = ex.a.hand ? pts["hand" + ex.a.hand] : hm;
   if (PR.wire) { placeSeg(PR.wire, ex.a.cable, hc); PR.handle.position.set(...hc); PR.handle.scale.y = ex.a.handle || 0.25; }
