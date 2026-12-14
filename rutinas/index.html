@@ -105,7 +105,7 @@ dialog::backdrop{background:rgba(3,22,20,.6);backdrop-filter:blur(3px)}
 .info ol,.info ul{margin:6px 0 0;padding-left:20px}
 .info li{margin:4px 0}
 .mus{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
-.mus span{font-size:13px;font-weight:700;border-radius:99px;padding:3px 10px;background:color-mix(in srgb,var(--hot) 14%,transparent);color:light-dark(#b54708,#ffb072)}
+.mus span{font-size:13px;font-weight:700;border-radius:99px;padding:3px 10px;background:color-mix(in srgb,#1d5cff 13%,transparent);color:light-dark(#1d4ed8,#93b4ff)}
 .rx{margin-top:12px;font-weight:700;background:var(--panel);border-radius:12px;padding:10px 12px}
 input[type=text]{font-size:16px;background:var(--bg);border:1.5px solid var(--line);border-radius:12px;padding:8px 12px}
 button:disabled{opacity:.4;cursor:default}
@@ -884,7 +884,7 @@ const GICON = { pierna: "M9 3v7l-2 11h3l2-8 2 8h3l-2-11V3", gluteo: "M5 8c0 7 3 
 function renderLib() {
   $("filters").innerHTML = [["todos", "Todos"], ...Object.entries(GROUPS)].map(([k, l]) => `<button type="button" data-f="${k}" aria-pressed="${filt === k}">${l}</button>`).join("");
   const list = EX.filter(e => filt === "todos" || e.g === filt);
-  $("lib").innerHTML = list.map((e, i) => `<button class="lc" type="button" data-see="${e.id}" style="--i:${Math.min(i, 30)}"><img class="lt" src="img/${e.id}.webp?v=3" alt="" width="60" height="60" loading="lazy" decoding="async"><span><b>${esc(e.n)}</b><small>${GROUPS[e.g]} · ${EQ[e.eq]} · ${["", "Principiante", "Intermedio", "Avanzado"][e.lv]}</small></span><span class="arr" aria-hidden="true">›</span></button>`).join("");
+  $("lib").innerHTML = list.map((e, i) => `<button class="lc" type="button" data-see="${e.id}" style="--i:${Math.min(i, 30)}"><img class="lt" src="img/${e.id}.webp?v=4" alt="" width="60" height="60" loading="lazy" decoding="async"><span><b>${esc(e.n)}</b><small>${GROUPS[e.g]} · ${EQ[e.eq]} · ${["", "Principiante", "Intermedio", "Avanzado"][e.lv]}</small></span><span class="arr" aria-hidden="true">›</span></button>`).join("");
 }
 function fillThumbs() { for (const el of document.querySelectorAll("img[data-thumb]")) { const t = thumbs[el.dataset.thumb]; if (t && el.getAttribute("src") !== t) el.src = t; } }
 function renderAll() { renderPlan(); renderLog(); renderLib(); fillThumbs(); }
@@ -1215,10 +1215,10 @@ function setupLooks(H) {
 function paintMuscles(H, ex) {
   if (H.hl === ex.id) return; H.hl = ex.id;
   const T = three.T, on = [...new Set((ex.m || []).flatMap(n => MUSMAP[n] || []))].filter(k => H.mus[k]), at = H.body.geometry.attributes.tint, out = at.array, base = H.base;
-  const hot = new T.Color(0xe0763c).convertSRGBToLinear(), n = out.length / 4;
+  const hot = new T.Color(0x1d5cff).convertSRGBToLinear(), n = out.length / 4;
   for (let i = 0; i < n; i++) {
     let w = 0; for (const k of on) w = Math.max(w, H.mus[k][i]);
-    const a = base[i * 4 + 3], k = w * 0.5;
+    const a = base[i * 4 + 3], k = w * 0.88;
     for (let j = 0; j < 3; j++) out[i * 4 + j] = (a > 0 ? base[i * 4 + j] : hot.toArray()[j]) * (1 - k) + hot.toArray()[j] * k;
     out[i * 4 + 3] = Math.max(a, k);
   }
@@ -1380,7 +1380,7 @@ function frameFor(ex) {
   }
   let mn = [9, 9, 9], mx = [-9, -9, -9];
   for (const p of [pA, pB]) for (const k in p) if (!/^fd/.test(k)) for (let i = 0; i < 3; i++) { mn[i] = Math.min(mn[i], p[k][i]); mx[i] = Math.max(mx[i], p[k][i]); }
-  mn[1] = Math.min(mn[1], 0); if (ex.a.hang) mx[1] = Math.max(mx[1], ex.a.hang + 0.1);
+  mx[1] += 0.12; mn[1] = Math.min(mn[1], 0); if (ex.a.hang) mx[1] = Math.max(mx[1], ex.a.hang + 0.1);
   const c = [(mn[0] + mx[0]) / 2, (mn[1] + mx[1]) / 2, (mn[2] + mx[2]) / 2], size = Math.max(mx[1] - mn[1], (mx[2] - mn[2]) * 0.9, 1.1);
   return { A, B, pA, pB, cmp, c, dist: size * 1.6 + 0.55 };
 }
