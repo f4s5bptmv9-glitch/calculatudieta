@@ -215,6 +215,7 @@ body.sub .hero,body.sub [data-main]{display:none}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.js .rv{opacity:1;transform:none}}
 .brandrow{display:flex;justify-content:space-between;align-items:center;gap:12px 16px;flex-wrap:wrap;margin-bottom:22px}.brandrow .tabs{margin:0}.logo{display:inline-flex;align-items:center;gap:12px;color:#fff;text-decoration:none;border-radius:12px}.logo .lm{width:50px;height:auto;display:block;transition:transform .4s cubic-bezier(.2,.8,.2,1)}.logo:hover .lm{transform:rotate(-6deg) scale(1.06)}.logo span{font-weight:500;font-size:19px;letter-spacing:.34em}.logo:focus-visible{outline:3px solid #fff;outline-offset:4px}
 </style>
+<script>try{const s=sessionStorage.getItem("swin");if(s){sessionStorage.removeItem("swin");document.documentElement.classList.add("swin");document.documentElement.style.setProperty("--swx",s);setTimeout(()=>document.documentElement.classList.remove("swin"),400)}}catch(_){}</script>
 </head>
 <body>
 <header class="band hero">
@@ -1628,6 +1629,68 @@ $("goOpts").addEventListener("click", e => { e.preventDefault(); $("opts").scrol
 renderAll();
 if (window.THREE) startHero();
 }
+</script>
+<div class="swh" id="swh" aria-hidden="true"><span>‹ Dieta</span></div>
+<style>
+.swh{position:fixed;top:50%;left:10px;z-index:60;transform:translateY(-50%) scale(.8);opacity:0;pointer-events:none;transition:opacity .15s,transform .15s}
+.swh span{display:inline-flex;align-items:center;gap:6px;padding:10px 16px;border-radius:99px;background:#0f766e;color:#fff;font:700 15px/1.2 Figtree,system-ui,sans-serif;box-shadow:0 8px 24px rgba(0,0,0,.22)}
+.swh.go span{background:#99f6e4;color:#053d38}
+.swtip{position:fixed;left:50%;bottom:calc(18px + env(safe-area-inset-bottom));z-index:60;transform:translateX(-50%);padding:10px 16px;border-radius:99px;background:rgba(5,61,56,.92);color:#fff;font:700 14px/1.2 Figtree,system-ui,sans-serif;white-space:nowrap;pointer-events:none;animation:swtip 3.6s ease forwards}
+@keyframes swtip{0%{opacity:0;transform:translate(-50%,10px)}12%,80%{opacity:1;transform:translate(-50%,0)}100%{opacity:0;transform:translate(-50%,10px)}}
+@keyframes swin{from{opacity:.4;transform:translateX(var(--swx,0))}to{opacity:1;transform:none}}
+html.swin body{animation:swin .32s cubic-bezier(.2,.8,.2,1)}
+@media (prefers-reduced-motion:reduce){html.swin body{animation:none}.swtip{animation-duration:4s}}
+</style>
+<script>
+// swipe sideways with a finger to move between Dieta and Rutinas; the page follows the finger and slides away
+(() => {
+  if (!matchMedia("(pointer:coarse)").matches) return;
+  const TO = "../", DIR = 1, hint = document.getElementById("swh"), body = document.body;
+  // the hint lives outside the body so it stays put while the page slides
+  document.documentElement.appendChild(hint);
+  let x0 = 0, y0 = 0, t0 = 0, dx = 0, mode = 0, busy = false;
+  const blocked = el => {
+    if (document.querySelector("dialog[open]")) return true;
+    for (let e = el; e && e !== body; e = e.parentElement) {
+      if (/^(CANVAS|INPUT|TEXTAREA|SELECT|VIDEO)$/.test(e.tagName) || e.isContentEditable || e.classList.contains("noswipe")) return true;
+      const ox = getComputedStyle(e).overflowX; if ((ox === "auto" || ox === "scroll") && e.scrollWidth > e.clientWidth + 2) return true;
+    }
+    return false;
+  };
+  const show = d => {
+    const go = d * DIR > 0, k = go ? Math.min(Math.abs(d), 140) / 140 : 0, move = go ? d * 0.45 : d * 0.12;
+    body.style.transform = "translateX(" + move + "px)"; body.style.opacity = String(1 - k * 0.25);
+    hint.style.opacity = String(k); hint.style.transform = "translateY(-50%) scale(" + (0.8 + k * 0.2) + ")"; hint.classList.toggle("go", k >= 0.64);
+  };
+  const reset = () => { body.style.transition = "transform .25s cubic-bezier(.2,.8,.2,1),opacity .25s"; show(0); setTimeout(() => { body.style.transition = ""; body.style.transform = ""; body.style.opacity = ""; }, 260); };
+  addEventListener("touchstart", e => {
+    if (busy || e.touches.length !== 1) { mode = -1; return; }
+    const t = e.touches[0]; x0 = t.clientX; y0 = t.clientY; t0 = performance.now(); dx = 0;
+    // leave the screen edges to the phone's own back gesture
+    mode = (x0 < 20 || x0 > innerWidth - 20 || blocked(e.target)) ? -1 : 0;
+  }, { passive: true });
+  addEventListener("touchmove", e => {
+    if (mode < 0) return;
+    const t = e.touches[0], ddx = t.clientX - x0, ddy = t.clientY - y0;
+    if (mode === 0) { if (Math.abs(ddx) < 12 && Math.abs(ddy) < 12) return; mode = Math.abs(ddx) > Math.abs(ddy) * 1.6 ? 1 : -1; if (mode < 0) return; }
+    e.preventDefault(); dx = ddx; show(dx);
+  }, { passive: false });
+  const end = () => {
+    if (mode !== 1) { mode = 0; return; } mode = 0;
+    const v = Math.abs(dx) / Math.max(1, performance.now() - t0);
+    if (dx * DIR > 0 && (Math.abs(dx) > 110 || (Math.abs(dx) > 50 && v > 0.45))) {
+      busy = true; hint.classList.add("go");
+      try { sessionStorage.setItem("swin", DIR > 0 ? "-40vw" : "40vw"); localStorage.setItem("swtip", "1"); } catch (_) {}
+      body.style.transition = "transform .22s ease-in,opacity .22s ease-in"; body.style.transform = "translateX(" + (DIR * 60) + "vw)"; body.style.opacity = "0";
+      setTimeout(() => { location.href = TO; }, 200);
+      // coming back with the browser's back button shows the page as it was
+      addEventListener("pageshow", ev => { if (ev.persisted) { busy = false; body.style.transition = ""; body.style.transform = ""; body.style.opacity = ""; hint.style.opacity = "0"; } }, { once: true });
+    } else reset();
+  };
+  addEventListener("touchend", end); addEventListener("touchcancel", () => { if (mode === 1) reset(); mode = 0; });
+  // once, tell touch users the gesture exists
+  try { if (!localStorage.getItem("swtip")) { localStorage.setItem("swtip", "1"); setTimeout(() => { const d = document.createElement("div"); d.className = "swtip"; d.textContent = "‹ Desliza a la derecha para volver a tu dieta"; body.appendChild(d); setTimeout(() => d.remove(), 4000); }, 2500); } } catch (_) {}
+})();
 </script>
 </body>
 </html>
