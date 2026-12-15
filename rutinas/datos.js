@@ -1,0 +1,129 @@
+// Datos de Rutinas: estado guardado, migración desde la versión anterior, generador, entrenamiento y progreso.
+// Sin DOM: se prueba en Node (tests/datos.test.js).
+const KEY2 = "higea-rutina-v2", KEY1 = "ctd-rutina-v1";
+
+// ---------- generador (el mismo de la versión anterior) ----------
+const AVAIL = { casa: ["none", "chair"], casa_m: ["none", "chair", "db"], gym: ["none", "chair", "db", "bar", "bench", "pull", "cable", "machine", "dip", "cardio"] };
+const PREF = { casa: { none: 2, chair: 2 }, casa_m: { db: 3, kb: 2, band: 2, none: 2, chair: 2 }, gym: { bar: 4, bench: 4, pull: 4, cable: 4, machine: 4, dip: 3, cardio: 4, db: 3, trx: 2, kb: 2, plate: 1, band: 1, none: 1, chair: 1 } };
+// one session per muscle group: [name, slots by priority]
+const SES = {
+  sup: ["Tren superior", ["chest_press", "row", "sh_press", "vpull", "chest_incline", "tri", "bi", "sh_lat"]],
+  inf: ["Tren inferior y abdomen", ["squat", "hinge", "lunge", "quad_iso", "ham", "calves", "core", "core"]],
+  full: ["Cuerpo completo y cardio", ["squat", "chest_press", "row", "hinge", "cardio", "sh_press", "core", "bi"]],
+  pt: ["Pecho y tríceps", ["chest_press", "chest_incline", "chest_fly", "tri", "tri", "chest_press", "core", "tri"]],
+  eb: ["Espalda y bíceps", ["vpull", "row", "row", "rear", "bi", "bi", "core", "vpull"]],
+  pg: ["Pierna y glúteo", ["squat", "quad_machine", "hinge", "lunge", "quad_iso", "ham", "glute", "calves"]],
+  hac: ["Hombro, abdomen y cardio", ["sh_press", "sh_lat", "rear", "core", "core", "cardio", "sh_press", "core"]],
+  cuad: ["Pierna (cuádriceps)", ["squat", "quad_machine", "lunge", "quad_iso", "calves", "core", "squat", "core"]],
+  gf: ["Glúteo, femoral y cardio", ["hinge", "glute", "ham", "lunge", "cardio", "core", "glute", "calves"]],
+  pecho: ["Pecho", ["chest_press", "chest_incline", "chest_fly", "chest_press", "core", "chest_incline", "core", "chest_fly"]],
+  esp: ["Espalda", ["vpull", "row", "row", "rear", "hinge", "vpull", "core", "rear"]],
+  ha: ["Hombro y abdomen", ["sh_press", "sh_lat", "rear", "sh_press", "core", "core", "sh_lat", "core"]],
+  bra: ["Brazos", ["bi", "tri", "bi", "tri", "bi", "tri", "core", "core"]]
+};
+const SPLITS = { 2: ["sup", "inf"], 3: ["sup", "inf", "full"], 4: ["pt", "eb", "pg", "hac"], 5: ["pt", "eb", "cuad", "ha", "gf"], 6: ["pecho", "esp", "cuad", "ha", "bra", "gf"] };
+const FALL = { chest_incline: ["chest_press"], chest_fly: ["chest_incline", "chest_press"], quad_machine: ["squat", "lunge"], quad_iso: ["lunge", "squat"], ham: ["hinge", "glute"], glute: ["hinge"], hinge: ["glute"], rear: ["row"], vpull: ["row"], bi: ["row"], tri: ["chest_press"], sh_lat: ["sh_press", "rear"], calves: ["core"], cardio: ["core"], sh_press: ["chest_incline", "chest_press"], row: ["rear"] };
+const ISO = new Set(["chest_fly", "quad_iso", "ham", "tri", "bi", "sh_lat", "rear", "calves"]);
+const WEEK = { 2: [1, 4], 3: [1, 3, 5], 4: [1, 2, 4, 5], 5: [1, 2, 3, 4, 5], 6: [1, 2, 3, 4, 5, 6] };
+const DAYN = ["Domingo", "Lunes", "Martes", "Miércoles", "Jueves", "Viernes", "Sábado"];
+const COUNT = { 30: 4, 45: 5, 60: 6, 90: 8 };
+function rx(ex, o, slot, k) {
+  const lv = +o.level;
+  if (ex.eq === "cardio") return { sets: 1, reps: (o.goal === "perder" ? 20 : 12) + " min", rest: 0 };
+  if (ex.u === "time") { const s = o.goal === "perder" ? 40 : lv === 1 ? 25 : lv === 2 ? 35 : 45; return { sets: 3, reps: s + " s", rest: o.goal === "perder" ? 30 : 45 }; }
+  const iso = ISO.has(slot);
+  if (o.goal === "fuerza") return k < 2 && !iso && ex.eq !== "none" && ex.eq !== "chair" ? { sets: lv === 1 ? 4 : 5, reps: "5", rest: 150 } : { sets: 3, reps: iso ? "10-12" : "6-8", rest: iso ? 75 : 120 };
+  if (o.goal === "perder") return { sets: 3, reps: iso ? "15" : "12-15", rest: 45 };
+  if (o.goal === "forma") return { sets: lv === 1 ? 2 : 3, reps: iso ? "12-15" : "10-12", rest: 60 };
+  return { sets: lv === 1 ? 3 : 4, reps: iso ? "10-15" : lv === 3 ? "6-10" : "8-12", rest: iso ? 60 : 90 };
+}
+// exercises can change every week, every 2 weeks or every calendar month
+const EPOCH = new Date(2026, 0, 5); // a Monday
+function rotInfo(rot, hoy) {
+  const now = new Date(hoy); now.setHours(0, 0, 0, 0);
+  if (rot === "0") return { p: 0, next: null };
+  if (rot === "4") return { p: now.getFullYear() * 12 + now.getMonth(), next: new Date(now.getFullYear(), now.getMonth() + 1, 1) };
+  const k = +rot, wk = Math.floor(Math.round((now - EPOCH) / 864e5) / 7), p = Math.floor(wk / k);
+  return { p: p + 1, next: new Date(EPOCH.getFullYear(), EPOCH.getMonth(), EPOCH.getDate() + (p + 1) * k * 7) };
+}
+function makePlan(o, hoy = new Date()) {
+  const n = COUNT[o.time], av = AVAIL[o.place], pref = PREF[o.place], rp = rotInfo(o.rot || "0", hoy).p;
+  return SPLITS[o.days].map((key, di) => {
+    const [name, slots] = SES[key], used = new Set(), items = [], seen = {};
+    for (const slot of [...slots, "core", "cardio", "core"]) {
+      if (items.length >= n) break;
+      seen[slot] = (seen[slot] || 0) + 1;
+      const ok = e => av.includes(e.eq) && e.lv <= +o.level && !used.has(e.id);
+      let cands = EX.filter(e => e.p.includes(slot) && ok(e));
+      for (const f of FALL[slot] || []) { if (cands.length) break; cands = EX.filter(e => e.p.includes(f) && ok(e)); }
+      if (!cands.length) continue;
+      cands.sort((a, b) => (pref[b.eq] || 0) - (pref[a.eq] || 0) || b.lv - a.lv);
+      const best = pref[cands[0].eq] || 0, top = cands.filter(c => (pref[c.eq] || 0) === best);
+      let ex = top[(di + seen[slot] - 1) % top.length];
+      if (rp) { const pool = cands.filter(c => (pref[c.eq] || 0) >= best - 1); let hs = 0; for (const ch of slot) hs = (hs * 31 + ch.charCodeAt(0)) | 0; ex = pool[((Math.imul(rp, 2654435761) ^ Math.imul(di + 1, 40503) ^ Math.imul(seen[slot], 69069) ^ hs) >>> 0) % pool.length]; }
+      used.add(ex.id);
+      items.push({ id: ex.id, slot, ...rx(ex, o, slot, items.length) });
+    }
+    return { name, items, finisher: o.goal === "perder" && !items.some(it => byId[it.id].g === "cardio") };
+  });
+}
+
+const DIAS_NOMBRE = DAYN;
+const fechaISO = d => { const x = new Date(d); return x.getFullYear() + "-" + String(x.getMonth() + 1).padStart(2, "0") + "-" + String(x.getDate()).padStart(2, "0"); };
+let seqId = 0;
+const nuevoId = () => "d" + Date.now().toString(36) + (seqId++).toString(36);
+
+function estadoVacio() { return { v: 2, perfil: null, dias: [], sesion: null, historial: [], prefs: { sonido: true, vibrar: true } }; }
+function tipo(ex) { return ex.eq === "cardio" ? "cardio" : ex.u === "time" ? "tiempo" : ex.eq === "none" || ex.eq === "chair" ? "libre" : "peso"; }
+// item de la versión anterior ({id, slot?, sets, reps, rest}) al formato nuevo
+const itemDeV1 = it => ({ id: it.id, slot: it.slot || (byId[it.id] ? byId[it.id].p[0] : ""), series: +it.sets || 1, reps: String(it.reps), descanso: +it.rest || 0 });
+
+// lo que la persona veía hoy en la versión anterior: plan generado (con rotación y cambios) o su rutina propia
+function planV1(R, hoy) {
+  if (R.opts.mode === "custom") return (R.custom && R.custom.days || []).map(d => ({ name: d.name, wd: d.wd, items: d.items.filter(it => byId[it.id]) }));
+  const swaps = R.swaps || {};
+  return makePlan(R.opts, hoy).map((d, di) => {
+    const ids = new Set(d.items.map(it => it.id));
+    d.items = d.items.map((it, j) => {
+      const s = swaps[di + ":" + it.id];
+      if (!s || !byId[s] || ids.has(s)) return it;
+      ids.add(s); return { ...rx(byId[s], R.opts, it.slot, j), id: s, slot: it.slot, orig: it.id };
+    });
+    d.wd = WEEK[R.opts.days][di];
+    return d;
+  });
+}
+function perfilDeV1(o) {
+  if (!o || !AVAIL[o.place]) return null;
+  return { lugar: o.place, objetivo: o.goal || "ganar", dias: +o.days || 3, tiempo: +o.time || 45, nivel: +o.level || 1 };
+}
+function migrarV1(R, hoy) {
+  const E = estadoVacio();
+  if (!R || typeof R !== "object") return E;
+  E.perfil = perfilDeV1(R.opts);
+  if (R.opts && (R.opts.mode === "custom" ? R.custom && R.custom.days && R.custom.days.length : E.perfil)) {
+    const o = Object.assign({ mode: "auto", rot: "0" }, R.opts);
+    E.dias = planV1(Object.assign({}, R, { opts: o }), hoy).map(d => ({ id: nuevoId(), nombre: d.name, wd: d.wd, items: d.items.map(itemDeV1) }));
+  }
+  for (const l of Array.isArray(R.log) ? R.log : []) {
+    const ej = (l.items || []).filter(x => byId[x.id] && (x.done || x.reps || x.kg)).map(x => ({ id: x.id, series: [{ kg: +x.kg || null, reps: +x.reps || null, secs: null, hecha: !!x.done }] }));
+    if (ej.length) E.historial.push({ fecha: l.date, nombre: l.day || "", inicio: null, fin: null, ejercicios: ej });
+  }
+  return E;
+}
+function cargarEstado(storage, hoy = new Date()) {
+  let E = null;
+  try { E = JSON.parse(storage.getItem(KEY2)); } catch (e) { E = null; }
+  if (E && E.v === 2) return Object.assign(estadoVacio(), E);
+  let R = null;
+  try { R = JSON.parse(storage.getItem(KEY1)); } catch (e) { R = null; }
+  return R ? migrarV1(R, hoy) : estadoVacio();
+}
+function guardar(storage, E) {
+  try { storage.setItem(KEY2, JSON.stringify(E)); } catch (e) {}
+  // la dieta lee los días de entreno de la clave antigua
+  let v1 = {};
+  try { v1 = JSON.parse(storage.getItem(KEY1)) || {}; } catch (e) { v1 = {}; }
+  v1.weekdays = E.dias.map(d => d.wd); v1.names = E.dias.map(d => d.nombre);
+  try { storage.setItem(KEY1, JSON.stringify(v1)); } catch (e) {}
+}

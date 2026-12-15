@@ -1,0 +1,587 @@
+{
+ "A": {
+  "R": {
+   "opts": {
+    "mode": "auto",
+    "place": "gym",
+    "goal": "ganar",
+    "days": "4",
+    "time": "60",
+    "level": "2",
+    "rot": "0"
+   },
+   "swaps": {},
+   "custom": {
+    "days": []
+   },
+   "log": []
+  },
+  "days": [
+   {
+    "name": "Pecho y tríceps",
+    "ids": [
+     "press_banca_cerrado",
+     "press_incl_m",
+     "contractora",
+     "press_frances",
+     "triceps_polea_cabeza",
+     "press_maquina"
+    ],
+    "items": [
+     {
+      "id": "press_banca_cerrado",
+      "slot": "chest_press",
+      "sets": 4,
+      "reps": "8-12",
+      "rest": 90
+     },
+     {
+      "id": "press_incl_m",
+      "slot": "chest_incline",
+      "sets": 4,
+      "reps": "8-12",
+      "rest": 90
+     },
+     {
+      "id": "contractora",
+      "slot": "chest_fly",
+      "sets": 4,
+      "reps": "10-15",
+      "rest": 60
+     },
+     {
+      "id": "press_frances",
+      "slot": "tri",
+      "sets": 4,
+      "reps": "10-15",
+      "rest": 60
+     },
+     {
+      "id": "triceps_polea_cabeza",
+      "slot": "tri",
+      "sets": 4,
+      "reps": "10-15",
+      "rest": 60
+     },
+     {
+      "id": "press_maquina",
+      "slot": "chest_press",
+      "sets": 4,
+      "reps": "8-12",
+      "rest": 90
+     }
+    ]
+   },
+   {
+    "name": "Espalda y bíceps",
+    "ids": [
+     "jalon",
+     "remo_polea",
+     "remo_barra",
+     "face_pull",
+     "drag_curl",
+     "spider_m"
+    ],
+    "items": [
+     {
+      "id": "jalon",
+      "slot": "vpull",
+      "sets": 4,
+      "reps": "8-12",
+      "rest": 90
+     },
+     {
+      "id": "remo_polea",
+      "slot": "row",
+      "sets": 4,
+      "reps": "8-12",
+      "rest": 90
+     },
+     {
+      "id": "remo_barra",
+      "slot": "row",
+      "sets": 4,
+      "reps": "8-12",
+      "rest": 90
+     },
+     {
+      "id": "face_pull",
+      "slot": "rear",
+      "sets": 4,
+      "reps": "10-15",
+      "rest": 60
+     },
+     {
+      "id": "drag_curl",
+      "slot": "bi",
+      "sets": 4,
+      "reps": "10-15",
+      "rest": 60
+     },
+     {
+      "id": "spider_m",
+      "slot": "bi",
+      "sets": 4,
+      "reps": "10-15",
+      "rest": 60
+     }
+    ]
+   },
+   {
+    "name": "Pierna y glúteo",
+    "ids": [
+     "sentadilla_barra",
+     "prensa",
+     "peso_muerto",
+     "zancada_m",
+     "ext_cuad",
+     "curl_fem"
+    ],
+    "items": [
+     {
+      "id": "sentadilla_barra",
+      "slot": "squat",
+      "sets": 4,
+      "reps": "8-12",
+      "rest": 90
+     },
+     {
+      "id": "prensa",
+      "slot": "quad_machine",
+      "sets": 4,
+      "reps": "8-12",
+      "rest": 90
+     },
+     {
+      "id": "peso_muerto",
+      "slot": "hinge",
+      "sets": 4,
+      "reps": "8-12",
+      "rest": 90
+     },
+     {
+      "id": "zancada_m",
+      "slot": "lunge",
+      "sets": 4,
+      "reps": "8-12",
+      "rest": 90
+     },
+     {
+      "id": "ext_cuad",
+      "slot": "quad_iso",
+      "sets": 4,
+      "reps": "10-15",
+      "rest": 60
+     },
+     {
+      "id": "curl_fem",
+      "slot": "ham",
+      "sets": 4,
+      "reps": "10-15",
+      "rest": 60
+     }
+    ]
+   },
+   {
+    "name": "Hombro, abdomen y cardio",
+    "ids": [
+     "press_militar",
+     "elevaciones",
+     "face_pull",
+     "elev_piernas",
+     "crunch",
+     "bici"
+    ],
+    "items": [
+     {
+      "id": "press_militar",
+      "slot": "sh_press",
+      "sets": 4,
+      "reps": "8-12",
+      "rest": 90
+     },
+     {
+      "id": "elevaciones",
+      "slot": "sh_lat",
+      "sets": 4,
+      "reps": "10-15",
+      "rest": 60
+     },
+     {
+      "id": "face_pull",
+      "slot": "rear",
+      "sets": 4,
+      "reps": "10-15",
+      "rest": 60
+     },
+     {
+      "id": "elev_piernas",
+      "slot": "core",
+      "sets": 4,
+      "reps": "8-12",
+      "rest": 90
+     },
+     {
+      "id": "crunch",
+      "slot": "core",
+      "sets": 4,
+      "reps": "8-12",
+      "rest": 90
+     },
+     {
+      "id": "bici",
+      "slot": "cardio",
+      "sets": 1,
+      "reps": "12 min",
+      "rest": 0
+     }
+    ]
+   }
+  ],
+  "weekdays": [
+   1,
+   2,
+   4,
+   5
+  ]
+ },
+ "B": {
+  "R": {
+   "opts": {
+    "mode": "auto",
+    "place": "gym",
+    "goal": "ganar",
+    "days": "4",
+    "time": "60",
+    "level": "2",
+    "rot": "1"
+   },
+   "swaps": {
+    "0:press_banca": "flexion_rodillas"
+   },
+   "custom": {
+    "days": []
+   },
+   "log": []
+  },
+  "days": [
+   {
+    "name": "Pecho y tríceps",
+    "ids": [
+     "flexion_rodillas",
+     "press_incl_m",
+     "aperturas_m",
+     "triceps_polea",
+     "triceps_polea_supino",
+     "fondos_asistidos"
+    ],
+    "items": [
+     {
+      "sets": 4,
+      "reps": "8-12",
+      "rest": 90,
+      "id": "flexion_rodillas",
+      "slot": "chest_press",
+      "orig": "press_banca"
+     },
+     {
+      "id": "press_incl_m",
+      "slot": "chest_incline",
+      "sets": 4,
+      "reps": "8-12",
+      "rest": 90
+     },
+     {
+      "id": "aperturas_m",
+      "slot": "chest_fly",
+      "sets": 4,
+      "reps": "10-15",
+      "rest": 60
+     },
+     {
+      "id": "triceps_polea",
+      "slot": "tri",
+      "sets": 4,
+      "reps": "10-15",
+      "rest": 60
+     },
+     {
+      "id": "triceps_polea_supino",
+      "slot": "tri",
+      "sets": 4,
+      "reps": "10-15",
+      "rest": 60
+     },
+     {
+      "id": "fondos_asistidos",
+      "slot": "chest_press",
+      "sets": 4,
+      "reps": "8-12",
+      "rest": 90
+     }
+    ]
+   },
+   {
+    "name": "Espalda y bíceps",
+    "ids": [
+     "dominadas",
+     "remo_barra",
+     "remo_polea",
+     "face_pull",
+     "scott_m",
+     "curl_martillo_inclinado"
+    ],
+    "items": [
+     {
+      "id": "dominadas",
+      "slot": "vpull",
+      "sets": 4,
+      "reps": "8-12",
+      "rest": 90
+     },
+     {
+      "id": "remo_barra",
+      "slot": "row",
+      "sets": 4,
+      "reps": "8-12",
+      "rest": 90
+     },
+     {
+      "id": "remo_polea",
+      "slot": "row",
+      "sets": 4,
+      "reps": "8-12",
+      "rest": 90
+     },
+     {
+      "id": "face_pull",
+      "slot": "rear",
+      "sets": 4,
+      "reps": "10-15",
+      "rest": 60
+     },
+     {
+      "id": "scott_m",
+      "slot": "bi",
+      "sets": 4,
+      "reps": "10-15",
+      "rest": 60
+     },
+     {
+      "id": "curl_martillo_inclinado",
+      "slot": "bi",
+      "sets": 4,
+      "reps": "10-15",
+      "rest": 60
+     }
+    ]
+   },
+   {
+    "name": "Pierna y glúteo",
+    "ids": [
+     "prensa",
+     "sentadilla_goblet",
+     "pm_rumano",
+     "zancada_m",
+     "ext_cuad",
+     "curl_fem"
+    ],
+    "items": [
+     {
+      "id": "prensa",
+      "slot": "squat",
+      "sets": 4,
+      "reps": "8-12",
+      "rest": 90
+     },
+     {
+      "id": "sentadilla_goblet",
+      "slot": "quad_machine",
+      "sets": 4,
+      "reps": "8-12",
+      "rest": 90
+     },
+     {
+      "id": "pm_rumano",
+      "slot": "hinge",
+      "sets": 4,
+      "reps": "8-12",
+      "rest": 90
+     },
+     {
+      "id": "zancada_m",
+      "slot": "lunge",
+      "sets": 4,
+      "reps": "8-12",
+      "rest": 90
+     },
+     {
+      "id": "ext_cuad",
+      "slot": "quad_iso",
+      "sets": 4,
+      "reps": "10-15",
+      "rest": 60
+     },
+     {
+      "id": "curl_fem",
+      "slot": "ham",
+      "sets": 4,
+      "reps": "10-15",
+      "rest": 60
+     }
+    ]
+   },
+   {
+    "name": "Hombro, abdomen y cardio",
+    "ids": [
+     "press_militar",
+     "elevaciones",
+     "face_pull",
+     "elev_piernas",
+     "plancha",
+     "bici"
+    ],
+    "items": [
+     {
+      "id": "press_militar",
+      "slot": "sh_press",
+      "sets": 4,
+      "reps": "8-12",
+      "rest": 90
+     },
+     {
+      "id": "elevaciones",
+      "slot": "sh_lat",
+      "sets": 4,
+      "reps": "10-15",
+      "rest": 60
+     },
+     {
+      "id": "face_pull",
+      "slot": "rear",
+      "sets": 4,
+      "reps": "10-15",
+      "rest": 60
+     },
+     {
+      "id": "elev_piernas",
+      "slot": "core",
+      "sets": 4,
+      "reps": "8-12",
+      "rest": 90
+     },
+     {
+      "id": "plancha",
+      "slot": "core",
+      "sets": 3,
+      "reps": "35 s",
+      "rest": 45
+     },
+     {
+      "id": "bici",
+      "slot": "cardio",
+      "sets": 1,
+      "reps": "12 min",
+      "rest": 0
+     }
+    ]
+   }
+  ],
+  "weekdays": [
+   1,
+   2,
+   4,
+   5
+  ]
+ },
+ "C": {
+  "R": {
+   "opts": {
+    "mode": "custom",
+    "place": "gym",
+    "goal": "ganar",
+    "days": "4",
+    "time": "60",
+    "level": "2",
+    "rot": "0"
+   },
+   "swaps": {},
+   "custom": {
+    "days": [
+     {
+      "wd": 2,
+      "name": "Pierna",
+      "items": [
+       {
+        "id": "sentadilla",
+        "sets": 4,
+        "reps": "8-10",
+        "rest": 120
+       },
+       {
+        "id": "zancada",
+        "sets": 3,
+        "reps": "12",
+        "rest": 60
+       }
+      ]
+     },
+     {
+      "wd": 5,
+      "name": "Torso",
+      "items": [
+       {
+        "id": "press_banca",
+        "sets": 4,
+        "reps": "6-8",
+        "rest": 150
+       }
+      ]
+     }
+    ]
+   },
+   "log": []
+  },
+  "days": [
+   {
+    "name": "Pierna",
+    "ids": [
+     "sentadilla",
+     "zancada"
+    ],
+    "items": [
+     {
+      "id": "sentadilla",
+      "sets": 4,
+      "reps": "8-10",
+      "rest": 120
+     },
+     {
+      "id": "zancada",
+      "sets": 3,
+      "reps": "12",
+      "rest": 60
+     }
+    ]
+   },
+   {
+    "name": "Torso",
+    "ids": [
+     "press_banca"
+    ],
+    "items": [
+     {
+      "id": "press_banca",
+      "sets": 4,
+      "reps": "6-8",
+      "rest": 150
+     }
+    ]
+   }
+  ],
+  "weekdays": [
+   2,
+   5
+  ]
+ }
+}
