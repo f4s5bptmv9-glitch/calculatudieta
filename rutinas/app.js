@@ -287,7 +287,9 @@ $("dBody").addEventListener("click", e => { const v = e.target.closest("[data-ve
 // ---------- Hoy te toca ----------
 let hoyElegido = null;
 function empezar(idx) {
-  const ya = () => { iniciar(E, idx, Date.now()); G(); ir("entreno"); };
+  // tras el calentamiento se sustituye la pantalla de movilidad: «Volver» desde el entrenamiento no regresa a él
+  const entrar = () => { iniciar(E, idx, Date.now()); G(); if (ruta() === "movilidad") { history.replaceState({ r: "entreno" }, "", "#entreno"); pintar(); scrollTo(0, 0); } else ir("entreno"); };
+  const ya = () => { if (E.prefs.calentamiento && E.dias[idx] && E.dias[idx].items.length) empezarGuia(calentamientoPara(E.dias[idx]), entrar); else entrar(); };
   if (E.sesion) confirmar("Tienes otro entrenamiento a medias. Si empiezas este, se descarta.", ya, "Empezar este"); else ya();
 }
 VISTAS.hoy = {
@@ -300,6 +302,7 @@ VISTAS.hoy = {
     if (idx >= 0) {
       const d = E.dias[idx];
       html += `<div class="hoyc"><p class="muted">${idx === hi ? "Hoy, " + DAYN[hoy.getDay()].toLowerCase() : "Sesión del " + DAYN[d.wd].toLowerCase()}</p><h3>${esc(d.nombre)}</h3>
+        ${d.items.length ? `<label class="calen"><input type="checkbox" data-cal${E.prefs.calentamiento ? " checked" : ""}> Calentamiento de movilidad · ${duracionMin(calentamientoPara(d))} min</label>` : ""}
         <ul class="list">${d.items.filter(it => byId[it.id]).map(it => { const sg = sugerencia(E, it.id); return `<li><span class="thumb" data-thumb="${it.id}" data-ver="${it.id}" role="button" tabindex="0" aria-label="Ver ${esc(byId[it.id].n)}"></span><span><b>${esc(byId[it.id].n)}</b><small>${esc(rxTexto(it))}</small>${sg ? `<span class="sug">${esc(sg.texto)}</span>` : ""}</span></li>`; }).join("")}</ul>
         <div class="row" style="margin-top:14px">${d.items.length ? `<button type="button" class="go big" data-h="empezar" data-i="${idx}">Empezar</button>` : `<button type="button" data-go="rutina">Añadir ejercicios</button>`}<button type="button" data-h="otra">Entrenar otra sesión</button></div></div>`;
     } else {
@@ -309,6 +312,7 @@ VISTAS.hoy = {
     box.innerHTML = html; ponerMiniaturas(box);
     if (!box.dataset.listo) {
       box.dataset.listo = 1;
+      box.addEventListener("change", e => { if (e.target.matches("[data-cal]")) { E.prefs.calentamiento = e.target.checked; G(); } });
       box.addEventListener("click", e => {
         const v = e.target.closest("[data-ver]"); if (v) { abrirFicha(v.dataset.ver); return; }
         const b = e.target.closest("[data-h]"); if (!b) return;
