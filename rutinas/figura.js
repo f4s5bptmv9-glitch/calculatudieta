@@ -12,7 +12,7 @@ const MUSK = {
   "Pecho": ["pecs"], "Pecho alto": ["pecs"], "Tríceps": ["triceps"], "Hombros": ["frontdelt", "reardelt"], "Abdomen": ["abs", "oblique"],
   "Lumbares": ["lowback"], "Espalda": ["lats", "traps"], "Piernas": ["quads", "hams", "glutes", "calves"], "Cardio": ["quads", "calves"],
   "Gemelos": ["calves"], "Bíceps": ["biceps"], "Hombro posterior": ["reardelt"], "Antebrazos": ["forearm"], "Dorsales": ["lats"],
-  "Espalda media": ["lats", "traps"], "Espalda alta": ["traps"], "Flexores de cadera": ["quads"]
+  "Espalda media": ["lats", "traps"], "Espalda alta": ["traps"], "Flexores de cadera": ["quads"], "Aductores": ["adductor"]
 };
 function muscleLevels(ex) {
   const lv = {};

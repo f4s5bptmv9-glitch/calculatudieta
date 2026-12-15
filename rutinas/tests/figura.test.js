@@ -24,7 +24,7 @@ test("todo el material del catálogo se dibuja", () => {
   for (const ex of G.EX) for (const p of (ex.a.prop || "").split(" ").filter(Boolean)) assert.ok(G.PROP_TOKENS.has(p), `${ex.id}: ${p}`);
 });
 
-test("los 95 se dibujan sin valores rotos", () => {
+test("todos se dibujan sin valores rotos", () => {
   for (const ex of G.EX) {
     const fr = G.frameFor(ex), v = G.viewFor(ex, fr);
     for (const u of [0, 0.5, 1]) {
@@ -34,5 +34,15 @@ test("los 95 se dibujan sin valores rotos", () => {
       assert.deepStrictEqual(bad, [], `${ex.id} u=${u}`);
       assert.ok(gS.children.length > 10, `${ex.id}: figura vacía`);
     }
+  }
+});
+
+test("movilidad completa", () => {
+  const M = G.EX.filter(e => e.k === "movilidad");
+  assert.strictEqual(M.length, 20);
+  for (const e of M) {
+    assert.strictEqual(e.u, "time", e.id); assert.strictEqual(e.p.length, 0, e.id); assert.strictEqual(typeof e.lado, "boolean", e.id);
+    assert.ok(e.seg >= 20 && e.seg <= 60, e.id); assert.ok(byId[e.alt] && byId[e.alt].k === "movilidad", e.id + " alt");
+    assert.ok(e.s.length >= 3 && e.e.length >= 1, e.id);
   }
 });
