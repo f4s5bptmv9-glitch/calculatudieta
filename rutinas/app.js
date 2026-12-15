@@ -292,7 +292,7 @@ $("dBody").addEventListener("click", e => { const v = e.target.closest("[data-ve
 let hoyElegido = null;
 function empezar(idx) {
   // tras el calentamiento se sustituye la pantalla de movilidad: «Volver» desde el entrenamiento no regresa a él
-  const entrar = () => { iniciar(E, idx, Date.now()); G(); if (ruta() === "movilidad") { history.replaceState({ r: "entreno" }, "", "#entreno"); pintar(); scrollTo(0, 0); } else ir("entreno"); };
+  const entrar = () => { if (!E.dias[idx]) { ir("hoy"); return; } iniciar(E, idx, Date.now()); G(); if (ruta() === "movilidad") { history.replaceState({ r: "entreno" }, "", "#entreno"); pintar(); scrollTo(0, 0); } else ir("entreno"); };
   const ya = () => { if (E.prefs.calentamiento && E.dias[idx] && E.dias[idx].items.length) empezarGuia(calentamientoPara(E.dias[idx]), entrar); else entrar(); };
   if (E.sesion) confirmar("Tienes otro entrenamiento a medias. Si empiezas este, se descarta.", ya, "Empezar este"); else ya();
 }
@@ -497,7 +497,7 @@ function pintarGuia() {
   const lado = l => l === "izq" ? "lado izquierdo" : l === "der" ? "lado derecho" : "";
   box.innerHTML = `<div class="wkh"><span>${esc(GUIA.ses.n)}</span><span>Paso ${g.i + 1} de ${g.pasos.length}</span></div>
     <div class="guia"><div id="gStage"></div><div>
-      <p class="gfase${prep ? "" : " ya"}">${prep ? "Prepárate" : "¡Ahora!"}</p>
+      <p class="gfase${prep ? "" : " ya"}">${prep ? (p.lado === "der" && g.i > 0 && g.pasos[g.i - 1].id === p.id ? "Cambia de lado" : "Prepárate") : "¡Ahora!"}</p>
       <h2>${esc(p.nombre)}</h2>${p.lado ? `<p class="muted" style="margin-top:2px">${lado(p.lado)}</p>` : ""}
       <div class="cuenta" id="gT" aria-live="off"></div><div class="barra"><i id="gB"></i></div>
       <p class="muted" style="margin-top:10px">${sig ? `Después: ${esc(sig.nombre)}${sig.lado ? ` (${lado(sig.lado)})` : ""}` : "Último ejercicio"}</p>
@@ -547,8 +547,9 @@ VISTAS.movilidad = {
     }
     pintarGuia();
   },
-  // al irse a otra pantalla en mitad de una sesión, se queda en pausa
-  salir() { if (guiaStage) { guiaStage.stop(); guiaStage = null; } guiaSoltar(); if (GUIA && !GUIA.hecho) guiaPausar(GUIA.g, Date.now()); if (GUIA && GUIA.hecho) GUIA = null; }
+  // al irse a otra pantalla en mitad de una sesión, se queda en pausa; un calentamiento abandonado se descarta
+  // (solo tiene sentido justo antes de Empezar y, si no, al terminarlo arrancaría un entrenamiento viejo)
+  salir() { if (guiaStage) { guiaStage.stop(); guiaStage = null; } guiaSoltar(); if (GUIA && (GUIA.hecho || GUIA.luego)) GUIA = null; else if (GUIA) guiaPausar(GUIA.g, Date.now()); }
 };
 
 // ---------- Tu progreso ----------
