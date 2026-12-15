@@ -220,3 +220,75 @@ function terminar(E, ahora) {
   E.sesion = null;
   return { entrada, resumen: { minutos: Math.round((ahora - S.inicio) / 60000), series, kg, records } };
 }
+
+// ---------- progreso ----------
+const e1rm = (kg, reps) => kg > 0 && reps >= 1 && reps <= 15 ? kg * (1 + reps / 30) : null;
+const kgTxt = n => String(Math.round(n * 100) / 100).replace(".", ",");
+// la mejor serie hecha de cada sesión (por e1RM; sin peso, por repeticiones), de más antigua a más reciente
+function serieDe(historial, id) {
+  const out = [];
+  for (const h of historial || []) for (const e of h.ejercicios || []) {
+    if (e.id !== id) continue;
+    let best = null;
+    for (const s of e.series || []) {
+      if (!s.hecha) continue;
+      const v = e1rm(s.kg, s.reps), cand = { fecha: h.fecha, kg: s.kg, reps: s.reps, e1rm: v };
+      if (!best || (v ?? -1) > (best.e1rm ?? -1) || ((v ?? -1) === (best.e1rm ?? -1) && (s.reps || 0) > (best.reps || 0))) best = cand;
+    }
+    if (best) out.push(best);
+  }
+  return out.sort((a, b) => a.fecha < b.fecha ? -1 : a.fecha > b.fecha ? 1 : 0);
+}
+function record(historial, id) {
+  if (!byId[id]) return null;
+  let r = null;
+  for (const h of historial || []) for (const e of h.ejercicios || []) if (e.id === id) for (const s of e.series || [])
+    if (s.hecha && s.kg > 0 && (!r || s.kg > r.kg || (s.kg === r.kg && (s.reps || 0) > (r.reps || 0)))) r = { kg: s.kg, reps: s.reps, fecha: h.fecha };
+  return r;
+}
+function sugerencia(E, id) {
+  const ex = byId[id]; if (!ex) return null;
+  const t = tipo(ex); if (t === "cardio") return null;
+  let ult = null;
+  for (const h of E.historial || []) { ult = (h.ejercicios || []).find(e => e.id === id); if (ult) break; }
+  if (!ult || !ult.series || !ult.series.length) return null;
+  let item = null;
+  for (const d of E.dias || []) { item = d.items.find(i => i.id === id); if (item) break; }
+  if (!item) item = Object.assign({ id }, (({ sets, reps, rest }) => ({ series: sets, reps: String(reps), descanso: rest }))(rx(ex, { goal: E.perfil ? E.perfil.objetivo : "ganar", level: String(E.perfil ? E.perfil.nivel : 2) }, ex.p[0], 0)));
+  const R = rangoReps(item), S = ult.series;
+  if (!S.every(s => s.hecha)) return null;
+  if (t === "tiempo") {
+    const obj = R.secs || 30; if (!S.every(s => (s.secs || 0) >= obj)) return null;
+    const v = Math.min(...S.map(s => s.secs)) + 5; return { texto: `Sube a ${v} s`, secs: v };
+  }
+  const max = R.max || 12;
+  if (!S.every(s => (s.reps || 0) >= max)) return null;
+  if (t === "libre") { const v = Math.min(...S.map(s => s.reps)) + 1; return { texto: `Sube a ${v} repeticiones`, reps: v }; }
+  const kg = Math.max(...S.map(s => s.kg || 0)); if (!(kg > 0)) return null;
+  const v = kg + (ex.eq === "db" || ex.eq === "kb" ? 1 : 2.5);
+  return { texto: `Sube a ${kgTxt(v)} kg`, kg: v };
+}
+const fechaDe = iso => { const [y, m, d] = String(iso).split("-").map(Number); return new Date(y, m - 1, d); };
+function entrenosMes(historial, hoy) {
+  const p = fechaISO(hoy).slice(0, 7);
+  return (historial || []).filter(h => String(h.fecha).slice(0, 7) === p).length;
+}
+const lunesDe = d => { const x = new Date(d); x.setHours(0, 0, 0, 0); x.setDate(x.getDate() - ((x.getDay() + 6) % 7)); return x; };
+function rachaSemanas(E, hoy) {
+  const meta = Math.max(1, E.dias.length), cuenta = new Map();
+  for (const h of E.historial || []) { const k = fechaISO(lunesDe(fechaDe(h.fecha))); cuenta.set(k, (cuenta.get(k) || 0) + 1); }
+  let lun = lunesDe(hoy), n = 0;
+  if ((cuenta.get(fechaISO(lun)) || 0) >= meta) n++;
+  for (;;) { lun = new Date(lun); lun.setDate(lun.getDate() - 7); if ((cuenta.get(fechaISO(lun)) || 0) >= meta) n++; else break; }
+  return n;
+}
+const diaDeHoy = (E, hoy) => E.dias.findIndex(d => d.wd === new Date(hoy).getDay());
+function proximo(E, hoy) {
+  if (!E.dias.length) return null;
+  for (let k = 1; k <= 7; k++) {
+    const f = new Date(hoy); f.setHours(0, 0, 0, 0); f.setDate(f.getDate() + k);
+    const idx = E.dias.findIndex(d => d.wd === f.getDay());
+    if (idx >= 0) return { idx, fecha: f };
+  }
+  return null;
+}

@@ -139,3 +139,56 @@ test("terminar y récords", () => {
   assert.deepStrictEqual(plano(r.resumen.records), [{ id: "press_banca", tipo: "peso", valor: 62.5 }]);
   assert.strictEqual(r.entrada.ejercicios.length, 2); assert.strictEqual(r.entrada.ejercicios[1].series.length, 1, "solo series hechas");
 });
+
+// ---------- Tarea 6: progreso ----------
+const ses = (fecha, id, series) => ({ fecha, nombre: "X", inicio: 0, fin: 1, ejercicios: [{ id, series: series.map(([kg, reps, hecha = true]) => ({ kg, reps, secs: null, hecha })) }] });
+const conItem = (id, reps) => { const E = G.estadoVacio(); E.dias = [{ id: "d1", nombre: "A", wd: 1, items: [{ id, slot: "", series: 3, reps, descanso: 90 }] }]; return E; };
+test("e1rm", () => {
+  assert.ok(Math.abs(G.e1rm(100, 5) - 116.67) < 0.01);
+  assert.strictEqual(G.e1rm(100, 20), null); assert.strictEqual(G.e1rm(0, 5), null);
+});
+test("sugerencia con barra", () => {
+  const E = conItem("press_banca", "8-12"); E.historial = [ses("2026-12-10", "press_banca", [[60, 12], [60, 12], [60, 12]])];
+  const s = G.sugerencia(E, "press_banca"); assert.strictEqual(s.kg, 62.5); assert.strictEqual(s.texto, "Sube a 62,5 kg");
+});
+test("sugerencia con mancuerna", () => {
+  const E = conItem("curl", "8-12"); E.historial = [ses("2026-12-10", "curl", [[12, 12], [12, 12], [12, 12]])];
+  assert.strictEqual(G.sugerencia(E, "curl").kg, 13);
+});
+test("sin sugerencia si falló una serie", () => {
+  const E = conItem("press_banca", "8-12");
+  E.historial = [ses("2026-12-10", "press_banca", [[60, 12], [60, 10], [60, 12]])];
+  assert.strictEqual(G.sugerencia(E, "press_banca"), null);
+  E.historial = [ses("2026-12-10", "press_banca", [[60, 12], [60, 12], [60, 12, false]])];
+  assert.strictEqual(G.sugerencia(E, "press_banca"), null);
+});
+test("sugerencia sin material y por tiempo", () => {
+  const E = conItem("flexion", "10-12"); E.historial = [ses("2026-12-10", "flexion", [[null, 12], [null, 12], [null, 12]])];
+  assert.strictEqual(G.sugerencia(E, "flexion").reps, 13);
+  const T = conItem("plancha", "30 s"); T.historial = [{ fecha: "2026-12-10", nombre: "X", ejercicios: [{ id: "plancha", series: [1, 2, 3].map(() => ({ kg: null, reps: null, secs: 30, hecha: true })) }] }];
+  assert.strictEqual(G.sugerencia(T, "plancha").secs, 35);
+});
+test("id desconocido en historial no rompe", () => {
+  const H = [ses("2026-12-10", "no_existe", [[50, 5]]), ses("2026-12-08", "press_banca", [[60, 8]])];
+  assert.doesNotThrow(() => { G.serieDe(H, "no_existe"); G.entrenosMes(H, HOY); });
+  assert.strictEqual(G.record(H, "no_existe"), null);
+  assert.strictEqual(G.record(H, "press_banca").kg, 60);
+  assert.strictEqual(G.entrenosMes(H, HOY), 2);
+});
+test("serie por sesión", () => {
+  const H = [ses("2026-12-12", "press_banca", [[62.5, 8], [60, 8]]), ses("2026-12-08", "press_banca", [[60, 8]])];
+  const s = G.serieDe(H, "press_banca");
+  assert.deepStrictEqual(plano(s.map(x => [x.fecha, x.kg, x.reps])), [["2026-12-08", 60, 8], ["2026-12-12", 62.5, 8]]);
+});
+test("racha", () => {
+  const E = G.estadoVacio(); E.dias = [1, 3, 5].map(wd => ({ id: "d" + wd, nombre: "D", wd, items: [] }));
+  E.historial = ["2026-12-11", "2026-12-09", "2026-12-07", "2026-12-04", "2026-12-02", "2026-11-30"].map(f => ({ fecha: f, nombre: "D", ejercicios: [] }));
+  assert.strictEqual(G.rachaSemanas(E, HOY), 2);
+  E.historial.splice(3, 1); assert.strictEqual(G.rachaSemanas(E, HOY), 1);
+});
+test("proximo día", () => {
+  const E = G.estadoVacio(); E.dias = [1, 3, 5].map(wd => ({ id: "d" + wd, nombre: "D", wd, items: [] }));
+  assert.strictEqual(G.diaDeHoy(E, HOY), -1);
+  const p = G.proximo(E, HOY); assert.strictEqual(p.idx, 1); assert.strictEqual(p.fecha.getDay(), 3);
+  assert.strictEqual(G.diaDeHoy(E, new Date(2026, 11, 14)), 0);
+});
