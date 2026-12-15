@@ -214,11 +214,31 @@ function pintarEditor(box) {
 }
 function elegirEjercicio(titulo, ids, alElegir, buscador) {
   const fila = id => { const e = byId[id]; return `<div class="alt"><span class="thumb" data-thumb="${id}" data-ver="${id}" role="button" tabindex="0" aria-label="Ver ${esc(e.n)}"></span><div><b>${esc(e.n)}</b><small>${GROUPS[e.g]} · ${EQ[e.eq]}</small></div><button type="button" class="go" data-pick="${id}">Elegir</button></div>`; };
-  const body = abrirDialogo(titulo, `<div class="alts">${buscador ? '<input type="search" id="pickQ" placeholder="Buscar ejercicio" aria-label="Buscar ejercicio" autocomplete="off">' : ""}<div id="pickL"></div></div>`);
-  const lista = q => { const w = norm(q).split(/\s+/).filter(Boolean); const L = ids.filter(id => { const e = byId[id], t = norm(e.n + " " + GROUPS[e.g] + " " + EQ[e.eq]); return w.every(x => t.includes(x)); }).slice(0, 40); $("pickL").innerHTML = L.length ? L.map(fila).join("") : '<p class="empty">No hay ejercicios que encajen.</p>'; ponerMiniaturas($("pickL")); };
-  lista("");
-  if (buscador) $("pickQ").addEventListener("input", e => lista(e.target.value));
-  body.onclick = e => { const b = e.target.closest("[data-pick]"); if (b) { cerrarDialogo(); alElegir(b.dataset.pick); } };
+  // al añadir: buscador, músculo (o todos) y, si hay perfil, solo el material que tienes
+  const av = buscador && E.perfil ? AVAIL[E.perfil.lugar] : null, hayFuera = av && ids.some(id => !av.includes(byId[id].eq));
+  const st = { q: "", g: "", solo: !!hayFuera };
+  const body = abrirDialogo(titulo, `<div class="alts">${buscador ? `<input type="search" id="pickQ" placeholder="Buscar ejercicio" aria-label="Buscar ejercicio" autocomplete="off">
+    <div class="chips" role="group" aria-label="Músculo"><button type="button" data-pg="" aria-pressed="true">Todos</button>${Object.entries(GROUPS).map(([k, v]) => `<button type="button" data-pg="${k}" aria-pressed="false">${v}</button>`).join("")}</div>
+    ${hayFuera ? `<label class="row" style="gap:6px;font-weight:600;font-size:14px"><input type="checkbox" id="pickSolo" checked> Solo con lo que tienes (${esc(LUGAR[E.perfil.lugar].toLowerCase())})</label>` : ""}` : ""}<div id="pickL"></div></div>`);
+  const lista = () => {
+    const w = norm(st.q).split(/\s+/).filter(Boolean);
+    const L = ids.filter(id => { const e = byId[id], t = norm(e.n + " " + GROUPS[e.g] + " " + EQ[e.eq] + " " + e.m.join(" ")); return w.every(x => t.includes(x)) && (!st.g || e.g === st.g) && (!st.solo || av.includes(e.eq)); });
+    let html;
+    if (!L.length) html = '<p class="empty">No hay ejercicios que encajen.</p>';
+    else if (!buscador) html = L.map(fila).join("");
+    else html = Object.keys(GROUPS).map(g => { const de = L.filter(id => byId[id].g === g); return de.length ? `<h3 style="margin-top:12px">${GROUPS[g]} <small class="muted" style="font-weight:500">(${de.length})</small></h3>${de.map(fila).join("")}` : ""; }).join("");
+    $("pickL").innerHTML = html; ponerMiniaturas($("pickL"));
+    for (const b of body.querySelectorAll("[data-pg]")) b.setAttribute("aria-pressed", b.dataset.pg === st.g);
+  };
+  lista();
+  if (buscador) {
+    $("pickQ").addEventListener("input", e => { st.q = e.target.value; lista(); });
+    if ($("pickSolo")) $("pickSolo").addEventListener("change", e => { st.solo = e.target.checked; lista(); });
+  }
+  body.onclick = e => {
+    const g = e.target.closest("[data-pg]"); if (g) { st.g = g.dataset.pg; lista(); return; }
+    const b = e.target.closest("[data-pick]"); if (b) { cerrarDialogo(); alElegir(b.dataset.pick); }
+  };
 }
 VISTAS.rutina = {
   pintar() {
@@ -255,8 +275,7 @@ VISTAS.rutina = {
         return;
       }
       if (r === "anadir") {
-        const usados = new Set(d.items.map(x => x.id)), av = E.perfil ? AVAIL[E.perfil.lugar] : null;
-        const ids = EX.filter(x => !usados.has(x.id)).sort((a, b) => (av && av.includes(b.eq) ? 1 : 0) - (av && av.includes(a.eq) ? 1 : 0)).map(x => x.id);
+        const usados = new Set(d.items.map(x => x.id)), ids = EX.filter(x => !usados.has(x.id)).map(x => x.id);
         elegirEjercicio(`Añadir al ${DAYN[d.wd].toLowerCase()}`, ids, id => { d.items.push(itemNuevo(id)); G(); pintarEditor(box); }, true);
       }
     });
