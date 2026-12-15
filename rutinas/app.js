@@ -16,8 +16,8 @@ function G() { guardar(localStorage, E); }
 // guarda ya la migración para que la versión nueva no dependa más de la antigua
 if (!localStorage.getItem(KEY2) && (E.dias.length || E.historial.length || E.perfil)) G();
 
-// ---------- rutas: #hoy, #rutina, #progreso, #ejercicios, #entreno; sin hash, el inicio ----------
-const RUTAS = { hoy: "Hoy te toca", rutina: "Tu rutina", progreso: "Tu progreso", ejercicios: "Ejercicios", entreno: "Entrenamiento" };
+// ---------- rutas: #hoy, #rutina, #movilidad, #progreso, #ejercicios, #entreno; sin hash, el inicio ----------
+const RUTAS = { hoy: "Hoy te toca", rutina: "Tu rutina", movilidad: "Movilidad", progreso: "Tu progreso", ejercicios: "Ejercicios", entreno: "Entrenamiento" };
 const VISTAS = {};
 const ruta = () => { const h = location.hash.slice(1); return RUTAS[h] ? h : ""; };
 function ir(r) {
@@ -438,6 +438,110 @@ function tickDescanso() {
 setInterval(tickDescanso, 250);
 $("restPlus").addEventListener("click", () => { if (E.sesion) { sumarDescanso(E.sesion, 15, Date.now()); avisoFin = 0; G(); tickDescanso(); } });
 $("restSkip").addEventListener("click", () => { if (E.sesion) { saltarDescanso(E.sesion); G(); tickDescanso(); } });
+
+// ---------- Movilidad: lista de sesiones y modo guiado (el reloj está en movilidad.js) ----------
+ICO.movilidad = '<svg viewBox="0 0 24 24"><circle cx="12" cy="4.5" r="2"/><path d="M12 7v6M5 10l7 1 7-1M9 21l3-8 3 8"/></svg>';
+let GUIA = null, guiaStage = null, guiaLock = null, guiaPip = -1;
+const fmtMS = s => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`;
+function pip() {
+  try {
+    if (!audio) audio = new (window.AudioContext || window.webkitAudioContext)();
+    if (audio.state === "suspended") audio.resume();
+    const o = audio.createOscillator(), g = audio.createGain(), t = audio.currentTime; o.frequency.value = 660; g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(0.2, t + 0.02); g.gain.exponentialRampToValueAtTime(0.0001, t + 0.12); o.connect(g).connect(audio.destination); o.start(t); o.stop(t + 0.14);
+  } catch (e) {}
+}
+async function guiaPantalla() { try { if (GUIA && !GUIA.hecho && navigator.wakeLock && !guiaLock && document.visibilityState === "visible") { guiaLock = await navigator.wakeLock.request("screen"); guiaLock.addEventListener("release", () => { guiaLock = null; }); } } catch (e) { guiaLock = null; } }
+function guiaSoltar() { try { if (guiaLock) guiaLock.release(); } catch (e) {} guiaLock = null; }
+document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible" && ruta() === "movilidad") guiaPantalla(); });
+// empieza una sesión guiada; con «luego» es un calentamiento: no se apunta y al acabar sigue con lo que toque
+function empezarGuia(ses, luego) {
+  if (!audio && E.prefs.sonido) { try { audio = new (window.AudioContext || window.webkitAudioContext)(); } catch (x) {} }
+  const ahora = Date.now();
+  GUIA = { ses, luego: luego || null, inicio: ahora, g: guiaNueva(pasosDe(ses), ahora), hecho: false };
+  guiaPip = -1;
+  if (ruta() === "movilidad") pintar(); else ir("movilidad");
+}
+function avisoGuia() { if (document.hidden) return; if (E.prefs.sonido) pitido(); if (E.prefs.vibrar && navigator.vibrate && (!navigator.userActivation || navigator.userActivation.hasBeenActive)) navigator.vibrate(150); }
+function acabarGuia() {
+  const { luego, ses, inicio } = GUIA;
+  guiaSoltar();
+  if (luego) { GUIA = null; luego(); return; }
+  registrarMovilidad(E, ses, inicio, Date.now()); G();
+  GUIA.hecho = true; pintarGuia();
+}
+function pintarGuia() {
+  const box = $("movilidad");
+  if (!GUIA) {
+    if (guiaStage) { guiaStage.stop(); guiaStage = null; }
+    box.innerHTML = `<h2>Movilidad</h2><p class="muted" style="margin-top:6px">Elige una sesión y sigue a la figura. No hay que apuntar nada: cada ejercicio tiene su tiempo y pasa solo al siguiente.</p>
+      <div class="mlist">${SESIONES_MOV.map((s, k) => `<button type="button" data-mov="${k}"><span class="thumb" data-thumb="${s.items[0][0]}"></span><span><b>${esc(s.n)}</b><small>${esc(s.desc)}</small></span><em>${duracionMin(s)} min</em></button>`).join("")}</div>
+      <p class="aviso">Orientativo: no sustituye a un profesional. Si algo duele, para.</p>`;
+    ponerMiniaturas(box); return;
+  }
+  if (GUIA.hecho) {
+    if (guiaStage) { guiaStage.stop(); guiaStage = null; }
+    const min = Math.max(1, Math.round((Date.now() - GUIA.inicio) / 60000));
+    box.innerHTML = `<div class="hoyc"><h2>¡Sesión hecha!</h2><p class="muted" style="margin-top:6px">${esc(GUIA.ses.n)} · ${min} min. Queda apuntada en Tu progreso.</p>
+      <div class="row" style="margin-top:14px"><button type="button" class="go big" data-go="">Volver al inicio</button><button type="button" data-gm="lista">Otra sesión</button></div></div>`;
+    return;
+  }
+  const g = GUIA.g, p = g.pasos[g.i], sig = g.pasos[g.i + 1], prep = g.fase === "prep";
+  const lado = l => l === "izq" ? "lado izquierdo" : l === "der" ? "lado derecho" : "";
+  box.innerHTML = `<div class="wkh"><span>${esc(GUIA.ses.n)}</span><span>Paso ${g.i + 1} de ${g.pasos.length}</span></div>
+    <div class="guia"><div id="gStage"></div><div>
+      <p class="gfase${prep ? "" : " ya"}">${prep ? "Prepárate" : "¡Ahora!"}</p>
+      <h2>${esc(p.nombre)}</h2>${p.lado ? `<p class="muted" style="margin-top:2px">${lado(p.lado)}</p>` : ""}
+      <div class="cuenta" id="gT" aria-live="off"></div><div class="barra"><i id="gB"></i></div>
+      <p class="muted" style="margin-top:10px">${sig ? `Después: ${esc(sig.nombre)}${sig.lado ? ` (${lado(sig.lado)})` : ""}` : "Último ejercicio"}</p>
+      <div class="row" style="margin-top:14px"><button type="button" class="go" data-gm="pausa">${g.pausa !== null ? "Seguir" : "Pausa"}</button><button type="button" data-gm="ant">Anterior</button><button type="button" data-gm="saltar">Saltar</button><button type="button" data-gm="salir">${GUIA.luego ? "Saltar calentamiento" : "Salir"}</button></div>
+    </div></div>`;
+  if (!guiaStage || guiaStage.ex.id !== p.id) { if (guiaStage) guiaStage.stop(); guiaStage = makeStage(byId[p.id]); }
+  guiaStage.el.classList.toggle("espejo", p.lado === "der");
+  $("gStage").appendChild(guiaStage.el);
+  guiaPantalla(); numerosGuia();
+}
+function numerosGuia() {
+  if (!GUIA || GUIA.hecho || !$("gT")) return;
+  const g = GUIA.g, r = guiaResto(g, Date.now()), total = g.fase === "prep" ? PREP : g.pasos[g.i].secs;
+  $("gT").textContent = fmtMS(r); $("gB").style.width = Math.min(100, Math.max(0, 100 - r / total * 100)) + "%";
+  // cuenta atrás con pitidos cortos en los 3 últimos segundos de cada ejercicio
+  if (g.fase === "trabajo" && g.pausa === null && r >= 1 && r <= 3 && r !== guiaPip && !document.hidden) { guiaPip = r; if (E.prefs.sonido) pip(); }
+}
+function tickGuia() {
+  if (!GUIA || GUIA.hecho || ruta() !== "movilidad") return;
+  const r = guiaTick(GUIA.g, Date.now());
+  if (r.terminado) { avisoGuia(); acabarGuia(); return; }
+  if (r.cambio) { avisoGuia(); guiaPip = -1; pintarGuia(); return; }
+  numerosGuia();
+}
+setInterval(tickGuia, 250);
+VISTAS.movilidad = {
+  pintar() {
+    const box = $("movilidad");
+    if (!box.dataset.listo) {
+      box.dataset.listo = 1;
+      box.addEventListener("click", e => {
+        const m = e.target.closest("[data-mov]"); if (m) { empezarGuia(SESIONES_MOV[+m.dataset.mov]); return; }
+        const b = e.target.closest("[data-gm]"); if (!b) return;
+        const w = b.dataset.gm, ahora = Date.now();
+        if (w === "lista") { GUIA = null; pintarGuia(); return; }
+        if (!GUIA || GUIA.hecho) return;
+        const g = GUIA.g;
+        if (w === "pausa") { if (g.pausa !== null) guiaSeguir(g, ahora); else guiaPausar(g, ahora); pintarGuia(); }
+        if (w === "ant") { guiaAnterior(g, ahora); guiaPip = -1; pintarGuia(); }
+        if (w === "saltar") { guiaPip = -1; if (guiaSaltar(g, ahora).terminado) acabarGuia(); else pintarGuia(); }
+        if (w === "salir") {
+          if (GUIA.luego) { const l = GUIA.luego; GUIA = null; guiaSoltar(); l(); return; }
+          const fuera = () => { GUIA = null; guiaSoltar(); pintarGuia(); };
+          if (g.pasos.length - g.i > 2) confirmar("¿Dejas la sesión? No se apuntará.", fuera, "Salir"); else fuera();
+        }
+      });
+    }
+    pintarGuia();
+  },
+  // al irse a otra pantalla en mitad de una sesión, se queda en pausa
+  salir() { if (guiaStage) { guiaStage.stop(); guiaStage = null; } guiaSoltar(); if (GUIA && !GUIA.hecho) guiaPausar(GUIA.g, Date.now()); if (GUIA && GUIA.hecho) GUIA = null; }
+};
 
 // ---------- Tu progreso ----------
 let calMes = null, abierto = null;

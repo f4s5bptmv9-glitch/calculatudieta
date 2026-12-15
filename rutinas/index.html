@@ -130,6 +130,17 @@ dialog::backdrop{background:rgba(3,22,20,.6);backdrop-filter:blur(3px)}
 .mus span{font-size:13px;font-weight:700;border-radius:99px;padding:3px 10px;background:color-mix(in srgb,#1d5cff 13%,transparent);color:light-dark(#1d4ed8,#93b4ff)}
 .mus span.p{background:#1d5cff;color:#fff}
 .addto{margin-top:16px;background:var(--panel);border-radius:14px;padding:12px}
+/* movilidad */
+.mlist{display:grid;gap:10px;margin-top:14px}
+.mlist button{display:grid;grid-template-columns:72px minmax(0,1fr) auto;gap:12px;align-items:center;text-align:left;padding:10px;border-radius:16px;font-weight:400;min-height:76px}
+.mlist .thumb{width:72px}.mlist b{display:block;font-size:16px}.mlist small{display:block;color:var(--soft);font-size:13px;margin-top:2px}.mlist em{font-style:normal;font-weight:800;color:var(--btn);white-space:nowrap}
+.aviso{font-size:13px;color:var(--soft);background:var(--panel);border-radius:12px;padding:10px 12px;margin-top:14px}
+.guia{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:18px;margin-top:12px;align-items:center}
+@media(max-width:700px){.guia{grid-template-columns:minmax(0,1fr);gap:10px}.guia .stage{height:34vh;aspect-ratio:auto}}
+.stage.espejo svg{transform:scaleX(-1)}
+.gfase{font-size:13px;font-weight:800;text-transform:uppercase;letter-spacing:.06em;color:var(--soft)}.gfase.ya{color:var(--btn)}
+.cuenta{font-size:clamp(60px,15vw,104px);font-weight:800;line-height:1.05;font-variant-numeric:tabular-nums;color:var(--btn);margin-top:6px}
+.barra{height:8px;border-radius:9px;background:var(--line);overflow:hidden;margin-top:8px}.barra i{display:block;height:100%;width:0;background:var(--btn);transition:width .25s linear}
 /* rutina */
 .seg{display:flex;flex-wrap:wrap;gap:6px}
 .seg label{position:relative}
@@ -243,6 +254,7 @@ legend{font-weight:700;font-size:15px;margin-bottom:8px;padding:0}
   </section>
   <section class="band" data-view="hoy" hidden><div class="in" id="hoy"></div></section>
   <section class="band" data-view="rutina" hidden><div class="in" id="rutina"></div></section>
+  <section class="band" data-view="movilidad" hidden><div class="in" id="movilidad"></div></section>
   <section class="band" data-view="progreso" hidden><div class="in" id="progreso"></div></section>
   <section class="band" data-view="ejercicios" hidden><div class="in" id="ejercicios"></div></section>
   <section class="band wk" data-view="entreno" hidden><div class="in" id="entreno"></div></section>
@@ -265,11 +277,12 @@ legend{font-weight:700;font-size:15px;margin-bottom:8px;padding:0}
   <div id="dBody"></div>
 </dialog>
 <div class="rest" id="rest" hidden role="timer" aria-live="off"><span class="t" id="restT">0:00</span><span class="l" id="restL">Descanso</span><button type="button" id="restPlus">+15 s</button><button type="button" id="restSkip">Saltar</button></div>
-<script src="ejercicios.js?v=1"></script>
+<script src="ejercicios.js?v=2"></script>
 <script src="motor.js?v=1"></script>
-<script src="figura.js?v=1"></script>
-<script src="datos.js?v=1"></script>
-<script src="app.js?v=2"></script>
+<script src="figura.js?v=2"></script>
+<script src="datos.js?v=2"></script>
+<script src="movilidad.js?v=1"></script>
+<script src="app.js?v=3"></script>
 <div class="swh" id="swh" aria-hidden="true"><span>‹ Dieta</span></div>
 <style>
 .swh{position:fixed;top:50%;left:10px;z-index:60;transform:translateY(-50%) scale(.8);opacity:0;pointer-events:none;transition:opacity .15s,transform .15s}
