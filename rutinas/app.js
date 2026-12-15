@@ -66,6 +66,11 @@ function pintarInicio() {
 // ---------- diálogos ----------
 function abrirDialogo(titulo, html) { $("dTit").textContent = titulo; $("dBody").innerHTML = html; if (!$("dlg").open) $("dlg").showModal(); return $("dBody"); }
 const cerrarDialogo = () => $("dlg").open && $("dlg").close();
+// confirmación dentro de la página (los avisos del navegador no funcionan en todas partes)
+function confirmar(texto, si, boton = "Sí") {
+  const body = abrirDialogo("¿Seguro?", `<div style="padding:16px 20px 20px"><p>${esc(texto)}</p><div class="row" style="margin-top:16px"><button type="button" class="go" data-cf="1">${esc(boton)}</button><button type="button" data-cf="0">Cancelar</button></div></div>`);
+  body.onclick = e => { const b = e.target.closest("[data-cf]"); if (!b) return; cerrarDialogo(); if (b.dataset.cf === "1") si(); };
+}
 $("dClose").addEventListener("click", cerrarDialogo);
 for (const d of [$("dlg"), $("ficha")]) d.addEventListener("click", e => { if (e.target === d) d.close(); });
 
@@ -238,10 +243,10 @@ VISTAS.rutina = {
       const v = e.target.closest("[data-ver]"); if (v) { abrirFicha(v.dataset.ver); return; }
       const b = e.target.closest("[data-r]"); if (!b) return;
       const r = b.dataset.r, dEl = b.closest("[data-d]"), d = dEl ? E.dias[+dEl.dataset.d] : null, iEl = b.closest("[data-j]"), j = iEl ? +iEl.dataset.j : -1;
-      if (r === "renovar") { if (confirm("¿Cambio cada ejercicio por otro que trabaja lo mismo? Las series y repeticiones se quedan igual.")) { E.dias = renovar(E.dias, E.perfil, Date.now()); G(); pintarEditor(box); } return; }
-      if (r === "regenerar") { if (confirm("¿Preparo una rutina nueva desde cero? La actual se sustituye.")) { asistente = true; pintarAsistente(box); scrollTo(0, 0); } return; }
+      if (r === "renovar") { confirmar("Cambio cada ejercicio por otro que trabaja lo mismo. Las series y repeticiones se quedan igual.", () => { E.dias = renovar(E.dias, E.perfil, Date.now()); G(); pintarEditor(box); }, "Renovar"); return; }
+      if (r === "regenerar") { confirmar("Preparo una rutina nueva desde cero y la actual se sustituye. Tus entrenamientos apuntados no se borran.", () => { asistente = true; pintarAsistente(box); scrollTo(0, 0); }, "Empezar de nuevo"); return; }
       if (r === "dia") { const libre = [1, 2, 3, 4, 5, 6, 0].find(n => !E.dias.some(x => x.wd === n)); E.dias.push({ id: nuevoId(), nombre: "Día " + (E.dias.length + 1), wd: libre ?? 1, items: [] }); E.dias.sort((a, b) => ordenDia(a.wd) - ordenDia(b.wd)); G(); pintarEditor(box); return; }
-      if (r === "quitarDia") { if (!d.items.length || confirm(`¿Quito el ${DAYN[d.wd].toLowerCase()} (${d.nombre}) de tu rutina?`)) { E.dias.splice(+dEl.dataset.d, 1); G(); this.pintar(); } return; }
+      if (r === "quitarDia") { const quitar = () => { E.dias.splice(E.dias.indexOf(d), 1); G(); this.pintar(); }; if (!d.items.length) quitar(); else confirmar(`Quito el ${DAYN[d.wd].toLowerCase()} (${d.nombre}) de tu rutina.`, quitar, "Quitar día"); return; }
       if (r === "subir" || r === "bajar") { const k = r === "subir" ? j - 1 : j + 1; [d.items[j], d.items[k]] = [d.items[k], d.items[j]]; G(); pintarEditor(box); return; }
       if (r === "quitar") { d.items.splice(j, 1); G(); pintarEditor(box); return; }
       if (r === "cambiar") {
@@ -263,8 +268,8 @@ $("dBody").addEventListener("click", e => { const v = e.target.closest("[data-ve
 // ---------- Hoy te toca ----------
 let hoyElegido = null;
 function empezar(idx) {
-  if (E.sesion && !confirm("Tienes otro entrenamiento a medias. ¿Lo descartas y empiezas este?")) return;
-  iniciar(E, idx, Date.now()); G(); ir("entreno");
+  const ya = () => { iniciar(E, idx, Date.now()); G(); ir("entreno"); };
+  if (E.sesion) confirmar("Tienes otro entrenamiento a medias. Si empiezas este, se descarta.", ya, "Empezar este"); else ya();
 }
 VISTAS.hoy = {
   pintar() {
@@ -349,13 +354,14 @@ function pintarEntreno() {
 function terminarEntreno() {
   const S = E.sesion;
   if (S && !S.ej.some(x => x.series.some(s => s.hecha))) {
-    if (!confirm("No has marcado ninguna serie. ¿Terminas sin guardar este entrenamiento?")) return;
-    E.sesion = null; ultimoResumen = null; G(); soltarPantalla(); ir(""); return;
+    confirmar("No has marcado ninguna serie. Este entrenamiento no se guardará.", () => { E.sesion = null; ultimoResumen = null; G(); soltarPantalla(); ir(""); }, "Terminar sin guardar"); return;
   }
-  if (!confirm("¿Terminas el entrenamiento?")) return;
-  const r = terminar(E, Date.now()); G(); soltarPantalla();
-  ultimoResumen = Object.assign({ nombre: r.entrada.nombre }, r.resumen);
-  pintarEntreno(); scrollTo(0, 0); tickDescanso();
+  const pend = S.ej.reduce((a, x) => a + x.series.filter(s => !s.hecha).length, 0);
+  confirmar(pend ? `Te quedan ${plural(pend, "serie", "series")} sin marcar. Se guarda solo lo hecho.` : "Se guarda en tu progreso.", () => {
+    const r = terminar(E, Date.now()); G(); soltarPantalla();
+    ultimoResumen = Object.assign({ nombre: r.entrada.nombre }, r.resumen);
+    pintarEntreno(); scrollTo(0, 0); tickDescanso();
+  }, "Terminar");
 }
 VISTAS.entreno = {
   pintar() {
@@ -454,7 +460,7 @@ VISTAS.progreso = {
       box.addEventListener("click", e => {
         const b = e.target.closest("[data-p]"); if (!b) return;
         if (b.dataset.p === "mesAnt" || b.dataset.p === "mesSig") { calMes = new Date(calMes.getFullYear(), calMes.getMonth() + (b.dataset.p === "mesAnt" ? -1 : 1), 1); $("pCal").innerHTML = calendario(); }
-        if (b.dataset.p === "borrar") { const h = E.historial[+b.dataset.i]; if (h && confirm(`¿Borro el entrenamiento del ${fechaCorta(h.fecha)} (${h.nombre})? No se puede deshacer.`)) { E.historial.splice(+b.dataset.i, 1); G(); this.pintar(); } }
+        if (b.dataset.p === "borrar") { const h = E.historial[+b.dataset.i]; if (h) confirmar(`Borro el entrenamiento del ${fechaCorta(h.fecha)} (${h.nombre}). No se puede deshacer.`, () => { const k = E.historial.indexOf(h); if (k >= 0) E.historial.splice(k, 1); G(); this.pintar(); }, "Borrar"); }
       });
       box.addEventListener("toggle", e => { const d = e.target; if (d.tagName === "DETAILS" && d.open) { abierto = d.dataset.id; const g = d.querySelector("[data-graf]"); if (g && !g.innerHTML) g.innerHTML = grafico(puntos(d.dataset.id)); } }, true);
     }
