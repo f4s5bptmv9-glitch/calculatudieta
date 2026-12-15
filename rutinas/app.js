@@ -161,6 +161,105 @@ function abrirFicha(id) {
 $("fClose").addEventListener("click", () => $("ficha").close());
 $("ficha").addEventListener("close", () => { if (fichaStage) { fichaStage.stop(); fichaStage = null; } });
 
+// ---------- Tu rutina: asistente y editor ----------
+const NIVEL = { 1: "Principiante", 2: "Intermedio", 3: "Avanzado" };
+const ordenDia = wd => (wd + 6) % 7;
+let asistente = false;
+function objetivoDieta() {
+  try { const d = JSON.parse(localStorage.getItem("platoclaro-v1")); if (d && !d.example && d.profile) return { perder: "perder", ganar: "ganar", rendimiento: "fuerza", mantener: "forma" }[d.profile.goal] || null; } catch (e) {}
+  return null;
+}
+function grupoSeg(nombre, leyenda, ops, val) {
+  return `<fieldset><legend>${leyenda}</legend><div class="seg">${ops.map(([v, t]) => `<label><input type="radio" name="${nombre}" value="${v}"${String(v) === String(val) ? " checked" : ""}><span>${t}</span></label>`).join("")}</div></fieldset>`;
+}
+function pintarAsistente(box) {
+  const p = E.perfil || { objetivo: objetivoDieta() || "ganar", dias: 3, lugar: "gym", tiempo: 45, nivel: 1 };
+  box.innerHTML = `<h2>${E.dias.length ? "Volver a generar tu rutina" : "Crea tu rutina"}</h2>
+    <p class="muted" style="margin-top:6px">Cinco preguntas y te preparo la semana. Luego puedes cambiar lo que quieras.</p>
+    <form class="card" id="wiz" style="margin-top:14px">
+      ${grupoSeg("objetivo", "Tu objetivo", Object.entries(OBJETIVO), p.objetivo)}
+      ${grupoSeg("dias", "Días por semana", [2, 3, 4, 5, 6].map(n => [n, n]), p.dias)}
+      ${grupoSeg("lugar", "Dónde entrenas", Object.entries(LUGAR), p.lugar)}
+      ${grupoSeg("tiempo", "Tiempo por sesión", [30, 45, 60, 90].map(n => [n, n + " min"]), p.tiempo)}
+      ${grupoSeg("nivel", "Tu nivel", Object.entries(NIVEL), p.nivel)}
+      <div class="row"><button type="submit" class="go big">Prepárala tú</button><button type="button" id="wizYo">La hago yo</button>${E.dias.length ? '<button type="button" id="wizNo">Cancelar</button>' : ""}</div>
+      ${E.dias.length ? '<p class="note" style="margin-top:10px">Tu rutina actual se sustituye. Tus entrenamientos apuntados no se borran.</p>' : ""}
+    </form>`;
+  const leer = () => { const f = new FormData($("wiz")); return { objetivo: f.get("objetivo"), dias: +f.get("dias"), lugar: f.get("lugar"), tiempo: +f.get("tiempo"), nivel: +f.get("nivel") }; };
+  $("wiz").addEventListener("submit", e => { e.preventDefault(); E.perfil = leer(); E.dias = generar(E.perfil); asistente = false; G(); pintarEditor(box); scrollTo(0, 0); });
+  $("wizYo").addEventListener("click", () => { E.perfil = leer(); E.dias = WEEK[E.perfil.dias].map((wd, i) => ({ id: nuevoId(), nombre: "Día " + (i + 1), wd, items: [] })); asistente = false; G(); pintarEditor(box); scrollTo(0, 0); });
+  if ($("wizNo")) $("wizNo").addEventListener("click", () => { asistente = false; pintarEditor(box); });
+}
+function pintarEditor(box) {
+  const p = E.perfil;
+  box.innerHTML = `<h2>Tu rutina</h2>
+    <p class="muted" style="margin-top:6px">${plural(E.dias.length, "día", "días")}${p ? ` · ${OBJETIVO[p.objetivo]} · ${LUGAR[p.lugar]}` : ""}. Cambia lo que quieras: se guarda solo.</p>
+    <div class="row" style="margin-top:12px"><button type="button" data-r="renovar">Renovar ejercicios</button><button type="button" data-r="regenerar">Volver a generar</button><button type="button" data-r="dia">Añadir día</button></div>
+    <div class="days">${E.dias.map((d, i) => `<article class="day" data-d="${i}">
+      <div class="dh"><select data-k="wd" aria-label="Día de la semana">${[1, 2, 3, 4, 5, 6, 0].map(n => `<option value="${n}"${n === d.wd ? " selected" : ""}>${DAYN[n]}</option>`).join("")}</select>
+        <input type="text" data-k="nombre" value="${esc(d.nombre)}" maxlength="40" aria-label="Nombre de la sesión"><button type="button" data-r="quitarDia">Quitar día</button></div>
+      ${d.items.length ? "" : '<p class="note" style="padding:12px">Sin ejercicios todavía.</p>'}
+      ${d.items.map((it, j) => { const ex = byId[it.id]; if (!ex) return ""; const sg = sugerencia(E, it.id); return `<div class="it" data-j="${j}">
+        <span class="thumb" data-thumb="${it.id}" data-ver="${it.id}" role="button" tabindex="0" aria-label="Ver ${esc(ex.n)}"></span>
+        <div><b>${esc(ex.n)}</b><small>${GROUPS[ex.g]} · ${EQ[ex.eq]}</small>${sg ? `<span class="sug">${esc(sg.texto)}</span>` : ""}</div>
+        <div class="rxin"><label>Series<input type="text" inputmode="numeric" data-f="series" value="${esc(it.series)}"></label><label>${ex.eq === "cardio" ? "Duración" : ex.u === "time" ? "Tiempo" : "Repeticiones"}<input type="text" data-f="reps" value="${esc(it.reps)}"></label><label>Descanso (s)<input type="text" inputmode="numeric" data-f="descanso" value="${esc(it.descanso)}"></label>
+          <span class="bt"><button type="button" data-r="cambiar">Cambiar</button><button type="button" data-r="subir" aria-label="Subir ${esc(ex.n)}"${j ? "" : " disabled"}>↑</button><button type="button" data-r="bajar" aria-label="Bajar ${esc(ex.n)}"${j < d.items.length - 1 ? "" : " disabled"}>↓</button><button type="button" data-r="quitar" aria-label="Quitar ${esc(ex.n)}">✕</button></span></div></div>`; }).join("")}
+      <div class="addx"><button type="button" data-r="anadir">+ Añadir ejercicio</button></div></article>`).join("")}</div>`;
+  ponerMiniaturas(box);
+}
+function elegirEjercicio(titulo, ids, alElegir, buscador) {
+  const fila = id => { const e = byId[id]; return `<div class="alt"><span class="thumb" data-thumb="${id}" data-ver="${id}" role="button" tabindex="0" aria-label="Ver ${esc(e.n)}"></span><div><b>${esc(e.n)}</b><small>${GROUPS[e.g]} · ${EQ[e.eq]}</small></div><button type="button" class="go" data-pick="${id}">Elegir</button></div>`; };
+  const body = abrirDialogo(titulo, `<div class="alts">${buscador ? '<input type="search" id="pickQ" placeholder="Buscar ejercicio" aria-label="Buscar ejercicio" autocomplete="off">' : ""}<div id="pickL"></div></div>`);
+  const lista = q => { const w = norm(q).split(/\s+/).filter(Boolean); const L = ids.filter(id => { const e = byId[id], t = norm(e.n + " " + GROUPS[e.g] + " " + EQ[e.eq]); return w.every(x => t.includes(x)); }).slice(0, 40); $("pickL").innerHTML = L.length ? L.map(fila).join("") : '<p class="empty">No hay ejercicios que encajen.</p>'; ponerMiniaturas($("pickL")); };
+  lista("");
+  if (buscador) $("pickQ").addEventListener("input", e => lista(e.target.value));
+  body.onclick = e => { const b = e.target.closest("[data-pick]"); if (b) { cerrarDialogo(); alElegir(b.dataset.pick); } };
+}
+VISTAS.rutina = {
+  pintar() {
+    const box = $("rutina");
+    if (!box.dataset.listo) { box.dataset.listo = 1; this.eventos(box); }
+    if (asistente || !E.dias.length) pintarAsistente(box); else pintarEditor(box);
+  },
+  eventos(box) {
+    box.addEventListener("change", e => {
+      const t = e.target, dEl = t.closest("[data-d]"); if (!dEl) return;
+      const d = E.dias[+dEl.dataset.d];
+      if (t.dataset.k === "wd") { d.wd = +t.value; E.dias.sort((a, b) => ordenDia(a.wd) - ordenDia(b.wd)); G(); pintarEditor(box); return; }
+      if (t.dataset.k === "nombre") { d.nombre = t.value.trim() || d.nombre; t.value = d.nombre; G(); return; }
+      const iEl = t.closest("[data-j]"); if (!iEl || !t.dataset.f) return;
+      const it = d.items[+iEl.dataset.j];
+      if (t.dataset.f === "series") { const v = num(t.value), n = v === null ? 0 : Math.round(v); it.series = n >= 1 ? Math.min(n, 20) : it.series; t.value = it.series; }
+      if (t.dataset.f === "reps") { const v = t.value.trim(); if (v) it.reps = v.slice(0, 12); t.value = it.reps; }
+      if (t.dataset.f === "descanso") { const v = num(t.value), n = v === null ? -1 : Math.round(v); it.descanso = n >= 0 ? Math.min(n, 900) : it.descanso; t.value = it.descanso; }
+      G();
+    });
+    box.addEventListener("click", e => {
+      const v = e.target.closest("[data-ver]"); if (v) { abrirFicha(v.dataset.ver); return; }
+      const b = e.target.closest("[data-r]"); if (!b) return;
+      const r = b.dataset.r, dEl = b.closest("[data-d]"), d = dEl ? E.dias[+dEl.dataset.d] : null, iEl = b.closest("[data-j]"), j = iEl ? +iEl.dataset.j : -1;
+      if (r === "renovar") { if (confirm("¿Cambio cada ejercicio por otro que trabaja lo mismo? Las series y repeticiones se quedan igual.")) { E.dias = renovar(E.dias, E.perfil, Date.now()); G(); pintarEditor(box); } return; }
+      if (r === "regenerar") { if (confirm("¿Preparo una rutina nueva desde cero? La actual se sustituye.")) { asistente = true; pintarAsistente(box); scrollTo(0, 0); } return; }
+      if (r === "dia") { const libre = [1, 2, 3, 4, 5, 6, 0].find(n => !E.dias.some(x => x.wd === n)); E.dias.push({ id: nuevoId(), nombre: "Día " + (E.dias.length + 1), wd: libre ?? 1, items: [] }); E.dias.sort((a, b) => ordenDia(a.wd) - ordenDia(b.wd)); G(); pintarEditor(box); return; }
+      if (r === "quitarDia") { if (!d.items.length || confirm(`¿Quito el ${DAYN[d.wd].toLowerCase()} (${d.nombre}) de tu rutina?`)) { E.dias.splice(+dEl.dataset.d, 1); G(); this.pintar(); } return; }
+      if (r === "subir" || r === "bajar") { const k = r === "subir" ? j - 1 : j + 1; [d.items[j], d.items[k]] = [d.items[k], d.items[j]]; G(); pintarEditor(box); return; }
+      if (r === "quitar") { d.items.splice(j, 1); G(); pintarEditor(box); return; }
+      if (r === "cambiar") {
+        const it = d.items[j], usados = new Set(d.items.map(x => x.id)), al = alternativas(it.id, E.perfil, usados);
+        elegirEjercicio(`Cambiar ${byId[it.id].n}`, al.length ? al : alternativas(it.id, null, usados), id => { it.id = id; G(); pintarEditor(box); });
+        return;
+      }
+      if (r === "anadir") {
+        const usados = new Set(d.items.map(x => x.id)), av = E.perfil ? AVAIL[E.perfil.lugar] : null;
+        const ids = EX.filter(x => !usados.has(x.id)).sort((a, b) => (av && av.includes(b.eq) ? 1 : 0) - (av && av.includes(a.eq) ? 1 : 0)).map(x => x.id);
+        elegirEjercicio(`Añadir al ${DAYN[d.wd].toLowerCase()}`, ids, id => { d.items.push(itemNuevo(id)); G(); pintarEditor(box); }, true);
+      }
+    });
+    box.addEventListener("keydown", e => { const v = e.target.closest("[data-ver]"); if (v && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); abrirFicha(v.dataset.ver); } });
+  }
+};
+$("dBody").addEventListener("click", e => { const v = e.target.closest("[data-ver]"); if (v) abrirFicha(v.dataset.ver); });
+
 // ---------- arranque (siempre al final) ----------
 for (const r of Object.keys(RUTAS)) if (!VISTAS[r]) VISTAS[r] = { pintar() { $(r).innerHTML = '<p class="empty">En construcción.</p>'; } };
 pintar();

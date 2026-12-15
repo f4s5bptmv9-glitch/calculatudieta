@@ -192,3 +192,10 @@ test("proximo día", () => {
   const p = G.proximo(E, HOY); assert.strictEqual(p.idx, 1); assert.strictEqual(p.fecha.getDay(), 3);
   assert.strictEqual(G.diaDeHoy(E, new Date(2026, 11, 14)), 0);
 });
+test("renovar no cambia a material peor", () => {
+  const D = G.generar(GYM);
+  for (const s of [1, 7, 99, 12345]) G.renovar(D, GYM, s).forEach((d, i) => d.items.forEach((it, j) => {
+    const o = D[i].items[j], pr = G.PREF.gym;
+    assert.ok((pr[G.byId[it.id].eq] || 0) >= (pr[G.byId[o.id].eq] || 0), `${o.id} -> ${it.id}`);
+  }));
+});

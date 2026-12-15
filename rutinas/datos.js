@@ -144,7 +144,9 @@ function renovar(dias, perfil, semilla = Date.now()) {
   return dias.map((d, di) => {
     const usados = new Set(d.items.map(it => it.id));
     const items = d.items.map((it, j) => {
-      const mismo = alternativas(it.id, perfil, usados).filter(id => !it.slot || byId[id].p.includes(it.slot));
+      const pref = perfil ? PREF[perfil.lugar] : PREF.gym, base = pref[byId[it.id] ? byId[it.id].eq : ""] || 0;
+      // mismo patrón y material igual de bueno para ese sitio (en el gimnasio no se cambia una barra por un ejercicio sin material)
+      const mismo = alternativas(it.id, perfil, usados).filter(id => (!it.slot || byId[id].p.includes(it.slot)) && (pref[byId[id].eq] || 0) >= base);
       if (!mismo.length) return it;
       const nuevo = mismo[Math.abs((semilla | 0) + di * 7 + j * 13) % mismo.length];
       usados.add(nuevo);
