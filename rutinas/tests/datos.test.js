@@ -92,3 +92,50 @@ test("rango de repeticiones", () => {
   assert.deepStrictEqual(plano(G.rangoReps({ reps: "30 s" })), { secs: 30 });
   assert.deepStrictEqual(plano(G.rangoReps({ reps: "20 min" })), { mins: 20 });
 });
+
+// ---------- Tarea 5: entrenamiento ----------
+const conDia = () => {
+  const E = G.estadoVacio();
+  E.dias = [{ id: "d1", nombre: "Pecho", wd: 1, items: [{ id: "press_banca", slot: "chest_press", series: 2, reps: "8-12", descanso: 90 }, { id: "flexion", slot: "chest_press", series: 3, reps: "10-12", descanso: 60 }] }];
+  return E;
+};
+test("coma decimal", () => {
+  assert.strictEqual(G.num("22,5"), 22.5); assert.strictEqual(G.num(" 60 "), 60);
+  assert.strictEqual(G.num(""), null); assert.strictEqual(G.num("abc"), null); assert.strictEqual(G.num(null), null);
+});
+test("precarga de la última vez", () => {
+  const E = conDia();
+  E.historial = [{ fecha: "2026-12-10", nombre: "Pecho", inicio: 0, fin: 1, ejercicios: [{ id: "press_banca", series: [{ kg: 60, reps: 8, secs: null, hecha: true }, { kg: 60, reps: 7, secs: null, hecha: true }] }] }];
+  const S = G.iniciar(E, 0, 1000);
+  assert.deepStrictEqual(plano(S.ej[0].series), [{ kg: 60, reps: 8, secs: null, hecha: false }, { kg: 60, reps: 7, secs: null, hecha: false }]);
+  assert.deepStrictEqual(plano(S.ej[1].series), [0, 1, 2].map(() => ({ kg: null, reps: null, secs: null, hecha: false })));
+  assert.strictEqual(E.sesion, S); assert.strictEqual(S.inicio, 1000); assert.strictEqual(S.nombre, "Pecho");
+});
+test("descanso por reloj", () => {
+  const E = conDia(), S = G.iniciar(E, 0, 0);
+  G.marcar(S, 0, 0, 0);
+  assert.strictEqual(S.ej[0].series[0].hecha, true);
+  assert.strictEqual(G.restante(S, 0), 90); assert.strictEqual(G.restante(S, 60000), 30); assert.strictEqual(G.restante(S, 200000), 0);
+  G.sumarDescanso(S, 15, 60000); assert.strictEqual(G.restante(S, 60000), 45);
+  G.saltarDescanso(S); assert.strictEqual(G.restante(S, 60000), 0);
+  G.marcar(S, 0, 0, 70000); assert.strictEqual(S.ej[0].series[0].hecha, false); assert.strictEqual(G.restante(S, 70000), 0);
+});
+test("sesión persistente", () => {
+  const st = almacen(), E = conDia();
+  G.iniciar(E, 0, 0); G.marcar(E.sesion, 0, 0, 5); G.guardar(st, E);
+  const E2 = G.cargarEstado(st, HOY);
+  assert.strictEqual(E2.sesion.ej[0].series[0].hecha, true);
+  G.marcar(E2.sesion, 0, 1, 10); assert.strictEqual(E2.sesion.ej[0].series[1].hecha, true);
+});
+test("terminar y récords", () => {
+  const E = conDia();
+  E.historial = [{ fecha: "2026-12-10", nombre: "Pecho", inicio: 0, fin: 1, ejercicios: [{ id: "press_banca", series: [{ kg: 60, reps: 8, secs: null, hecha: true }] }] }];
+  const S = G.iniciar(E, 0, 0);
+  S.ej[0].series = [{ kg: 62.5, reps: 8, secs: null, hecha: true }, { kg: 60, reps: 8, secs: null, hecha: true }];
+  S.ej[1].series[0] = { kg: null, reps: 12, secs: null, hecha: true };
+  const r = G.terminar(E, 45 * 60000);
+  assert.strictEqual(E.sesion, null); assert.strictEqual(E.historial.length, 2); assert.strictEqual(E.historial[0], r.entrada);
+  assert.strictEqual(r.resumen.minutos, 45); assert.strictEqual(r.resumen.series, 3); assert.strictEqual(r.resumen.kg, 62.5 * 8 + 60 * 8);
+  assert.deepStrictEqual(plano(r.resumen.records), [{ id: "press_banca", tipo: "peso", valor: 62.5 }]);
+  assert.strictEqual(r.entrada.ejercicios.length, 2); assert.strictEqual(r.entrada.ejercicios[1].series.length, 1, "solo series hechas");
+});

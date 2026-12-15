@@ -161,3 +161,62 @@ function rangoReps(item) {
   m = r.match(/^(\d+)$/); if (m) return { min: +m[1], max: +m[1] };
   return { min: 10, max: 12 };
 }
+
+// ---------- entrenamiento: todo se calcula con la hora que se pasa, nunca con contadores ----------
+function num(t) {
+  if (t === null || t === undefined) return null;
+  const s = String(t).trim().replace(",", ".");
+  if (!/^-?\d+(\.\d+)?$|^-?\.\d+$/.test(s)) return null;
+  const n = parseFloat(s);
+  return isFinite(n) ? n : null;
+}
+const serieVacia = () => ({ kg: null, reps: null, secs: null, hecha: false });
+function ultimaVez(historial, id) {
+  for (const h of historial || []) for (const e of h.ejercicios || []) if (e.id === id && e.series && e.series.length) return e.series.map(s => ({ kg: s.kg ?? null, reps: s.reps ?? null, secs: s.secs ?? null, hecha: false }));
+  return null;
+}
+function iniciar(E, diaIdx, ahora) {
+  const d = E.dias[diaIdx];
+  const ej = d.items.filter(it => byId[it.id]).map(it => {
+    const prev = ultimaVez(E.historial, it.id), n = Math.max(1, +it.series || 1);
+    const series = prev ? Array.from({ length: n }, (_, i) => Object.assign({}, prev[Math.min(i, prev.length - 1)])) : Array.from({ length: n }, serieVacia);
+    return { id: it.id, item: Object.assign({}, it), series };
+  });
+  E.sesion = { diaId: d.id, nombre: d.nombre, inicio: ahora, idx: 0, ej, descanso: null };
+  return E.sesion;
+}
+function marcar(S, e, s, ahora) {
+  const se = S.ej[e] && S.ej[e].series[s]; if (!se) return;
+  se.hecha = !se.hecha;
+  if (se.hecha) S.descanso = { fin: ahora + (+S.ej[e].item.descanso || 0) * 1000 };
+}
+const restante = (S, ahora) => !S || !S.descanso ? 0 : Math.max(0, Math.ceil((S.descanso.fin - ahora) / 1000));
+function sumarDescanso(S, segs, ahora) { const base = S.descanso ? Math.max(S.descanso.fin, ahora) : ahora; S.descanso = { fin: base + segs * 1000 }; }
+function saltarDescanso(S) { S.descanso = null; }
+// mejor marca de un ejercicio en una lista de series hechas, según su tipo
+function mejorDe(id, series) {
+  const t = tipo(byId[id]), k = t === "peso" ? "kg" : t === "libre" ? "reps" : "secs";
+  let m = null;
+  for (const s of series) if (s.hecha && s[k] != null && (m === null || s[k] > m)) m = s[k];
+  return { tipo: t === "peso" ? "peso" : t === "libre" ? "reps" : "secs", valor: m };
+}
+function terminar(E, ahora) {
+  const S = E.sesion;
+  const ejercicios = S.ej.map(e => ({ id: e.id, series: e.series.filter(s => s.hecha).map(s => ({ kg: s.kg, reps: s.reps, secs: s.secs, hecha: true })) })).filter(e => e.series.length);
+  const records = [];
+  let series = 0, kg = 0;
+  for (const e of ejercicios) {
+    series += e.series.length;
+    if (byId[e.id] && tipo(byId[e.id]) === "peso") for (const s of e.series) kg += (s.kg || 0) * (s.reps || 0);
+    if (!byId[e.id]) continue;
+    const ahoraM = mejorDe(e.id, e.series);
+    let antes = null;
+    for (const h of E.historial) for (const x of h.ejercicios || []) if (x.id === e.id) { const v = mejorDe(e.id, x.series).valor; if (v !== null && (antes === null || v > antes)) antes = v; }
+    if (ahoraM.valor !== null && antes !== null && ahoraM.valor > antes) records.push({ id: e.id, tipo: ahoraM.tipo, valor: ahoraM.valor });
+  }
+  const entrada = { fecha: fechaISO(S.inicio), nombre: S.nombre, diaId: S.diaId, inicio: S.inicio, fin: ahora, ejercicios };
+  E.historial.unshift(entrada);
+  if (E.historial.length > 400) E.historial.length = 400;
+  E.sesion = null;
+  return { entrada, resumen: { minutos: Math.round((ahora - S.inicio) / 60000), series, kg, records } };
+}
