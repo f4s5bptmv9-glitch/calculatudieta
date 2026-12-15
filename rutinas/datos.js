@@ -73,7 +73,7 @@ const fechaISO = d => { const x = new Date(d); return x.getFullYear() + "-" + St
 let seqId = 0;
 const nuevoId = () => "d" + Date.now().toString(36) + (seqId++).toString(36);
 
-function estadoVacio() { return { v: 2, perfil: null, dias: [], sesion: null, historial: [], prefs: { sonido: true, vibrar: true } }; }
+function estadoVacio() { return { v: 2, perfil: null, dias: [], sesion: null, historial: [], prefs: { sonido: true, vibrar: true, calentamiento: true } }; }
 function tipo(ex) { return ex.eq === "cardio" ? "cardio" : ex.u === "time" ? "tiempo" : ["none", "chair", "pull", "dip"].includes(ex.eq) ? "libre" : "peso"; }
 // item de la versión anterior ({id, slot?, sets, reps, rest}) al formato nuevo
 const itemDeV1 = it => ({ id: it.id, slot: it.slot || (byId[it.id] ? byId[it.id].p[0] : ""), series: +it.sets || 1, reps: String(it.reps), descanso: +it.rest || 0 });
@@ -118,7 +118,7 @@ function migrarV1(R, hoy) {
 function cargarEstado(storage, hoy = new Date()) {
   let E = null;
   try { E = JSON.parse(storage.getItem(KEY2)); } catch (e) { E = null; }
-  if (E && E.v === 2) return Object.assign(estadoVacio(), E);
+  if (E && E.v === 2) { const V = estadoVacio(); return Object.assign(V, E, { prefs: Object.assign(V.prefs, E.prefs) }); }
   let R = null;
   try { R = JSON.parse(storage.getItem(KEY1)); } catch (e) { R = null; }
   return R ? migrarV1(R, hoy) : estadoVacio();
@@ -275,14 +275,18 @@ function sugerencia(E, id) {
   return { texto: `Sube a ${kgTxt(v)} kg`, kg: v };
 }
 const fechaDe = iso => { const [y, m, d] = String(iso).split("-").map(Number); return new Date(y, m - 1, d); };
-function entrenosMes(historial, hoy) {
-  const p = fechaISO(hoy).slice(0, 7);
-  return (historial || []).filter(h => String(h.fecha).slice(0, 7) === p).length;
+// las sesiones de movilidad se apuntan aparte: no cuentan como entrenamiento ni para la racha
+const esEntreno = h => h.tipo !== "movilidad";
+const delMes = (historial, hoy) => { const p = fechaISO(hoy).slice(0, 7); return (historial || []).filter(h => String(h.fecha).slice(0, 7) === p); };
+const entrenosMes = (historial, hoy) => delMes(historial, hoy).filter(esEntreno).length;
+const movilidadMes = (historial, hoy) => delMes(historial, hoy).filter(h => !esEntreno(h)).length;
+function registrarMovilidad(E, ses, inicio, fin) {
+  E.historial.unshift({ fecha: fechaISO(inicio), nombre: ses.n, tipo: "movilidad", movId: ses.id, inicio, fin, ejercicios: [] });
 }
 const lunesDe = d => { const x = new Date(d); x.setHours(0, 0, 0, 0); x.setDate(x.getDate() - ((x.getDay() + 6) % 7)); return x; };
 function rachaSemanas(E, hoy) {
   const meta = Math.max(1, E.dias.length), cuenta = new Map();
-  for (const h of E.historial || []) { const k = fechaISO(lunesDe(fechaDe(h.fecha))); cuenta.set(k, (cuenta.get(k) || 0) + 1); }
+  for (const h of (E.historial || []).filter(esEntreno)) { const k = fechaISO(lunesDe(fechaDe(h.fecha))); cuenta.set(k, (cuenta.get(k) || 0) + 1); }
   let lun = lunesDe(hoy), n = 0;
   if ((cuenta.get(fechaISO(lun)) || 0) >= meta) n++;
   for (;;) { lun = new Date(lun); lun.setDate(lun.getDate() - 7); if ((cuenta.get(fechaISO(lun)) || 0) >= meta) n++; else break; }

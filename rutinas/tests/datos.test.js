@@ -231,3 +231,32 @@ test("la movilidad no entra en rutinas de fuerza", () => {
   assert.ok(!H.alternativas("plancha", null).includes("mov_x"));
   assert.strictEqual(H.tipoEj(x), "movilidad"); assert.strictEqual(H.tipoEj(H.byId.plancha), "fuerza");
 });
+
+// ---------- Movilidad, tarea 4: historial y racha ----------
+test("preferencia de calentamiento por defecto", () => {
+  assert.strictEqual(G.estadoVacio().prefs.calentamiento, true);
+  const s = almacen();
+  s.setItem("higea-rutina-v2", JSON.stringify({ v: 2, perfil: null, dias: [], sesion: null, historial: [], prefs: { sonido: false, vibrar: true } }));
+  const E = G.cargarEstado(s, HOY);
+  assert.strictEqual(E.prefs.calentamiento, true); assert.strictEqual(E.prefs.sonido, false);
+  s.setItem("higea-rutina-v2", JSON.stringify({ v: 2, perfil: null, dias: [], sesion: null, historial: [], prefs: { sonido: true, vibrar: true, calentamiento: false } }));
+  assert.strictEqual(G.cargarEstado(s, HOY).prefs.calentamiento, false);
+});
+
+test("la movilidad no cuenta como entreno", () => {
+  const E = G.estadoVacio(); E.dias = [{ id: "a", nombre: "A", wd: 1, items: [] }];
+  const f = (fecha, tipo) => Object.assign({ fecha, nombre: "x", ejercicios: [] }, tipo ? { tipo } : {});
+  E.historial = [f("2026-12-14"), f("2026-12-10"), f("2026-12-13", "movilidad"), f("2026-12-12", "movilidad"), f("2026-12-09", "movilidad"), f("2026-12-02", "movilidad")];
+  assert.strictEqual(G.entrenosMes(E.historial, HOY), 2); assert.strictEqual(G.movilidadMes(E.historial, HOY), 4);
+  // semana del 1 al 7 de diciembre: solo movilidad → no suma
+  assert.strictEqual(G.rachaSemanas(E, HOY), 2);
+  const ses = { id: "cadera", n: "Cadera y espalda baja" };
+  G.registrarMovilidad(E, ses, new Date(2026, 11, 15, 9, 0).getTime(), new Date(2026, 11, 15, 9, 15).getTime());
+  assert.deepStrictEqual(plano(E.historial[0]), { fecha: "2026-12-15", nombre: "Cadera y espalda baja", tipo: "movilidad", movId: "cadera", inicio: new Date(2026, 11, 15, 9, 0).getTime(), fin: new Date(2026, 11, 15, 9, 15).getTime(), ejercicios: [] });
+  assert.strictEqual(G.esEntreno(E.historial[0]), false); assert.strictEqual(G.esEntreno(E.historial[1]), true);
+});
+
+test("historial antiguo sin tipo cuenta como fuerza", () => {
+  const h = { fecha: "2026-12-14", nombre: "Pecho", ejercicios: [] };
+  assert.strictEqual(G.esEntreno(h), true); assert.strictEqual(G.entrenosMes([h], HOY), 1);
+});
