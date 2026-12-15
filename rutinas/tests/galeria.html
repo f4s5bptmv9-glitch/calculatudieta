@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Galería de ejercicios (revisión)</title>
+<style>body{font:12px system-ui;margin:8px;background:#f3f5f8;color:#16202b}#g{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:8px}
+.c{background:#fff;border-radius:10px;padding:6px}.c b{display:block;margin:0 0 4px}.c .r{display:grid;grid-template-columns:1fr 1fr;gap:4px}.c svg{width:100%;aspect-ratio:4/3;background:#f1f4f7;border-radius:6px;color:#16202b}</style>
+</head><body><div id="g"></div>
+<script src="../ejercicios.js"></script><script src="../motor.js"></script><script src="../figura.js"></script>
+<script>
+const only = new URLSearchParams(location.search).get("ids");
+const list = only ? only.split(",").map(id => byId[id]) : EX;
+for (const ex of list) {
+  const fr = frameFor(ex), v = viewFor(ex, fr), c = document.createElement("div"); c.className = "c";
+  c.innerHTML = `<b>${ex.id} · ${v === "side" ? "lado" : "frente"}</b><div class="r"></div>`;
+  for (const u of [0, 1]) { const sc = sceneSVG(ex, fr, v), p = bodyAt(ex, fr, u); drawProps(sc.gB, sc.gF, ex, p, v); drawFigure(sc.gS, ex, p, v); c.lastChild.appendChild(sc.svg); }
+  document.getElementById("g").appendChild(c);
+}
+</script></body></html>
