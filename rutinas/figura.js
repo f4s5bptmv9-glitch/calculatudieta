@@ -179,7 +179,9 @@ function drawFigure(g, ex, pts, v, torsoHi) {
     cap(g, P("el" + S), P("wr" + S), 0.045 * k, 0.034 * k, c("fa", base));
     cap(g, P("wr" + S), P("hand" + S), 0.034 * k, 0.03 * k, base);
   };
-  limb(far, true); arm(far, true);
+  // de frente los dos lados están a la vista: ninguno va en gris
+  const fr = v === "side";
+  limb(far, fr); arm(far, fr);
   const pel = pts.pelvis, nk = pts.neck, td = unit(sub(nk, pel)), tf = [0, -td[2], td[1]], len = Math.hypot(...sub(nk, pel));
   let poly;
   if (v === "side") poly = TOR.map(([s, a]) => proj(plus(plus(pel, td, s * len), tf, a), v)).concat(TOR.map(([s, , b]) => proj(plus(plus(pel, td, s * len), tf, -b), v)).reverse());
@@ -232,6 +234,7 @@ function stageLoop(now) {
   if (any) stageRaf = requestAnimationFrame(stageLoop); else stageLast = 0;
 }
 function kickStages() { if (!stageRaf) stageRaf = requestAnimationFrame(stageLoop); }
+if (typeof document.addEventListener === "function") document.addEventListener("visibilitychange", () => { if (!document.hidden) kickStages(); });
 let stageIO = null;
 function makeStage(ex) {
   const fr = frameFor(ex), v = viewFor(ex, fr), sc = sceneSVG(ex, fr, v), tz = torsoZone(ex);

@@ -69,6 +69,98 @@ const cerrarDialogo = () => $("dlg").open && $("dlg").close();
 $("dClose").addEventListener("click", cerrarDialogo);
 for (const d of [$("dlg"), $("ficha")]) d.addEventListener("click", e => { if (e.target === d) d.close(); });
 
+// ---------- comunes ----------
+const norm = s => String(s || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/ñ/g, "n").trim();
+const THUMBS = new Map();
+function miniatura(id) {
+  if (!THUMBS.has(id)) THUMBS.set(id, thumbSVG(byId[id]));
+  const s = THUMBS.get(id).cloneNode(true); s.removeAttribute("role"); s.setAttribute("aria-hidden", "true"); return s;
+}
+// pone las miniaturas en los huecos [data-thumb] de un trozo de HTML ya pintado
+function ponerMiniaturas(raiz) { for (const h of raiz.querySelectorAll("[data-thumb]")) { if (!h.firstChild) h.appendChild(miniatura(h.dataset.thumb)); } }
+// prescripción por defecto para un ejercicio nuevo, según el perfil
+function itemNuevo(id) {
+  const ex = byId[id], o = { goal: E.perfil ? E.perfil.objetivo : "ganar", level: String(E.perfil ? E.perfil.nivel : 2) }, r = rx(ex, o, ex.p[0], 2);
+  return { id, slot: ex.p[0], series: r.sets, reps: String(r.reps), descanso: r.rest };
+}
+const rxTexto = it => { const r = rangoReps(it); return r.mins ? `${it.reps}` : `${it.series} × ${it.reps}${r.secs ? "" : " rep."}` + (it.descanso ? ` · ${it.descanso} s descanso` : ""); };
+
+// ---------- Ejercicios ----------
+const FILTRO = { q: "", g: "", eq: "" };
+VISTAS.ejercicios = {
+  pintar() {
+    const box = $("ejercicios");
+    if (!box.dataset.listo) {
+      const eqs = [...new Set(EX.map(e => e.eq))];
+      box.innerHTML = `<h2>Ejercicios</h2><p class="muted" style="margin-top:6px">Toca uno para ver cómo se hace y qué músculos trabaja.</p>
+        <div class="flt"><input type="search" id="exQ" placeholder="Buscar: press, sentadilla, polea…" aria-label="Buscar ejercicio" autocomplete="off">
+        <div class="chips" role="group" aria-label="Grupo muscular">${Object.entries(GROUPS).map(([k, v]) => `<button type="button" data-fg="${k}" aria-pressed="false">${v}</button>`).join("")}</div>
+        <div class="chips" role="group" aria-label="Material">${eqs.map(k => `<button type="button" data-fe="${k}" aria-pressed="false">${EQ[k]}</button>`).join("")}</div></div>
+        <p class="note" id="exN" aria-live="polite" style="margin-top:10px"></p><div class="lib" id="lib"></div>`;
+      box.dataset.listo = 1;
+      $("exQ").addEventListener("input", e => { FILTRO.q = e.target.value; this.lista(); });
+      box.addEventListener("click", e => {
+        const g = e.target.closest("[data-fg]"), q = e.target.closest("[data-fe]"), c = e.target.closest("[data-ex]");
+        if (g) { FILTRO.g = FILTRO.g === g.dataset.fg ? "" : g.dataset.fg; this.lista(); }
+        if (q) { FILTRO.eq = FILTRO.eq === q.dataset.fe ? "" : q.dataset.fe; this.lista(); }
+        if (c) abrirFicha(c.dataset.ex);
+      });
+    }
+    this.lista();
+  },
+  lista() {
+    const q = norm(FILTRO.q);
+    for (const b of document.querySelectorAll("[data-fg]")) b.setAttribute("aria-pressed", b.dataset.fg === FILTRO.g);
+    for (const b of document.querySelectorAll("[data-fe]")) b.setAttribute("aria-pressed", b.dataset.fe === FILTRO.eq);
+    const L = EX.filter(e => (!FILTRO.g || e.g === FILTRO.g) && (!FILTRO.eq || e.eq === FILTRO.eq) && (!q || ((t) => q.split(/\s+/).every(w => t.includes(w)))(norm(e.n + " " + GROUPS[e.g] + " " + EQ[e.eq] + " " + e.m.join(" ")))));
+    $("exN").textContent = L.length === EX.length ? "" : plural(L.length, "ejercicio", "ejercicios");
+    $("lib").innerHTML = L.length ? L.map(e => `<button type="button" class="exc" data-ex="${e.id}"><span data-thumb="${e.id}"></span><b>${esc(e.n)}</b><small>${GROUPS[e.g]} · ${EQ[e.eq]}</small></button>`).join("") : '<p class="empty">No hay ejercicios con ese filtro.</p>';
+    ponerMiniaturas($("lib"));
+  }
+};
+
+// ---------- ficha de un ejercicio ----------
+let fichaStage = null;
+function escenario(ex) {
+  const st = makeStage(ex);
+  st.el.insertAdjacentHTML("beforeend", '<span class="pz" aria-hidden="true"><span><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span></span>');
+  st.el.setAttribute("role", "button"); st.el.setAttribute("tabindex", "0"); st.el.setAttribute("aria-label", "Pausar o seguir la animación");
+  const tog = () => st.el.classList.toggle("paused", !st.toggle());
+  st.el.addEventListener("click", tog);
+  st.el.addEventListener("keydown", e => { if (e.key === " " || e.key === "Enter") { e.preventDefault(); tog(); } });
+  return st;
+}
+function abrirFicha(id) {
+  const ex = byId[id]; if (!ex) return;
+  if (fichaStage) fichaStage.stop();
+  const lv = muscleLevels(ex), alt = byId[ex.alt];
+  $("fTit").textContent = ex.n;
+  $("fBody").innerHTML = `<div><div id="fStage"></div><div class="ctl"><button type="button" id="fSlow" aria-pressed="false">Más lento</button></div>
+      <div class="maps"><figure id="mmF"><figcaption>Delante</figcaption></figure><figure id="mmB"><figcaption>Detrás</figcaption></figure></div></div>
+    <div class="info"><p class="muted">${GROUPS[ex.g]} · ${EQ[ex.eq]} · Nivel ${ex.lv}</p>
+      <h3>Músculos</h3><div class="mus">${ex.m.map((m, i) => `<span${i ? "" : ' class="p"'}>${esc(m)}</span>`).join("")}</div>
+      <h3>Cómo se hace</h3><ol>${ex.s.map(t => `<li>${esc(t)}</li>`).join("")}</ol>
+      <h3>Errores típicos</h3><ul>${ex.e.map(t => `<li>${esc(t)}</li>`).join("")}</ul>
+      ${alt ? `<h3>Alternativa</h3><button type="button" data-alt="${alt.id}">${esc(alt.n)} ›</button>` : ""}
+      <div class="addto">${E.dias.length ? `<label for="fDia" style="font-weight:700;display:block;margin-bottom:6px">Añadir a mi rutina</label><div class="row"><select id="fDia">${E.dias.map((d, i) => `<option value="${i}">${DAYN[d.wd]} · ${esc(d.nombre)}</option>`).join("")}</select><button type="button" class="go" id="fAdd">Añadir</button></div><p class="note" id="fMsg" aria-live="polite" style="margin-top:6px"></p>` : `<button type="button" class="go" id="fCrear">Crear mi rutina para añadirlo</button>`}</div></div>`;
+  fichaStage = escenario(ex);
+  $("fStage").appendChild(fichaStage.el);
+  $("mmF").prepend(muscleMap("front", lv)); $("mmB").prepend(muscleMap("back", lv));
+  $("fSlow").addEventListener("click", e => { const on = e.target.getAttribute("aria-pressed") !== "true"; e.target.setAttribute("aria-pressed", on); fichaStage.setSlow(on); });
+  const alb = $("fBody").querySelector("[data-alt]"); if (alb) alb.addEventListener("click", () => abrirFicha(alb.dataset.alt));
+  if ($("fAdd")) $("fAdd").addEventListener("click", () => {
+    const d = E.dias[+$("fDia").value];
+    if (d.items.some(it => it.id === id)) { $("fMsg").textContent = `Ya está en ${d.nombre}.`; return; }
+    d.items.push(itemNuevo(id)); G(); $("fMsg").textContent = `Añadido a ${d.nombre}.`;
+    if (VISTAS[ruta()] && ruta() !== "ejercicios") VISTAS[ruta()].pintar();
+  });
+  if ($("fCrear")) $("fCrear").addEventListener("click", () => { $("ficha").close(); ir("rutina"); });
+  if (!$("ficha").open) $("ficha").showModal();
+  $("ficha").querySelector(".vb").scrollTop = 0;
+}
+$("fClose").addEventListener("click", () => $("ficha").close());
+$("ficha").addEventListener("close", () => { if (fichaStage) { fichaStage.stop(); fichaStage = null; } });
+
 // ---------- arranque (siempre al final) ----------
 for (const r of Object.keys(RUTAS)) if (!VISTAS[r]) VISTAS[r] = { pintar() { $(r).innerHTML = '<p class="empty">En construcción.</p>'; } };
 pintar();
