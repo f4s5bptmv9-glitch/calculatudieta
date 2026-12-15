@@ -74,7 +74,7 @@ let seqId = 0;
 const nuevoId = () => "d" + Date.now().toString(36) + (seqId++).toString(36);
 
 function estadoVacio() { return { v: 2, perfil: null, dias: [], sesion: null, historial: [], prefs: { sonido: true, vibrar: true } }; }
-function tipo(ex) { return ex.eq === "cardio" ? "cardio" : ex.u === "time" ? "tiempo" : ex.eq === "none" || ex.eq === "chair" ? "libre" : "peso"; }
+function tipo(ex) { return ex.eq === "cardio" ? "cardio" : ex.u === "time" ? "tiempo" : ["none", "chair", "pull", "dip"].includes(ex.eq) ? "libre" : "peso"; }
 // item de la versión anterior ({id, slot?, sets, reps, rest}) al formato nuevo
 const itemDeV1 = it => ({ id: it.id, slot: it.slot || (byId[it.id] ? byId[it.id].p[0] : ""), series: +it.sets || 1, reps: String(it.reps), descanso: +it.rest || 0 });
 

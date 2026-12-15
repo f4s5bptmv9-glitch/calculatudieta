@@ -199,3 +199,6 @@ test("renovar no cambia a material peor", () => {
     assert.ok((pr[G.byId[it.id].eq] || 0) >= (pr[G.byId[o.id].eq] || 0), `${o.id} -> ${it.id}`);
   }));
 });
+test("dominadas y fondos cuentan como peso corporal", () => {
+  assert.strictEqual(G.tipo(G.byId.dominadas), "libre"); assert.strictEqual(G.tipo(G.byId.press_banca), "peso"); assert.strictEqual(G.tipo(G.byId.plancha), "tiempo");
+});

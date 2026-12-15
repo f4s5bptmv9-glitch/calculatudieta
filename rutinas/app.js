@@ -260,6 +260,160 @@ VISTAS.rutina = {
 };
 $("dBody").addEventListener("click", e => { const v = e.target.closest("[data-ver]"); if (v) abrirFicha(v.dataset.ver); });
 
+// ---------- Hoy te toca ----------
+let hoyElegido = null;
+function empezar(idx) {
+  if (E.sesion && !confirm("Tienes otro entrenamiento a medias. ¿Lo descartas y empiezas este?")) return;
+  iniciar(E, idx, Date.now()); G(); ir("entreno");
+}
+VISTAS.hoy = {
+  pintar() {
+    const box = $("hoy"), hoy = new Date();
+    if (!E.dias.length) { box.innerHTML = `<h2>Hoy te toca</h2><p class="empty">Aún no tienes rutina. Créala en un minuto y aquí verás lo que toca cada día.</p><div class="row" style="margin-top:12px"><button type="button" class="go big" data-go="rutina">Crear mi rutina</button></div>`; return; }
+    const hi = diaDeHoy(E, hoy), idx = hoyElegido !== null && E.dias[hoyElegido] ? hoyElegido : hi, p = proximo(E, hoy);
+    let html = `<h2>Hoy te toca</h2>`;
+    if (E.sesion) html += `<div class="resume"><span>Tienes un entrenamiento a medias: ${esc(E.sesion.nombre)}</span><button type="button" data-go="entreno">Continuar</button></div>`;
+    if (idx >= 0) {
+      const d = E.dias[idx];
+      html += `<div class="hoyc"><p class="muted">${idx === hi ? "Hoy, " + DAYN[hoy.getDay()].toLowerCase() : "Sesión del " + DAYN[d.wd].toLowerCase()}</p><h3>${esc(d.nombre)}</h3>
+        <ul class="list">${d.items.filter(it => byId[it.id]).map(it => { const sg = sugerencia(E, it.id); return `<li><span class="thumb" data-thumb="${it.id}" data-ver="${it.id}" role="button" tabindex="0" aria-label="Ver ${esc(byId[it.id].n)}"></span><span><b>${esc(byId[it.id].n)}</b><small>${esc(rxTexto(it))}</small>${sg ? `<span class="sug">${esc(sg.texto)}</span>` : ""}</span></li>`; }).join("")}</ul>
+        <div class="row" style="margin-top:14px">${d.items.length ? `<button type="button" class="go big" data-h="empezar" data-i="${idx}">Empezar</button>` : `<button type="button" data-go="rutina">Añadir ejercicios</button>`}<button type="button" data-h="otra">Entrenar otra sesión</button></div></div>`;
+    } else {
+      html += `<div class="hoyc"><h3>Hoy descansas</h3><p class="muted" style="margin-top:6px">${p ? `Próximo: ${DAYN[p.fecha.getDay()].toLowerCase()}, ${esc(E.dias[p.idx].nombre)}` : ""}</p>
+        <div class="row" style="margin-top:14px"><button type="button" data-h="otra">Entrenar otra sesión</button></div></div>`;
+    }
+    box.innerHTML = html; ponerMiniaturas(box);
+    if (!box.dataset.listo) {
+      box.dataset.listo = 1;
+      box.addEventListener("click", e => {
+        const v = e.target.closest("[data-ver]"); if (v) { abrirFicha(v.dataset.ver); return; }
+        const b = e.target.closest("[data-h]"); if (!b) return;
+        if (b.dataset.h === "empezar") empezar(+b.dataset.i);
+        if (b.dataset.h === "otra") {
+          const body = abrirDialogo("Entrenar otra sesión", `<div class="alts">${E.dias.map((d, i) => `<button type="button" data-otra="${i}" style="justify-content:flex-start;text-align:left;min-height:56px"><span><b>${DAYN[d.wd]}</b> · ${esc(d.nombre)}<br><small class="muted" style="font-weight:400">${plural(d.items.length, "ejercicio", "ejercicios")}</small></span></button>`).join("")}</div>`);
+          body.onclick = ev => { const o = ev.target.closest("[data-otra]"); if (o) { hoyElegido = +o.dataset.otra; cerrarDialogo(); this.pintar(); } };
+        }
+      });
+    }
+  }
+};
+
+// ---------- modo entrenamiento ----------
+let wkStage = null, wkStageId = null, wakeLock = null, ultimoResumen = null, audio = null, avisoFin = 0;
+const CAMPOS = { peso: [["kg", "Peso (kg)", "decimal"], ["reps", "Repeticiones", "numeric"]], libre: [["reps", "Repeticiones", "numeric"], ["kg", "Lastre (kg)", "decimal"]], tiempo: [["secs", "Segundos", "numeric"]], cardio: [["secs", "Minutos", "decimal"]] };
+const objetivoDe = (it, campo) => { const r = rangoReps(it); if (campo === "reps") return r.max ? (r.min === r.max ? String(r.max) : `${r.min}-${r.max}`) : ""; if (campo === "secs") return r.secs ? String(r.secs) : r.mins ? String(r.mins) : ""; return ""; };
+const valorCampo = (t, campo, se) => se[campo] == null ? "" : t === "cardio" && campo === "secs" ? String(Math.round(se.secs / 60 * 10) / 10).replace(".", ",") : String(se[campo]).replace(".", ",");
+async function pedirPantalla() { try { if (E.sesion && navigator.wakeLock && !wakeLock && document.visibilityState === "visible") { wakeLock = await navigator.wakeLock.request("screen"); wakeLock.addEventListener("release", () => { wakeLock = null; }); } } catch (e) { wakeLock = null; } }
+function soltarPantalla() { try { if (wakeLock) wakeLock.release(); } catch (e) {} wakeLock = null; }
+document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible" && ruta() === "entreno") pedirPantalla(); });
+function pitido() {
+  try {
+    if (!audio) audio = new (window.AudioContext || window.webkitAudioContext)();
+    if (audio.state === "suspended") audio.resume();
+    for (const [t0, f] of [[0, 880], [0.22, 1175]]) { const o = audio.createOscillator(), g = audio.createGain(), t = audio.currentTime + t0; o.frequency.value = f; g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(0.3, t + 0.02); g.gain.exponentialRampToValueAtTime(0.0001, t + 0.18); o.connect(g).connect(audio.destination); o.start(t); o.stop(t + 0.2); }
+  } catch (e) {}
+}
+function pintarSeries() {
+  const S = E.sesion, ej = S.ej[S.idx], ex = byId[ej.id], t = tipo(ex), C = CAMPOS[t];
+  $("wkSets").innerHTML = ej.series.map((se, i) => `<div class="set${C.length === 1 ? " t1" : ""}${se.hecha ? " done" : ""}" data-s="${i}"><span class="n">${i + 1}</span>
+    ${C.map(([c, lab, im]) => `<label>${lab}<input type="text" inputmode="${im}" data-c="${c}" value="${esc(valorCampo(t, c, se))}" placeholder="${esc(objetivoDe(ej.item, c))}" autocomplete="off"></label>`).join("")}
+    <button type="button" class="ok" data-w="ok" aria-pressed="${se.hecha}" aria-label="Serie ${i + 1} hecha">✓</button></div>`).join("");
+  $("wkDots").innerHTML = S.ej.map((x, i) => `<i class="${x.series.length && x.series.every(s => s.hecha) ? "ok" : ""}${i === S.idx ? " on" : ""}"></i>`).join("");
+}
+function pintarEntreno() {
+  const box = $("entreno"), S = E.sesion;
+  if (!S) {
+    if (wkStage) { wkStage.stop(); wkStage = null; wkStageId = null; }
+    if (ultimoResumen) {
+      const r = ultimoResumen, dur = r.minutos >= 60 ? `${Math.floor(r.minutos / 60)} h ${r.minutos % 60} min` : `${r.minutos} min`;
+      box.innerHTML = `<h2>¡Entrenamiento terminado!</h2><p class="muted" style="margin-top:6px">${esc(r.nombre)}. Ya está guardado en tu progreso.</p>
+        <div class="sum"><div><b>${dur}</b><small>Duración</small></div><div><b>${r.series}</b><small>Series hechas</small></div><div><b>${Math.round(r.kg).toLocaleString("es-ES")}</b><small>Kilos movidos</small></div></div>
+        ${r.records.length ? `<div class="rec"><b>Récords nuevos</b><ul style="margin:6px 0 0;padding-left:20px">${r.records.map(x => `<li>${esc(byId[x.id].n)}: ${x.tipo === "peso" ? String(x.valor).replace(".", ",") + " kg" : x.tipo === "reps" ? x.valor + " repeticiones" : x.valor + " s"}</li>`).join("")}</ul></div>` : ""}
+        <div class="row" style="margin-top:16px"><button type="button" class="go big" data-go="">Volver al inicio</button><button type="button" data-go="progreso">Ver mi progreso</button></div>`;
+    } else box.innerHTML = `<h2>Entrenamiento</h2><p class="empty">No tienes ningún entrenamiento en marcha.</p><div class="row" style="margin-top:12px"><button type="button" class="go" data-go="hoy">Ver lo que toca hoy</button></div>`;
+    return;
+  }
+  S.idx = Math.min(Math.max(0, S.idx), S.ej.length - 1);
+  if (!S.ej.length) { box.innerHTML = `<p class="empty">Esta sesión no tiene ejercicios.</p><div class="row" style="margin-top:12px"><button type="button" data-w="terminar">Cerrar</button></div>`; return; }
+  const ej = S.ej[S.idx], ex = byId[ej.id], sg = sugerencia(E, ej.id), ult = S.idx === S.ej.length - 1;
+  box.innerHTML = `<div class="wkh"><span>${esc(S.nombre)}</span><span>Ejercicio ${S.idx + 1} de ${S.ej.length}</span></div><div class="dots" id="wkDots" style="margin-top:6px"></div>
+    <div class="wkx"><div id="wkStage"></div><div><h2>${esc(ex.n)}</h2><p class="muted" style="margin-top:4px">${esc(rxTexto(ej.item))}</p>${sg ? `<span class="sug">${esc(sg.texto)}</span>` : ""}
+      <div class="sets" id="wkSets"></div><div class="row" style="margin-top:10px"><button type="button" data-w="serie">+ Serie</button></div></div></div>
+    <div class="wknav"><button type="button" data-w="prev"${S.idx ? "" : " disabled"}>‹ Anterior</button><span class="sp"></span>${ult ? "" : '<button type="button" data-w="saltar">Saltar ejercicio</button>'}<button type="button" class="go" data-w="${ult ? "terminar" : "next"}">${ult ? "Terminar" : "Siguiente ›"}</button></div>
+    <div class="row" style="margin-top:22px;justify-content:space-between"><span class="row"><label class="row" style="gap:6px;font-weight:600"><input type="checkbox" data-p="sonido"${E.prefs.sonido ? " checked" : ""}> Sonido</label><label class="row" style="gap:6px;font-weight:600"><input type="checkbox" data-p="vibrar"${E.prefs.vibrar ? " checked" : ""}> Vibración</label></span>${ult ? "" : '<button type="button" data-w="terminar">Terminar entrenamiento</button>'}</div>`;
+  if (wkStage && wkStageId !== ej.id) { wkStage.stop(); wkStage = null; }
+  if (!wkStage) { wkStage = makeStage(ex); wkStageId = ej.id; wkStage.el.setAttribute("role", "button"); wkStage.el.setAttribute("aria-label", "Ver cómo se hace " + ex.n); wkStage.el.addEventListener("click", () => abrirFicha(wkStageId)); }
+  $("wkStage").appendChild(wkStage.el);
+  pintarSeries(); pedirPantalla(); tickDescanso();
+}
+function terminarEntreno() {
+  const S = E.sesion;
+  if (S && !S.ej.some(x => x.series.some(s => s.hecha))) {
+    if (!confirm("No has marcado ninguna serie. ¿Terminas sin guardar este entrenamiento?")) return;
+    E.sesion = null; ultimoResumen = null; G(); soltarPantalla(); ir(""); return;
+  }
+  if (!confirm("¿Terminas el entrenamiento?")) return;
+  const r = terminar(E, Date.now()); G(); soltarPantalla();
+  ultimoResumen = Object.assign({ nombre: r.entrada.nombre }, r.resumen);
+  pintarEntreno(); scrollTo(0, 0); tickDescanso();
+}
+VISTAS.entreno = {
+  pintar() {
+    const box = $("entreno");
+    if (!box.dataset.listo) {
+      box.dataset.listo = 1;
+      box.addEventListener("change", e => {
+        const t = e.target, S = E.sesion;
+        if (t.dataset.p) { E.prefs[t.dataset.p] = t.checked; G(); return; }
+        if (!S || !t.dataset.c) return;
+        const ej = S.ej[S.idx], se = ej.series[+t.closest("[data-s]").dataset.s], v = num(t.value);
+        se[t.dataset.c] = v === null || v < 0 ? null : t.dataset.c === "secs" && tipo(byId[ej.id]) === "cardio" ? Math.round(v * 60) : t.dataset.c === "kg" ? Math.round(v * 100) / 100 : Math.round(v);
+        t.value = valorCampo(tipo(byId[ej.id]), t.dataset.c, se);
+        // lo escrito se copia a las series siguientes que aún estén vacías: casi siempre se repite el peso
+        const i = +t.closest("[data-s]").dataset.s;
+        if (se[t.dataset.c] !== null) { let cambio = false; for (const x of ej.series.slice(i + 1)) if (!x.hecha && x[t.dataset.c] == null) { x[t.dataset.c] = se[t.dataset.c]; cambio = true; } if (cambio) pintarSeries(); }
+        G();
+      });
+      box.addEventListener("click", e => {
+        const b = e.target.closest("[data-w]"), S = E.sesion; if (!b || !S) return;
+        const w = b.dataset.w;
+        if (w === "ok") {
+          // un toque basta: si el campo está vacío, cuenta el objetivo que se ve escrito en gris
+          const row = b.closest("[data-s]"), i = +row.dataset.s, ej = S.ej[S.idx], se = ej.series[i];
+          for (const inp of row.querySelectorAll("input")) { const v = num(inp.value); if (v !== null) se[inp.dataset.c] = inp.dataset.c === "secs" && tipo(byId[ej.id]) === "cardio" ? Math.round(v * 60) : v; }
+          if (!se.hecha && i > 0) { const pr = ej.series[i - 1]; for (const c of ["kg", "reps", "secs"]) if (se[c] == null && pr[c] != null) se[c] = pr[c]; }
+          if (!se.hecha) { const tgt = rangoReps(ej.item); if (se.reps == null && tgt.max && tipo(byId[ej.id]) !== "tiempo" && tipo(byId[ej.id]) !== "cardio") se.reps = tgt.max; if (se.secs == null && (tgt.secs || tgt.mins)) se.secs = tgt.secs || tgt.mins * 60; }
+          if (!audio && E.prefs.sonido) { try { audio = new (window.AudioContext || window.webkitAudioContext)(); } catch (x) {} }
+          marcar(S, S.idx, i, Date.now()); avisoFin = 0; G(); pintarSeries(); tickDescanso(); return;
+        }
+        if (w === "serie") { const ej = S.ej[S.idx], last = ej.series[ej.series.length - 1]; ej.series.push(last ? { kg: last.kg, reps: last.reps, secs: last.secs, hecha: false } : { kg: null, reps: null, secs: null, hecha: false }); G(); pintarSeries(); return; }
+        if (w === "prev" || w === "next" || w === "saltar") { S.idx += w === "prev" ? -1 : 1; G(); pintarEntreno(); scrollTo(0, 0); return; }
+        if (w === "terminar") terminarEntreno();
+      });
+    }
+    pintarEntreno();
+  },
+  salir() { if (wkStage) { wkStage.stop(); wkStage = null; wkStageId = null; } soltarPantalla(); ultimoResumen = null; tickDescanso(); }
+};
+// temporizador de descanso: siempre se calcula con la hora real
+function tickDescanso() {
+  const S = E.sesion, bar = $("rest");
+  if (!S || ruta() !== "entreno" || !S.descanso) { bar.hidden = true; bar.classList.remove("end"); return; }
+  const ahora = Date.now(), r = restante(S, ahora);
+  bar.hidden = false;
+  if (r > 0) { bar.classList.remove("end"); $("restT").textContent = `${Math.floor(r / 60)}:${String(r % 60).padStart(2, "0")}`; $("restL").textContent = "Descanso"; return; }
+  if (avisoFin !== S.descanso.fin) {
+    avisoFin = S.descanso.fin;
+    // solo avisa si acaba de terminar con la página a la vista
+    if (!document.hidden && ahora - S.descanso.fin < 5000) { if (E.prefs.sonido) pitido(); if (E.prefs.vibrar && navigator.vibrate) navigator.vibrate([200, 100, 200]); }
+    bar.classList.add("end"); $("restT").textContent = "0:00"; $("restL").textContent = "¡A por la siguiente serie!";
+    setTimeout(() => { if (E.sesion && E.sesion.descanso && E.sesion.descanso.fin === avisoFin) { saltarDescanso(E.sesion); G(); tickDescanso(); } }, 2500);
+  }
+}
+setInterval(tickDescanso, 250);
+$("restPlus").addEventListener("click", () => { if (E.sesion) { sumarDescanso(E.sesion, 15, Date.now()); avisoFin = 0; G(); tickDescanso(); } });
+$("restSkip").addEventListener("click", () => { if (E.sesion) { saltarDescanso(E.sesion); G(); tickDescanso(); } });
+
 // ---------- arranque (siempre al final) ----------
 for (const r of Object.keys(RUTAS)) if (!VISTAS[r]) VISTAS[r] = { pintar() { $(r).innerHTML = '<p class="empty">En construcción.</p>'; } };
 pintar();
