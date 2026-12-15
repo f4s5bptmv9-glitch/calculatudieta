@@ -372,12 +372,12 @@ VISTAS.entreno = {
         const t = e.target, S = E.sesion;
         if (t.dataset.p) { E.prefs[t.dataset.p] = t.checked; G(); return; }
         if (!S || !t.dataset.c) return;
-        const ej = S.ej[S.idx], se = ej.series[+t.closest("[data-s]").dataset.s], v = num(t.value);
+        const ej = S.ej[S.idx], se = ej.series[+t.closest("[data-s]").dataset.s], v = num(t.value), antes = se[t.dataset.c];
         se[t.dataset.c] = v === null || v < 0 ? null : t.dataset.c === "secs" && tipo(byId[ej.id]) === "cardio" ? Math.round(v * 60) : t.dataset.c === "kg" ? Math.round(v * 100) / 100 : Math.round(v);
         t.value = valorCampo(tipo(byId[ej.id]), t.dataset.c, se);
-        // lo escrito se copia a las series siguientes que aún estén vacías: casi siempre se repite el peso
+        // lo escrito pasa a las series siguientes vacías o con el valor de antes: casi siempre se repite el peso
         const i = +t.closest("[data-s]").dataset.s;
-        if (se[t.dataset.c] !== null) { let cambio = false; for (const x of ej.series.slice(i + 1)) if (!x.hecha && x[t.dataset.c] == null) { x[t.dataset.c] = se[t.dataset.c]; cambio = true; } if (cambio) pintarSeries(); }
+        if (se[t.dataset.c] !== null && copiarASiguientes(ej.series, i, t.dataset.c, antes)) pintarSeries();
         G();
       });
       box.addEventListener("click", e => {

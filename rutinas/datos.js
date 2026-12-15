@@ -106,7 +106,11 @@ function migrarV1(R, hoy) {
     E.dias = planV1(Object.assign({}, R, { opts: o }), hoy).map(d => ({ id: nuevoId(), nombre: d.name, wd: d.wd, items: d.items.map(itemDeV1) }));
   }
   for (const l of Array.isArray(R.log) ? R.log : []) {
-    const ej = (l.items || []).filter(x => byId[x.id] && (x.done || x.reps || x.kg)).map(x => ({ id: x.id, series: [{ kg: +x.kg || null, reps: +x.reps || null, secs: null, hecha: !!x.done }] }));
+    const ej = (l.items || []).filter(x => byId[x.id] && (x.done || x.reps || x.kg)).map(x => {
+      // la versión anterior guardaba los segundos (o los minutos de cardio) en reps
+      const t = tipo(byId[x.id]), r = +x.reps || null;
+      return { id: x.id, series: [t === "tiempo" ? { kg: null, reps: null, secs: r, hecha: !!x.done } : t === "cardio" ? { kg: null, reps: null, secs: r && r * 60, hecha: !!x.done } : { kg: +x.kg || null, reps: r, secs: null, hecha: !!x.done }] };
+    });
     if (ej.length) E.historial.push({ fecha: l.date, nombre: l.day || "", inicio: null, fin: null, ejercicios: ej });
   }
   return E;
@@ -293,4 +297,11 @@ function proximo(E, hoy) {
     if (idx >= 0) return { idx, fecha: f };
   }
   return null;
+}
+
+// al escribir un valor en una serie, pasa a las siguientes sin hacer que estaban vacías o tenían el valor de antes
+function copiarASiguientes(series, i, campo, anterior) {
+  let cambio = false;
+  for (const x of series.slice(i + 1)) if (!x.hecha && (x[campo] == null || x[campo] === anterior)) { if (x[campo] !== series[i][campo]) { x[campo] = series[i][campo]; cambio = true; } }
+  return cambio;
 }

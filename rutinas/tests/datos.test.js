@@ -202,3 +202,19 @@ test("renovar no cambia a material peor", () => {
 test("dominadas y fondos cuentan como peso corporal", () => {
   assert.strictEqual(G.tipo(G.byId.dominadas), "libre"); assert.strictEqual(G.tipo(G.byId.press_banca), "peso"); assert.strictEqual(G.tipo(G.byId.plancha), "tiempo");
 });
+
+// ---------- revisión final ----------
+test("migración: tiempo y cardio del registro antiguo van a secs", () => {
+  const E = G.migrarV1({ opts: { place: "gym", goal: "ganar", days: "3", time: "45", level: "1" }, log: [{ date: "2026-12-10", day: "X", items: [{ id: "plancha", kg: 0, reps: 45, done: true }, { id: "bici", kg: 0, reps: 20, done: true }] }] }, HOY);
+  const s = Object.fromEntries(E.historial[0].ejercicios.map(e => [e.id, plano(e.series[0])]));
+  assert.deepStrictEqual(s.plancha, { kg: null, reps: null, secs: 45, hecha: true });
+  assert.deepStrictEqual(s.bici, { kg: null, reps: null, secs: 1200, hecha: true });
+});
+test("un peso nuevo se copia a las series siguientes precargadas con el valor anterior", () => {
+  const S = [60, 60, 60, 60].map(kg => ({ kg, reps: 12, secs: null, hecha: false }));
+  S[3].kg = 55; S[2].hecha = true;
+  S[0].kg = 62.5; G.copiarASiguientes(S, 0, "kg", 60);
+  assert.deepStrictEqual(S.map(s => s.kg), [62.5, 62.5, 60, 55]);
+  const V = [{ kg: 50, reps: null, secs: null, hecha: false }, { kg: null, reps: null, secs: null, hecha: false }];
+  G.copiarASiguientes(V, 0, "kg", null); assert.strictEqual(V[1].kg, 50);
+});
