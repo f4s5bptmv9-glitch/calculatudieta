@@ -414,6 +414,70 @@ setInterval(tickDescanso, 250);
 $("restPlus").addEventListener("click", () => { if (E.sesion) { sumarDescanso(E.sesion, 15, Date.now()); avisoFin = 0; G(); tickDescanso(); } });
 $("restSkip").addEventListener("click", () => { if (E.sesion) { saltarDescanso(E.sesion); G(); tickDescanso(); } });
 
+// ---------- Tu progreso ----------
+let calMes = null, abierto = null;
+const MES = ["enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", "agosto", "septiembre", "octubre", "noviembre", "diciembre"];
+const fechaCorta = iso => { const d = fechaDe(iso); return `${DAYN[d.getDay()].slice(0, 3).toLowerCase()} ${d.getDate()} ${MES[d.getMonth()].slice(0, 3)}`; };
+const fmtValor = (t, v) => v == null ? "" : t === "peso" ? String(v).replace(".", ",") + " kg" : t === "reps" ? v + " rep." : v >= 120 ? Math.round(v / 6) / 10 + " min" : v + " s";
+// mejor marca de cada sesión, de más antigua a más reciente
+function puntos(id) {
+  const out = [];
+  for (const h of E.historial) for (const e of h.ejercicios || []) if (e.id === id) { const m = mejorDe(id, e.series || []); if (m.valor != null) out.push({ fecha: h.fecha, v: m.valor, tipo: m.tipo }); }
+  return out.sort((a, b) => a.fecha < b.fecha ? -1 : a.fecha > b.fecha ? 1 : 0);
+}
+function grafico(P) {
+  if (P.length < 2) return '<p class="note">Con dos entrenamientos de este ejercicio verás aquí la gráfica.</p>';
+  const W = 320, H = 150, pad = 26, vs = P.map(p => p.v), lo = Math.min(...vs), hi = Math.max(...vs), rg = hi - lo || 1;
+  const x = i => pad + i * (W - pad - 10) / (P.length - 1), y = v => H - 22 - (v - lo) / rg * (H - 44);
+  const pts = P.map((p, i) => `${x(i).toFixed(1)},${y(p.v).toFixed(1)}`).join(" ");
+  return `<svg class="chart" viewBox="0 0 ${W} ${H}" role="img" aria-label="Evolución: de ${fmtValor(P[0].tipo, P[0].v)} a ${fmtValor(P[P.length - 1].tipo, P[P.length - 1].v)}">
+    <line x1="${pad}" y1="${H - 22}" x2="${W - 10}" y2="${H - 22}" stroke="currentColor" stroke-opacity=".2"/>
+    <polyline points="${pts}" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+    ${P.map((p, i) => `<circle cx="${x(i).toFixed(1)}" cy="${y(p.v).toFixed(1)}" r="4" fill="currentColor"/>`).join("")}
+    <text x="${pad}" y="${H - 6}" font-size="11" fill="var(--soft)">${fechaCorta(P[0].fecha)}</text><text x="${W - 10}" y="${H - 6}" font-size="11" fill="var(--soft)" text-anchor="end">${fechaCorta(P[P.length - 1].fecha)}</text>
+    <text x="${x(P.length - 1).toFixed(1)}" y="${(y(P[P.length - 1].v) - 9).toFixed(1)}" font-size="12" font-weight="800" fill="var(--ink)" text-anchor="end">${fmtValor(P[P.length - 1].tipo, P[P.length - 1].v)}</text></svg>`;
+}
+function calendario() {
+  const hoy = new Date(); if (!calMes) calMes = new Date(hoy.getFullYear(), hoy.getMonth(), 1);
+  const y = calMes.getFullYear(), m = calMes.getMonth(), dias = new Date(y, m + 1, 0).getDate(), hueco = (new Date(y, m, 1).getDay() + 6) % 7;
+  const hechos = new Set(E.historial.map(h => h.fecha)), hoyISO = fechaISO(hoy);
+  let c = ["L", "M", "X", "J", "V", "S", "D"].map(d => `<span class="h">${d}</span>`).join("") + "<span></span>".repeat(hueco);
+  for (let d = 1; d <= dias; d++) { const iso = fechaISO(new Date(y, m, d)); c += `<span class="${hechos.has(iso) ? "on" : ""}${iso === hoyISO ? " hoy" : ""}"${hechos.has(iso) ? ' title="Entrenaste"' : ""}>${d}</span>`; }
+  const n = E.historial.filter(h => h.fecha.startsWith(`${y}-${String(m + 1).padStart(2, "0")}`)).length;
+  return `<div class="row" style="justify-content:space-between;max-width:420px"><button type="button" data-p="mesAnt" aria-label="Mes anterior">‹</button><b>${MES[m][0].toUpperCase() + MES[m].slice(1)} ${y} · ${plural(n, "entreno", "entrenos")}</b><button type="button" data-p="mesSig" aria-label="Mes siguiente"${y === hoy.getFullYear() && m === hoy.getMonth() ? " disabled" : ""}>›</button></div><div class="cal">${c}</div>`;
+}
+VISTAS.progreso = {
+  pintar() {
+    const box = $("progreso"), hoy = new Date();
+    if (!box.dataset.listo) {
+      box.dataset.listo = 1;
+      box.addEventListener("click", e => {
+        const b = e.target.closest("[data-p]"); if (!b) return;
+        if (b.dataset.p === "mesAnt" || b.dataset.p === "mesSig") { calMes = new Date(calMes.getFullYear(), calMes.getMonth() + (b.dataset.p === "mesAnt" ? -1 : 1), 1); $("pCal").innerHTML = calendario(); }
+        if (b.dataset.p === "borrar") { const h = E.historial[+b.dataset.i]; if (h && confirm(`¿Borro el entrenamiento del ${fechaCorta(h.fecha)} (${h.nombre})? No se puede deshacer.`)) { E.historial.splice(+b.dataset.i, 1); G(); this.pintar(); } }
+      });
+      box.addEventListener("toggle", e => { const d = e.target; if (d.tagName === "DETAILS" && d.open) { abierto = d.dataset.id; const g = d.querySelector("[data-graf]"); if (g && !g.innerHTML) g.innerHTML = grafico(puntos(d.dataset.id)); } }, true);
+    }
+    if (!E.historial.length) { box.innerHTML = `<h2>Tu progreso</h2><p class="empty">Aún no hay entrenamientos apuntados. Cuando termines el primero, aquí verás tus récords, tu racha y cómo subes.</p><div class="row" style="margin-top:12px"><button type="button" class="go" data-go="hoy">Ver lo que toca hoy</button></div>`; return; }
+    const mes = entrenosMes(E.historial, hoy), racha = rachaSemanas(E, hoy);
+    const ids = []; for (const h of E.historial) for (const e of h.ejercicios || []) if (byId[e.id] && !ids.includes(e.id)) ids.push(e.id);
+    const filaEj = id => {
+      const ex = byId[id], t = tipo(ex), P = puntos(id), last = P[P.length - 1], best = P.reduce((a, p) => p.v > a.v ? p : a, P[0] || { v: null }), rec = t === "peso" ? record(E.historial, id) : null, sg = sugerencia(E, id);
+      const ult = ultimaVez(E.historial, id) || [], tt = t === "peso" ? "peso" : t === "libre" ? "reps" : "secs";
+      const ultTxt = ult.map(s => t === "peso" ? `${String(s.kg ?? "–").replace(".", ",")}×${s.reps ?? "–"}` : t === "libre" ? `${s.reps ?? "–"}` : fmtValor("secs", s.secs)).join(", ");
+      const e1 = rec ? e1rm(rec.kg, rec.reps) : null;
+      return `<details data-id="${id}"${abierto === id ? " open" : ""}><summary><span class="thumb" data-thumb="${id}"></span><span><b>${esc(ex.n)}</b><small>Récord: ${rec ? `${String(rec.kg).replace(".", ",")} kg × ${rec.reps}` : best && best.v != null ? fmtValor(tt, best.v) : "–"}${last ? ` · última vez ${fechaCorta(last.fecha)}` : ""}</small>${sg ? `<span class="sug">${esc(sg.texto)}</span>` : ""}</span></summary>
+        <div class="pb"><div data-graf>${abierto === id ? grafico(P) : ""}</div><p class="note" style="margin-top:6px">Última vez: ${esc(ultTxt) || "–"}${e1 ? ` · 1RM estimado ${Math.round(e1)} kg` : ""}</p></div></details>`;
+    };
+    box.innerHTML = `<h2>Tu progreso</h2>
+      <div class="sum"><div><b>${mes}</b><small>${mes === 1 ? "entrenamiento" : "entrenamientos"} este mes</small></div><div><b>${racha}</b><small>${racha === 1 ? "semana seguida" : "semanas seguidas"} cumpliendo tus ${plural(Math.max(1, E.dias.length), "día", "días")}</small></div><div><b>${E.historial.length}</b><small>en total</small></div></div>
+      <div class="sect"><h3>Calendario</h3><div id="pCal">${calendario()}</div></div>
+      <div class="sect"><h3>Por ejercicio</h3><p class="note" style="margin-bottom:8px">Toca uno para ver cómo has ido subiendo.</p><div class="prx">${ids.map(filaEj).join("") || '<p class="note">Sin datos todavía.</p>'}</div></div>
+      <div class="sect"><h3>Entrenamientos</h3><ul class="hist">${E.historial.slice(0, 60).map((h, i) => { const ns = (h.ejercicios || []).reduce((a, e) => a + (e.series || []).length, 0); return `<li><b>${fechaCorta(h.fecha)} · ${esc(h.nombre || "Entrenamiento")}</b><span>${plural(ns, "serie", "series")}</span><button type="button" data-p="borrar" data-i="${i}" aria-label="Borrar el entrenamiento del ${fechaCorta(h.fecha)}">Borrar</button></li>`; }).join("")}</ul></div>`;
+    ponerMiniaturas(box);
+  }
+};
+
 // ---------- arranque (siempre al final) ----------
 for (const r of Object.keys(RUTAS)) if (!VISTAS[r]) VISTAS[r] = { pintar() { $(r).innerHTML = '<p class="empty">En construcción.</p>'; } };
 pintar();
