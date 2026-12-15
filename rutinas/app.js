@@ -17,7 +17,7 @@ function G() { guardar(localStorage, E); }
 if (!localStorage.getItem(KEY2) && (E.dias.length || E.historial.length || E.perfil)) G();
 
 // ---------- rutas: #hoy, #rutina, #movilidad, #progreso, #ejercicios, #entreno; sin hash, el inicio ----------
-const RUTAS = { hoy: "Hoy te toca", rutina: "Tu rutina", movilidad: "Movilidad", progreso: "Tu progreso", ejercicios: "Ejercicios", entreno: "Entrenamiento" };
+const RUTAS = { hoy: "Hoy te toca", rutina: "Tu plan", movilidad: "Movilidad", progreso: "Tu progreso", ejercicios: "Ejercicios", entreno: "Entrenamiento" };
 const VISTAS = {};
 const ruta = () => { const h = location.hash.slice(1); return RUTAS[h] ? h : ""; };
 function ir(r) {
@@ -46,7 +46,7 @@ document.addEventListener("click", e => { const b = e.target.closest("[data-go]"
 
 // ---------- inicio ----------
 function datoHoy() {
-  if (!E.dias.length) return "Primero crea tu rutina";
+  if (!E.dias.length) return "Primero crea tu plan";
   const i = diaDeHoy(E, new Date());
   if (i >= 0) return `Hoy: ${E.dias[i].nombre} · ${plural(E.dias[i].items.length, "ejercicio", "ejercicios")}`;
   const p = proximo(E, new Date());
@@ -55,9 +55,10 @@ function datoHoy() {
 function pintarInicio() {
   const sin = !E.dias.length, n = entrenosMes(E.historial, new Date());
   const card = (go, titulo, dato, top) => `<button class="hubc${top ? " top" : ""}" type="button" data-go="${go}"><span class="hi" aria-hidden="true">${ICO[go]}</span><span><b>${titulo}</b><small>${esc(dato)}</small></span><span class="arr" aria-hidden="true">›</span></button>`;
-  const rut = card("rutina", sin ? "Crea tu rutina" : "Tu rutina", sin ? "Elige objetivo, días y dónde entrenas" : `${plural(E.dias.length, "día", "días")} · ${E.perfil ? OBJETIVO[E.perfil.objetivo] : "A tu medida"}`, sin);
+  const rut = card("rutina", sin ? "Crea tu plan" : "Tu plan", sin ? "Elige objetivo, días y dónde entrenas" : `${plural(E.dias.length, "día", "días")} · ${E.perfil ? OBJETIVO[E.perfil.objetivo] : "A tu medida"}`, sin);
   const hoy = card("hoy", "Hoy te toca", datoHoy(), false);
   $("hub").innerHTML = (sin ? rut + hoy : hoy + rut) +
+    card("movilidad", "Movilidad", `${SESIONES_MOV.length} sesiones guiadas · de ${Math.min(...SESIONES_MOV.map(duracionMin))} a ${Math.max(...SESIONES_MOV.map(duracionMin))} min`, false) +
     card("progreso", "Tu progreso", n ? `${plural(n, "entrenamiento", "entrenamientos")} este mes` : "Aquí verás tus entrenamientos y récords", false) +
     card("ejercicios", "Ejercicios", `${EX.length} ejercicios con animación`, false);
   $("resume").hidden = !E.sesion;
@@ -91,7 +92,7 @@ function itemNuevo(id) {
 const rxTexto = it => { const r = rangoReps(it); return r.mins ? `${it.reps}` : `${it.series} × ${it.reps}${r.secs ? "" : " rep."}` + (it.descanso ? ` · ${it.descanso} s descanso` : ""); };
 
 // ---------- Ejercicios ----------
-const FILTRO = { q: "", g: "", eq: "" };
+const FILTRO = { q: "", g: "", eq: "", k: "" };
 VISTAS.ejercicios = {
   pintar() {
     const box = $("ejercicios");
@@ -99,13 +100,15 @@ VISTAS.ejercicios = {
       const eqs = [...new Set(EX.map(e => e.eq))];
       box.innerHTML = `<h2>Ejercicios</h2><p class="muted" style="margin-top:6px">Toca uno para ver cómo se hace y qué músculos trabaja.</p>
         <div class="flt"><input type="search" id="exQ" placeholder="Buscar: press, sentadilla, polea…" aria-label="Buscar ejercicio" autocomplete="off">
+        <div class="chips" role="group" aria-label="Tipo"><button type="button" data-fk="" aria-pressed="true">Todos</button>${[...new Set(EX.map(tipoEj))].map(k => `<button type="button" data-fk="${k}" aria-pressed="false">${TIPOS[k]}</button>`).join("")}</div>
         <div class="chips" role="group" aria-label="Grupo muscular">${Object.entries(GROUPS).map(([k, v]) => `<button type="button" data-fg="${k}" aria-pressed="false">${v}</button>`).join("")}</div>
         <div class="chips" role="group" aria-label="Material">${eqs.map(k => `<button type="button" data-fe="${k}" aria-pressed="false">${EQ[k]}</button>`).join("")}</div></div>
         <p class="note" id="exN" aria-live="polite" style="margin-top:10px"></p><div class="lib" id="lib"></div>`;
       box.dataset.listo = 1;
       $("exQ").addEventListener("input", e => { FILTRO.q = e.target.value; this.lista(); });
       box.addEventListener("click", e => {
-        const g = e.target.closest("[data-fg]"), q = e.target.closest("[data-fe]"), c = e.target.closest("[data-ex]");
+        const g = e.target.closest("[data-fg]"), q = e.target.closest("[data-fe]"), c = e.target.closest("[data-ex]"), k = e.target.closest("[data-fk]");
+        if (k) { FILTRO.k = k.dataset.fk; this.lista(); }
         if (g) { FILTRO.g = FILTRO.g === g.dataset.fg ? "" : g.dataset.fg; this.lista(); }
         if (q) { FILTRO.eq = FILTRO.eq === q.dataset.fe ? "" : q.dataset.fe; this.lista(); }
         if (c) abrirFicha(c.dataset.ex);
@@ -117,9 +120,10 @@ VISTAS.ejercicios = {
     const q = norm(FILTRO.q);
     for (const b of document.querySelectorAll("[data-fg]")) b.setAttribute("aria-pressed", b.dataset.fg === FILTRO.g);
     for (const b of document.querySelectorAll("[data-fe]")) b.setAttribute("aria-pressed", b.dataset.fe === FILTRO.eq);
-    const L = EX.filter(e => (!FILTRO.g || e.g === FILTRO.g) && (!FILTRO.eq || e.eq === FILTRO.eq) && (!q || ((t) => q.split(/\s+/).every(w => t.includes(w)))(norm(e.n + " " + GROUPS[e.g] + " " + EQ[e.eq] + " " + e.m.join(" ")))));
+    for (const b of document.querySelectorAll("[data-fk]")) b.setAttribute("aria-pressed", b.dataset.fk === FILTRO.k);
+    const L = EX.filter(e => (!FILTRO.k || tipoEj(e) === FILTRO.k) && (!FILTRO.g || e.g === FILTRO.g) && (!FILTRO.eq || e.eq === FILTRO.eq) && (!q || ((t) => q.split(/\s+/).every(w => t.includes(w)))(norm(e.n + " " + GROUPS[e.g] + " " + EQ[e.eq] + " " + e.m.join(" ")))));
     $("exN").textContent = L.length === EX.length ? "" : plural(L.length, "ejercicio", "ejercicios");
-    $("lib").innerHTML = L.length ? L.map(e => `<button type="button" class="exc" data-ex="${e.id}"><span data-thumb="${e.id}"></span><b>${esc(e.n)}</b><small>${GROUPS[e.g]} · ${EQ[e.eq]}</small></button>`).join("") : '<p class="empty">No hay ejercicios con ese filtro.</p>';
+    $("lib").innerHTML = L.length ? L.map(e => `<button type="button" class="exc" data-ex="${e.id}"><span data-thumb="${e.id}"></span><b>${esc(e.n)}</b><small>${tipoEj(e) === "movilidad" ? "Movilidad · " + GROUPS[e.g] : GROUPS[e.g] + " · " + EQ[e.eq]}</small></button>`).join("") : '<p class="empty">No hay ejercicios con ese filtro.</p>';
     ponerMiniaturas($("lib"));
   }
 };
@@ -138,16 +142,16 @@ function escenario(ex) {
 function abrirFicha(id) {
   const ex = byId[id]; if (!ex) return;
   if (fichaStage) fichaStage.stop();
-  const lv = muscleLevels(ex), alt = byId[ex.alt];
+  const lv = muscleLevels(ex), alt = byId[ex.alt], mov = tipoEj(ex) === "movilidad";
   $("fTit").textContent = ex.n;
   $("fBody").innerHTML = `<div><div id="fStage"></div><div class="ctl"><button type="button" id="fSlow" aria-pressed="false">Más lento</button></div>
       <div class="maps"><figure id="mmF"><figcaption>Delante</figcaption></figure><figure id="mmB"><figcaption>Detrás</figcaption></figure></div></div>
-    <div class="info"><p class="muted">${GROUPS[ex.g]} · ${EQ[ex.eq]} · Nivel ${ex.lv}</p>
+    <div class="info"><p class="muted">${mov ? `Movilidad · ${EQ[ex.eq]} · Mantén ${ex.seg} s${ex.lado ? " por lado" : ""}` : `${GROUPS[ex.g]} · ${EQ[ex.eq]} · Nivel ${ex.lv}`}</p>
       <h3>Músculos</h3><div class="mus">${ex.m.map((m, i) => `<span${i ? "" : ' class="p"'}>${esc(m)}</span>`).join("")}</div>
       <h3>Cómo se hace</h3><ol>${ex.s.map(t => `<li>${esc(t)}</li>`).join("")}</ol>
       <h3>Errores típicos</h3><ul>${ex.e.map(t => `<li>${esc(t)}</li>`).join("")}</ul>
       ${alt ? `<h3>Alternativa</h3><button type="button" data-alt="${alt.id}">${esc(alt.n)} ›</button>` : ""}
-      <div class="addto">${E.dias.length ? `<label for="fDia" style="font-weight:700;display:block;margin-bottom:6px">Añadir a mi rutina</label><div class="row"><select id="fDia">${E.dias.map((d, i) => `<option value="${i}">${DAYN[d.wd]} · ${esc(d.nombre)}</option>`).join("")}</select><button type="button" class="go" id="fAdd">Añadir</button></div><p class="note" id="fMsg" aria-live="polite" style="margin-top:6px"></p>` : `<button type="button" class="go" id="fCrear">Crear mi rutina para añadirlo</button>`}</div></div>`;
+      <div class="addto">${mov ? "" : E.dias.length ? `<label for="fDia" style="font-weight:700;display:block;margin-bottom:6px">Añadir a mi rutina</label><div class="row"><select id="fDia">${E.dias.map((d, i) => `<option value="${i}">${DAYN[d.wd]} · ${esc(d.nombre)}</option>`).join("")}</select><button type="button" class="go" id="fAdd">Añadir</button></div><p class="note" id="fMsg" aria-live="polite" style="margin-top:6px"></p>` : `<button type="button" class="go" id="fCrear">Crear mi plan para añadirlo</button>`}</div></div>`;
   fichaStage = escenario(ex);
   $("fStage").appendChild(fichaStage.el);
   $("mmF").prepend(muscleMap("front", lv)); $("mmB").prepend(muscleMap("back", lv));
@@ -179,7 +183,7 @@ function grupoSeg(nombre, leyenda, ops, val) {
 }
 function pintarAsistente(box) {
   const p = E.perfil || { objetivo: objetivoDieta() || "ganar", dias: 3, lugar: "gym", tiempo: 45, nivel: 1 };
-  box.innerHTML = `<h2>${E.dias.length ? "Volver a generar tu rutina" : "Crea tu rutina"}</h2>
+  box.innerHTML = `<h2>${E.dias.length ? "Volver a generar tu rutina" : "Crea tu plan"}</h2>
     <p class="muted" style="margin-top:6px">Cinco preguntas y te preparo la semana. Luego puedes cambiar lo que quieras.</p>
     <form class="card" id="wiz" style="margin-top:14px">
       ${grupoSeg("objetivo", "Tu objetivo", Object.entries(OBJETIVO), p.objetivo)}
@@ -197,7 +201,7 @@ function pintarAsistente(box) {
 }
 function pintarEditor(box) {
   const p = E.perfil;
-  box.innerHTML = `<h2>Tu rutina</h2>
+  box.innerHTML = `<h2>Tu plan</h2>
     <p class="muted" style="margin-top:6px">${plural(E.dias.length, "día", "días")}${p ? ` · ${OBJETIVO[p.objetivo]} · ${LUGAR[p.lugar]}` : ""}. Cambia lo que quieras: se guarda solo.</p>
     <div class="row" style="margin-top:12px"><button type="button" data-r="renovar">Renovar ejercicios</button><button type="button" data-r="regenerar">Volver a generar</button><button type="button" data-r="dia">Añadir día</button></div>
     <div class="days">${E.dias.map((d, i) => `<article class="day" data-d="${i}">
@@ -275,7 +279,7 @@ VISTAS.rutina = {
         return;
       }
       if (r === "anadir") {
-        const usados = new Set(d.items.map(x => x.id)), ids = EX.filter(x => !usados.has(x.id)).map(x => x.id);
+        const usados = new Set(d.items.map(x => x.id)), ids = EX.filter(x => !usados.has(x.id) && tipoEj(x) === "fuerza").map(x => x.id);
         elegirEjercicio(`Añadir al ${DAYN[d.wd].toLowerCase()}`, ids, id => { d.items.push(itemNuevo(id)); G(); pintarEditor(box); }, true);
       }
     });
@@ -295,7 +299,7 @@ function empezar(idx) {
 VISTAS.hoy = {
   pintar() {
     const box = $("hoy"), hoy = new Date();
-    if (!E.dias.length) { box.innerHTML = `<h2>Hoy te toca</h2><p class="empty">Aún no tienes rutina. Créala en un minuto y aquí verás lo que toca cada día.</p><div class="row" style="margin-top:12px"><button type="button" class="go big" data-go="rutina">Crear mi rutina</button></div>`; return; }
+    if (!E.dias.length) { box.innerHTML = `<h2>Hoy te toca</h2><p class="empty">Aún no tienes plan. Créalo en un minuto y aquí verás lo que toca cada día.</p><div class="row" style="margin-top:12px"><button type="button" class="go big" data-go="rutina">Crear mi plan</button></div>`; return; }
     const hi = diaDeHoy(E, hoy), idx = hoyElegido !== null && E.dias[hoyElegido] ? hoyElegido : hi, p = proximo(E, hoy);
     let html = `<h2>Hoy te toca</h2>`;
     if (E.sesion) html += `<div class="resume"><span>Tienes un entrenamiento a medias: ${esc(E.sesion.nombre)}</span><button type="button" data-go="entreno">Continuar</button></div>`;
@@ -573,10 +577,10 @@ function grafico(P) {
 function calendario() {
   const hoy = new Date(); if (!calMes) calMes = new Date(hoy.getFullYear(), hoy.getMonth(), 1);
   const y = calMes.getFullYear(), m = calMes.getMonth(), dias = new Date(y, m + 1, 0).getDate(), hueco = (new Date(y, m, 1).getDay() + 6) % 7;
-  const hechos = new Set(E.historial.map(h => h.fecha)), hoyISO = fechaISO(hoy);
+  const hechos = new Set(E.historial.filter(esEntreno).map(h => h.fecha)), movs = new Set(E.historial.filter(h => !esEntreno(h)).map(h => h.fecha)), hoyISO = fechaISO(hoy);
   let c = ["L", "M", "X", "J", "V", "S", "D"].map(d => `<span class="h">${d}</span>`).join("") + "<span></span>".repeat(hueco);
-  for (let d = 1; d <= dias; d++) { const iso = fechaISO(new Date(y, m, d)); c += `<span class="${hechos.has(iso) ? "on" : ""}${iso === hoyISO ? " hoy" : ""}"${hechos.has(iso) ? ' title="Entrenaste"' : ""}>${d}</span>`; }
-  const n = E.historial.filter(h => h.fecha.startsWith(`${y}-${String(m + 1).padStart(2, "0")}`)).length;
+  for (let d = 1; d <= dias; d++) { const iso = fechaISO(new Date(y, m, d)); c += `<span class="${hechos.has(iso) ? "on" : movs.has(iso) ? "mv" : ""}${iso === hoyISO ? " hoy" : ""}"${hechos.has(iso) ? ' title="Entrenaste"' : movs.has(iso) ? ' title="Movilidad"' : ""}>${d}</span>`; }
+  const n = E.historial.filter(h => esEntreno(h) && h.fecha.startsWith(`${y}-${String(m + 1).padStart(2, "0")}`)).length;
   return `<div class="row" style="justify-content:space-between;max-width:420px"><button type="button" data-p="mesAnt" aria-label="Mes anterior">‹</button><b>${MES[m][0].toUpperCase() + MES[m].slice(1)} ${y} · ${plural(n, "entreno", "entrenos")}</b><button type="button" data-p="mesSig" aria-label="Mes siguiente"${y === hoy.getFullYear() && m === hoy.getMonth() ? " disabled" : ""}>›</button></div><div class="cal">${c}</div>`;
 }
 VISTAS.progreso = {
@@ -603,10 +607,10 @@ VISTAS.progreso = {
         <div class="pb"><div data-graf>${abierto === id ? grafico(P) : ""}</div><p class="note" style="margin-top:6px">Última vez: ${esc(ultTxt) || "–"}${e1 ? ` · 1RM estimado ${Math.round(e1)} kg` : ""}</p></div></details>`;
     };
     box.innerHTML = `<h2>Tu progreso</h2>
-      <div class="sum"><div><b>${mes}</b><small>${mes === 1 ? "entrenamiento" : "entrenamientos"} este mes</small></div><div><b>${racha}</b><small>${racha === 1 ? "semana seguida" : "semanas seguidas"} cumpliendo tus ${plural(Math.max(1, E.dias.length), "día", "días")}</small></div><div><b>${E.historial.length}</b><small>en total</small></div></div>
+      <div class="sum"><div><b>${mes}</b><small>${mes === 1 ? "entrenamiento" : "entrenamientos"} este mes</small></div><div><b>${racha}</b><small>${racha === 1 ? "semana seguida" : "semanas seguidas"} cumpliendo tus ${plural(Math.max(1, E.dias.length), "día", "días")}</small></div><div><b>${E.historial.filter(esEntreno).length}</b><small>en total</small></div>${movilidadMes(E.historial, hoy) ? `<div><b>${movilidadMes(E.historial, hoy)}</b><small>${movilidadMes(E.historial, hoy) === 1 ? "sesión" : "sesiones"} de movilidad este mes</small></div>` : ""}</div>
       <div class="sect"><h3>Calendario</h3><div id="pCal">${calendario()}</div></div>
       <div class="sect"><h3>Por ejercicio</h3><p class="note" style="margin-bottom:8px">Toca uno para ver cómo has ido subiendo.</p><div class="prx">${ids.map(filaEj).join("") || '<p class="note">Sin datos todavía.</p>'}</div></div>
-      <div class="sect"><h3>Entrenamientos</h3><ul class="hist">${E.historial.slice(0, 60).map((h, i) => { const ns = (h.ejercicios || []).reduce((a, e) => a + (e.series || []).length, 0); return `<li><b>${fechaCorta(h.fecha)} · ${esc(h.nombre || "Entrenamiento")}</b><span>${plural(ns, "serie", "series")}</span><button type="button" data-p="borrar" data-i="${i}" aria-label="Borrar el entrenamiento del ${fechaCorta(h.fecha)}">Borrar</button></li>`; }).join("")}</ul></div>`;
+      <div class="sect"><h3>Entrenamientos</h3><ul class="hist">${E.historial.slice(0, 60).map((h, i) => { const ns = (h.ejercicios || []).reduce((a, e) => a + (e.series || []).length, 0); return `<li><b>${fechaCorta(h.fecha)} · ${esc(h.nombre || "Entrenamiento")}</b><span>${h.tipo === "movilidad" ? `Movilidad · ${Math.max(1, Math.round(((h.fin || 0) - (h.inicio || 0)) / 60000))} min` : plural(ns, "serie", "series")}</span><button type="button" data-p="borrar" data-i="${i}" aria-label="Borrar el entrenamiento del ${fechaCorta(h.fecha)}">Borrar</button></li>`; }).join("")}</ul></div>`;
     ponerMiniaturas(box);
   }
 };
