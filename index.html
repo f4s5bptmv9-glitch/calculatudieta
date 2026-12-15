@@ -997,6 +997,71 @@ function plateTips() {
   return tips;
 }
 function joinY(a) { return a.length < 2 ? a.join("") : a.slice(0, -1).join(", ") + " y " + a[a.length - 1]; }
+// ---------- day balance: what was short or over, and what to add next time ----------
+const BAL = {
+  prot: { name: "proteína", min: 15, pct: 0.12, c: "var(--prot)", rich: 10,
+    light: ["skyr", "whey", "clara", "pavo_fiambre"], main: ["pollo", "atun", "merluza", "huevo"] },
+  carb: { name: "carbohidratos", min: 25, pct: 0.15, c: "var(--carb)", rich: 15,
+    light: ["avena", "pan_int", "platano", "crema_arroz"], main: ["arroz", "pasta", "patata", "pan_int"] },
+  fat: { name: "grasa", min: 10, pct: 0.2, c: "var(--fat)", rich: 30,
+    light: ["almendras", "nueces", "crema_cac", "aguacate"], main: ["aceite", "aguacate", "nueces"] },
+  fib: { name: "fibra", min: 6, pct: 0.25, c: "var(--fib)", rich: 2.5,
+    light: ["manzana", "pera", "kiwi", "avena"], main: ["verduras", "brocoli", "lentejas"] }
+};
+const BMAX = { prot: { skyr: 300, whey: 40, clara: 200, pavo_fiambre: 120, pollo: 250, atun: 168, merluza: 250, huevo: 180 }, carb: { avena: 100, pan_int: 120, platano: 240, crema_arroz: 100, arroz: 300, pasta: 300, patata: 400 }, fat: { almendras: 40, nueces: 40, crema_cac: 30, aguacate: 120, aceite: 20 }, fib: { manzana: 360, pera: 340, kiwi: 225, avena: 80, verduras: 300, brocoli: 300, lentejas: 300 } };
+const SIDE = { prot: ["huevo", "skyr", "queso_fresco"], carb: ["pan_int", "platano", "manzana"], fat: ["aguacate", "almendras"], fib: ["manzana", "kiwi", "lechuga"] };
+Object.assign(BMAX.prot, { queso_fresco: 150 }); Object.assign(BMAX.carb, { manzana: 360 }); Object.assign(BMAX.fib, { lechuga: 150 });
+function niceG(id, g) {
+  const f = byId[id];
+  if (f.unit && f.u >= 50 && ["platano", "manzana", "pera", "kiwi", "huevo", "naranja"].includes(id)) return Math.max(f.u, Math.round(g / f.u) * f.u);
+  const step = g >= 150 ? 25 : g >= 40 ? 10 : 5;
+  return Math.max(step, Math.round(g / step) * step);
+}
+function addIdeas(k, need, kind, skip) {
+  const B = BAL[k], ids = (kind === "light" ? B.light : B.main).filter(id => byId[id] && !skip.has(id));
+  return ids.slice(0, 3).map(id => {
+    const g = niceG(id, Math.min(need / byId[id][k] * 100, BMAX[k][id] || 300));
+    return amount(id, g);
+  });
+}
+function balanceTips(day, tg, meals, past) {
+  const tips = [], shares = Object.fromEntries(MAIN.map(m => [m[0], m[1] / 100]));
+  for (const k of ["prot", "carb", "fat", "fib"]) {
+    const B = BAL[k], short = tg[k] - day[k], over = day[k] - tg[k];
+    if (short > Math.max(B.min, B.pct * tg[k])) {
+      const when = past ? "Hoy" : "La próxima vez", mealName = t => t === "Comida" ? "la comida" : t === "Cena" ? "la cena" : t === "Desayuno" ? "el desayuno" : "la " + t.toLowerCase();
+      // meals that fell furthest below their part of this nutrient; a big gap is spread over two or three of them
+      const gaps = (meals || []).filter(m => shares[m.type]).map(m => ({ m, gap: Math.max(tg[k] * shares[m.type] - totals(m.items)[k], 0) })).filter(x => x.gap > 0).sort((x, y) => y.gap - x.gap);
+      const nUse = short > tg[k] * 0.35 ? 3 : short > tg[k] * 0.2 ? 2 : 1;
+      const useG = gaps.slice(0, nUse), gsum = useG.reduce((acc, x) => acc + x.gap, 0);
+      const lines = [];
+      if (!useG.length) {
+        const ideas = addIdeas(k, short / (nUse > 1 ? 2 : 1), "light", new Set());
+        lines.push(`${when}, ${nUse > 1 ? "repártelo entre el desayuno y la comida: por ejemplo, añade en cada una" : "en el desayuno o la comida añade"} ${ideas.slice(0, -1).join(", ")} o ${ideas[ideas.length - 1]}`);
+      }
+      for (const { m, gap } of useG) {
+        const part = short * gap / gsum, kind = m.type === "Comida" || m.type === "Cena" ? "main" : "light";
+        const own = m.items.filter(i => i.id && byId[i.id] && byId[i.id][k] >= B.rich).sort((x, y) => byId[y.id][k] * y.g - byId[x.id][k] * x.g)[0];
+        if (own) {
+          const f = byId[own.id], ng = niceG(own.id, own.g + Math.min(part / f[k] * 100, own.g * 1.5, Math.max((BMAX[k][own.id] || 300) - own.g, 0)));
+          if (ng > own.g) { lines.push(`en ${mealName(m.type)}, sube la cantidad de ${f.name.toLowerCase()} de ${r0(own.g)} g a unos ${ng} g`); continue; }
+        }
+        const ideas = (own ? SIDE[k].filter(id => !m.items.some(i => i.id === id)).map(id => amount(id, niceG(id, Math.min(part / byId[id][k] * 100, BMAX[k][id] || 200)))) : addIdeas(k, part, kind, new Set(m.items.map(i => i.id)))).slice(0, 2);
+        if (ideas.length) lines.push(`en ${mealName(m.type)}, añade ${ideas.join(" o ")}`);
+      }
+      const cap = x => x.charAt(0).toUpperCase() + x.slice(1);
+      let p = useG.length ? `${when}, ${lines[0]}.` + lines.slice(1).map(x => " " + cap(x) + ".").join("") : lines[0] + ".";
+      const fr = short / tg[k];
+      if (fr > 0.35) p += ` Es mucho (${fr > 0.55 ? "más de la mitad" : fr > 0.45 ? "casi la mitad" : "más de un tercio"} de lo que necesitas): revisa que las raciones no se queden cortas.`;
+      tips.push({ c: B.c, t: `${past ? "Ayer te faltaron" : "Hoy te han faltado"} ${r0(short)} g de ${B.name}`, p });
+    } else if ((k === "carb" || k === "fat") && over > Math.max(k === "fat" ? 12 : 30, tg[k] * 0.2)) {
+      const p = k === "fat" ? "Mide el aceite con cuchara (una cucharada son unos 10 g y 90 kcal) y vigila frutos secos, quesos curados y salsas." : "Baja un poco el pan, la pasta o el arroz en la comida más grande, o cambia algo de ese hidrato por verdura.";
+      tips.push({ c: B.c, t: `${past ? "Ayer te pasaste" : "Hoy te has pasado"} ${r0(over)} g de ${B.name}`, p: `${past ? "Hoy" : "La próxima vez"}: ${p.charAt(0).toLowerCase() + p.slice(1)}` });
+    }
+  }
+  if (!tips.length && !past) tips.push({ c: "var(--fib)", t: "Día equilibrado", p: "Has cuadrado proteína, carbohidratos, grasa y fibra con tu objetivo. Así, perfecto." });
+  return tips;
+}
 function planHTML() {
   const tg = targets(S.profile);
   if (!tg || tg.partial) return { html: "", tips: plateTips() };
@@ -1006,6 +1071,7 @@ function planHTML() {
   let missing = MAIN.filter(m => !done.has(m[0]));
   const eaten = new Set(dayItems().map(i => i.id).filter(Boolean)), used = new Set();
   const tips = [];
+  const allDone = MAIN.every(m => done.has(m[0]));
   let head, sub;
   const left = [`${r0(Math.max(rem.kcal, 0))} kcal`, `${r0(Math.max(rem.prot, 0))} g de proteína`, `${r0(Math.max(rem.carb, 0))} g de carbohidratos`, `${r0(Math.max(rem.fat, 0))} g de grasa`, `${r0(Math.max(rem.fib, 0))} g de fibra`];
   if (missing.length) {
@@ -1046,7 +1112,13 @@ function planHTML() {
   if (wi >= 0 && rut.names) tips.unshift({ c: "var(--btn)", t: `Hoy entrenas: ${rut.names[wi]}`, p: "Come carbohidratos 2-3 horas antes (arroz, pan, fruta) y, al acabar, 20-30 g de proteína con algo de carbohidrato, por ejemplo un yogur proteico con plátano." });
   else if (rut && rut.weekdays) tips.push({ c: "var(--fib)", t: "Hoy descansas del gimnasio", p: "Mantén la proteína alta para recuperar y aprovecha para caminar un rato." });
   if (S.profile.goal === "rendimiento" && wi < 0) tips.push({ c: "var(--carb)", t: "Antes y después de entrenar", p: "Come carbohidratos 2-3 horas antes (arroz, pan, fruta) y, al acabar, unos 20-30 g de proteína con algo de carbohidrato." });
-  if (rem.prot < -0.25 * tg.prot) tips.push({ c: "var(--prot)", t: "Vas sobrado de proteína", p: "No hace falta más hoy: en lo que te queda, prioriza verdura y carbohidrato." });
+  if (rem.prot < -0.25 * tg.prot) tips.push(allDone ? { c: "var(--prot)", t: `Hoy te has pasado ${r0(-rem.prot)} g de proteína`, p: "No es malo, pero no hace falta tanta: la próxima vez puedes bajar un poco la carne o el pescado y subir el carbohidrato." } : { c: "var(--prot)", t: "Vas sobrado de proteína", p: "No hace falta más hoy: en lo que te queda, prioriza verdura y carbohidrato." });
+  if (allDone) tips.unshift(...balanceTips(day, tg, S.meals, false));
+  else if (!S.meals.length) {
+    const y = (S.history || [])[0], yd = new Date(); yd.setDate(yd.getDate() - 1);
+    const ys = yd.getFullYear() + "-" + String(yd.getMonth() + 1).padStart(2, "0") + "-" + String(yd.getDate()).padStart(2, "0");
+    if (y && y.date === ys && y.n >= 3) tips.unshift(...balanceTips(y, tg, null, true));
+  }
   const html = `<div class="plan"><h3 class="big">${esc(head)}</h3><p class="lead">${esc(sub)}</p>${split}${extraNote}${cards ? `<div class="pms">${cards}</div><p class="note">Pesos de arroz, pasta, patata y legumbres ya cocinados. Son ejemplos: puedes cambiar un alimento por la alternativa que aparece al lado.</p>` : ""}</div>`;
   return { html, tips };
 }
