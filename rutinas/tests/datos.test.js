@@ -54,3 +54,41 @@ test("v2 tiene prioridad", () => {
   st.setItem(G.KEY1, JSON.stringify(golden.A.R));
   assert.strictEqual(G.cargarEstado(st, HOY).dias[0].nombre, "Mío");
 });
+
+// ---------- Tarea 4: generador, alternativas y renovar ----------
+const GYM = { objetivo: "ganar", dias: 4, lugar: "gym", tiempo: 60, nivel: 2 };
+test("generar 4 días gimnasio", () => {
+  const D = G.generar(GYM);
+  assert.strictEqual(D.length, 4);
+  assert.deepStrictEqual(plano(D.map(d => d.wd)), [1, 2, 4, 5]);
+  for (const d of D) {
+    assert.strictEqual(d.items.length, 6, d.nombre);
+    assert.strictEqual(new Set(d.items.map(i => i.id)).size, 6);
+    for (const it of d.items) { assert.ok(G.byId[it.id], it.id); assert.ok(it.series >= 1 && typeof it.reps === "string" && it.descanso >= 0); }
+  }
+});
+test("generar en casa no usa material de gimnasio", () => {
+  for (const d of G.generar({ objetivo: "forma", dias: 3, lugar: "casa", tiempo: 45, nivel: 3 })) for (const it of d.items) assert.ok(["none", "chair"].includes(G.byId[it.id].eq), it.id);
+});
+test("renovar cambia ejercicios pero no la prescripción", () => {
+  const D = G.generar(GYM), R = G.renovar(D, GYM, 7);
+  let cambios = 0;
+  R.forEach((d, i) => d.items.forEach((it, j) => {
+    const o = D[i].items[j];
+    if (it.id !== o.id) cambios++;
+    assert.deepStrictEqual([it.slot, it.series, it.reps, it.descanso], [o.slot, o.series, o.reps, o.descanso]);
+  }));
+  assert.ok(cambios > 0);
+  for (const d of R) assert.strictEqual(new Set(d.items.map(i => i.id)).size, d.items.length);
+});
+test("alternativas respetan el material", () => {
+  const al = G.alternativas("sentadilla", { objetivo: "ganar", dias: 3, lugar: "casa_m", tiempo: 45, nivel: 2 }, new Set());
+  assert.ok(al.length > 0);
+  for (const id of al) { assert.ok(["none", "chair", "db"].includes(G.byId[id].eq), id); assert.notStrictEqual(id, "sentadilla"); }
+});
+test("rango de repeticiones", () => {
+  assert.deepStrictEqual(plano(G.rangoReps({ reps: "8-12" })), { min: 8, max: 12 });
+  assert.deepStrictEqual(plano(G.rangoReps({ reps: "12" })), { min: 12, max: 12 });
+  assert.deepStrictEqual(plano(G.rangoReps({ reps: "30 s" })), { secs: 30 });
+  assert.deepStrictEqual(plano(G.rangoReps({ reps: "20 min" })), { mins: 20 });
+});

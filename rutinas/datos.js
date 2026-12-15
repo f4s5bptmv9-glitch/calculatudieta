@@ -127,3 +127,37 @@ function guardar(storage, E) {
   v1.weekdays = E.dias.map(d => d.wd); v1.names = E.dias.map(d => d.nombre);
   try { storage.setItem(KEY1, JSON.stringify(v1)); } catch (e) {}
 }
+
+// ---------- generador nuevo: sin rotación; la rutina se guarda tal cual ----------
+const opcionesV1 = p => ({ place: p.lugar, goal: p.objetivo, days: String(p.dias), time: String(p.tiempo), level: String(p.nivel), rot: "0" });
+function generar(perfil) {
+  return makePlan(opcionesV1(perfil)).map((d, di) => ({ id: nuevoId(), nombre: d.name, wd: WEEK[perfil.dias][di], items: d.items.map(itemDeV1) }));
+}
+// ejercicios que hacen el mismo trabajo, con el material que hay y del nivel de la persona
+function alternativas(id, perfil, excluir = new Set()) {
+  const ex = byId[id]; if (!ex) return [];
+  const av = perfil ? AVAIL[perfil.lugar] : null, lv = perfil ? perfil.nivel : 3, pref = perfil ? PREF[perfil.lugar] : PREF.gym;
+  return EX.filter(e => e.id !== id && !excluir.has(e.id) && e.p.some(p => ex.p.includes(p)) && (!av || av.includes(e.eq)) && e.lv <= lv)
+    .sort((a, b) => (pref[b.eq] || 0) - (pref[a.eq] || 0) || b.lv - a.lv).map(e => e.id);
+}
+function renovar(dias, perfil, semilla = Date.now()) {
+  return dias.map((d, di) => {
+    const usados = new Set(d.items.map(it => it.id));
+    const items = d.items.map((it, j) => {
+      const mismo = alternativas(it.id, perfil, usados).filter(id => !it.slot || byId[id].p.includes(it.slot));
+      if (!mismo.length) return it;
+      const nuevo = mismo[Math.abs((semilla | 0) + di * 7 + j * 13) % mismo.length];
+      usados.add(nuevo);
+      return Object.assign({}, it, { id: nuevo });
+    });
+    return Object.assign({}, d, { items });
+  });
+}
+function rangoReps(item) {
+  const r = String(item.reps).trim();
+  let m = r.match(/^(\d+)\s*min$/); if (m) return { mins: +m[1] };
+  m = r.match(/^(\d+)\s*s$/); if (m) return { secs: +m[1] };
+  m = r.match(/^(\d+)\s*-\s*(\d+)$/); if (m) return { min: +m[1], max: +m[2] };
+  m = r.match(/^(\d+)$/); if (m) return { min: +m[1], max: +m[1] };
+  return { min: 10, max: 12 };
+}
