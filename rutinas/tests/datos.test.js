@@ -218,3 +218,16 @@ test("un peso nuevo se copia a las series siguientes precargadas con el valor an
   const V = [{ kg: 50, reps: null, secs: null, hecha: false }, { kg: null, reps: null, secs: null, hecha: false }];
   G.copiarASiguientes(V, 0, "kg", null); assert.strictEqual(V[1].kg, 50);
 });
+
+// ---------- Movilidad, tarea 1: tipo de ejercicio ----------
+test("la movilidad no entra en rutinas de fuerza", () => {
+  const H = cargar("ejercicios.js", "datos.js");
+  const x = { id: "mov_x", n: "X", g: "core", k: "movilidad", p: [], eq: "none", lv: 1, u: "time", m: ["Core"], s: [], e: [], a: H.byId.plancha.a };
+  H.EX.push(x); H.byId.mov_x = x;
+  for (const lugar of ["casa", "casa_m", "gym"]) for (const dias of [2, 3, 4, 5, 6]) {
+    const D = H.generar({ objetivo: "ganar", dias, lugar, tiempo: 90, nivel: 3 });
+    for (const d of D) for (const it of d.items) assert.notStrictEqual(it.id, "mov_x", lugar + dias);
+  }
+  assert.ok(!H.alternativas("plancha", null).includes("mov_x"));
+  assert.strictEqual(H.tipoEj(x), "movilidad"); assert.strictEqual(H.tipoEj(H.byId.plancha), "fuerza");
+});

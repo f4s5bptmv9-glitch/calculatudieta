@@ -382,6 +382,9 @@ const EX = [
    a: { anchor: "pelvis", keys: [{ t: 90, th: -90, sh: -90, fo: -175, ua: [92, 35], fa: [92, 35] }, { t: 86, th: -90, sh: -90, fo: -175, ua: [114, 35], fa: [114, 35] }] } }
 ];
 const byId = Object.fromEntries(EX.map(e => [e.id, e]));
+// tipo de ejercicio: los de fuerza no llevan k; movilidad (y más adelante otros) sí
+const tipoEj = ex => (ex && ex.k) || "fuerza";
+const TIPOS = { fuerza: "Fuerza", movilidad: "Movilidad" };
 const GROUPS = { pierna: "Pierna", gluteo: "Glúteo", pecho: "Pecho", espalda: "Espalda", hombro: "Hombro", brazos: "Brazos", core: "Core", cardio: "Cardio" };
 const EQ = { none: "Sin material", chair: "Silla", db: "Mancuernas", bar: "Barra", bench: "Banco", pull: "Barra de dominadas", cable: "Polea", machine: "Máquina", dip: "Paralelas", cardio: "Máquina de cardio", trx: "Cintas de suspensión", kb: "Pesa rusa", band: "Banda elástica", plate: "Disco" };
 

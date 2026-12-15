@@ -141,7 +141,7 @@ function generar(perfil) {
 function alternativas(id, perfil, excluir = new Set()) {
   const ex = byId[id]; if (!ex) return [];
   const av = perfil ? AVAIL[perfil.lugar] : null, lv = perfil ? perfil.nivel : 3, pref = perfil ? PREF[perfil.lugar] : PREF.gym;
-  return EX.filter(e => e.id !== id && !excluir.has(e.id) && e.p.some(p => ex.p.includes(p)) && (!av || av.includes(e.eq)) && e.lv <= lv)
+  return EX.filter(e => e.id !== id && !excluir.has(e.id) && tipoEj(e) === tipoEj(ex) && e.p.some(p => ex.p.includes(p)) && (!av || av.includes(e.eq)) && e.lv <= lv)
     .sort((a, b) => (pref[b.eq] || 0) - (pref[a.eq] || 0) || b.lv - a.lv).map(e => e.id);
 }
 function renovar(dias, perfil, semilla = Date.now()) {

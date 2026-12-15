@@ -4,7 +4,7 @@ const golden = require("./golden-motor.json");
 const G = cargar("ejercicios.js", "motor.js");
 const ck = p => { let s = 0; for (const k of Object.keys(p).sort()) { if (/^fd/.test(k)) continue; for (let i = 0; i < 3; i++) s += p[k][i] * (i + 1); } return Math.round(s * 1e6) / 1e6; };
 
-test("95 ejercicios", () => { assert.strictEqual(G.EX.length, 95); });
+test("95 de fuerza", () => { assert.strictEqual(G.EX.filter(e => G.tipoEj(e) === "fuerza").length, 95); });
 
 test("motor idéntico al antiguo", () => {
   for (const ex of G.EX) {
