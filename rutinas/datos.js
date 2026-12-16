@@ -194,7 +194,7 @@ function iniciarDia(E, d, ahora, extra) {
     const prev = ultimaVez(E.historial, it.id), n = Math.max(1, +it.series || 1);
     const series = prev ? Array.from({ length: n }, (_, i) => Object.assign({}, prev[Math.min(i, prev.length - 1)])) : Array.from({ length: n }, serieVacia);
     // en Hyrox el objetivo es la distancia o las repeticiones; el tiempo se apunta cada vez
-    for (const s of series) { if (it.m || it.r || it.min) s.secs = null; if (it.m) s.m = it.m; if (it.r) s.reps = it.r; }
+    for (const s of series) { if (it.m || it.r || it.min) s.secs = null; if (it.min) s.m = null; if (it.m) s.m = it.m; if (it.r) s.reps = it.r; }
     return { id: it.id, item: Object.assign({}, it), series };
   });
   E.sesion = Object.assign({ diaId: d.id, nombre: d.nombre, inicio: ahora, idx: 0, ej, descanso: null }, extra || {});

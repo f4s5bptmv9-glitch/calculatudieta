@@ -120,7 +120,8 @@ function planHyrox(plan, hoy, ritmoS) {
 // reparte los días de la semana: Hyrox y fuerza alternados, sin dos de fuerza seguidos si se puede
 function repartir(hx, fz) {
   const total = Math.min(6, hx + fz), dias = WEEK[total] || [1], esF = new Set();
-  for (let j = 1; j <= fz; j++) esF.add(Math.floor(j * total / (fz + 1)));
+  // fuerza repartida a lo largo de la semana para que no caigan juntos
+  for (let j = 0; j < fz; j++) esF.add(Math.min(total - 1, Math.round((j + 0.5) * total / fz - 0.5)));
   const c = { hyrox: 0, fuerza: 0 };
   return dias.map((wd, i) => { const tipo = esF.has(i) ? "fuerza" : "hyrox"; return { wd, tipo, k: c[tipo]++ }; });
 }
@@ -195,7 +196,7 @@ function ritmosSeries(historial) {
   const out = [];
   for (const h of historial || []) {
     const v = [];
-    for (const e of h.ejercicios || []) if (e.id === "hx_correr") for (const s of e.series || []) if (segOk(s) && s.m >= 400 && s.m <= 2000) v.push(s.secs * 1000 / s.m);
+    for (const e of h.ejercicios || []) if (e.id === "hx_correr") for (const s of e.series || []) if (segOk(s) && s.m >= 400 && s.m <= 2000) { const k = s.secs * 1000 / s.m; if (k >= 150 && k <= 900) v.push(k); }
     if (v.length) out.push({ fecha: h.fecha, secs: Math.round(v.reduce((a, b) => a + b, 0) / v.length) });
   }
   return out.reverse();
@@ -207,13 +208,19 @@ const HX_REF = {
   3: { skierg: 240, empuje: 130, arrastre: 160, burpee: 210, remo: 240, granjero: 100, zancadas: 210, wallball: 270 },
 };
 function tiempoEstimado(E) {
+  const ref = HX_REF[E.plan && E.plan.nivel] || HX_REF[2];
   for (const h of E.historial || []) {
     const medio = h.nombre === "Medio simulacro";
     if (h.tipo !== "hyrox" || !(medio || h.nombre === "Simulacro completo")) continue;
-    let t = 0;
-    for (const e of h.ejercicios || []) for (const s of e.series || []) if (segOk(s)) t += s.secs;
-    if (t > 0) return { secs: Math.round(t * (medio ? 2 : 1)), fuente: "simulacro", fecha: h.fecha, medio };
+    // solo vale un simulacro acabado: cada tramo y cada estación con su tiempo;
+    // una estación hecha con su alternativa (sin trineo o sin SkiErg) cuenta con el tiempo de referencia
+    let t = 0, partes = 0;
+    for (const e of h.ejercicios || []) {
+      const sin = Object.keys(SIN).find(k => SIN[k].id === e.id);
+      if (sin) { if ((e.series || []).some(s => s && s.hecha)) { t += ref[sin]; partes++; } continue; }
+      for (const s of e.series || []) if (segOk(s)) { t += s.secs; partes++; }
+    }
+    if (partes >= (medio ? 8 : 16)) return { secs: Math.round(t * (medio ? 2 : 1)), fuente: "simulacro", fecha: h.fecha, medio };
   }
-  const ref = HX_REF[E.plan && E.plan.nivel] || HX_REF[2];
   return { secs: Math.round(HX_TRAMOS * ritmoActual(E) * 1.08 + Object.values(ref).reduce((a, b) => a + b, 0) + HX_TRAMOS * 30), fuente: "inicial" };
 }

@@ -267,7 +267,7 @@ function pintarAsisHx(box) {
     const v = leer();
     if (!fechaOk(v)) { $("hxAv").textContent = "Elige la fecha de la carrera: hoy o más adelante."; return; }
     if (nuevoHx && esHyrox(E)) { E.plan.creado = null; E.plan.final = null; }
-    ponerHyrox(E, v, new Date()); asisHx = false; nuevoHx = false; editFz = false; semVer = null; G(); VISTAS.rutina.pintar(); scrollTo(0, 0);
+    ponerHyrox(E, v, new Date()); hoyElegido = null; asisHx = false; nuevoHx = false; editFz = false; semVer = null; G(); VISTAS.rutina.pintar(); scrollTo(0, 0);
   });
   $("hxNo").addEventListener("click", () => { asisHx = false; nuevoHx = false; VISTAS.rutina.pintar(); scrollTo(0, 0); });
 }
@@ -342,6 +342,8 @@ VISTAS.rutina = {
     else if (!E.dias.length) pintarPregunta(box);
     else pintarEditor(box);
   },
+  // al volver otro día se abre en la semana de hoy, sin formularios a medias
+  salir() { semVer = null; asisHx = false; nuevoHx = false; editFz = false; },
   eventos(box) {
     box.addEventListener("change", e => {
       const t = e.target, dEl = t.closest("[data-d]"); if (!dEl) return;
@@ -367,7 +369,7 @@ VISTAS.rutina = {
       if (r === "verFz") { editFz = true; otra(); return; }
       if (r === "verHx") { verSesionHx(+b.dataset.k); return; }
       if (r === "semAnt" || r === "semSig") { const P = planHyrox(E.plan, new Date()); semVer = Math.min(P.total, Math.max(1, (semVer || P.actual) + (r === "semAnt" ? -1 : 1))); this.pintar(); return; }
-      if (r === "aFuerza") { confirmar("Tu plan Hyrox se borra y vuelves a tu plan de fuerza. Tus entrenamientos apuntados se quedan.", () => { ponerFuerza(E); editFz = false; semVer = null; asistente = false; G(); otra(); }, "Cambiar de plan"); return; }
+      if (r === "aFuerza") { confirmar("Tu plan Hyrox se borra y vuelves a tu plan de fuerza. Tus entrenamientos apuntados se quedan.", () => { ponerFuerza(E); hoyElegido = null; editFz = false; semVer = null; asistente = false; G(); otra(); }, "Cambiar de plan"); return; }
       if (r === "final") {
         const t = segDe($("hxFin").value);
         if (!t || t < 1800 || t > 6 * 3600) { $("hxFinM").textContent = "Escríbelo como horas:minutos:segundos, por ejemplo 1:15:30."; return; }
