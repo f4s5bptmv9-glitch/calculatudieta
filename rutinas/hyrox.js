@@ -29,3 +29,108 @@ function fmtTiempo(s) {
   const h = Math.floor(s / 3600), m = Math.floor(s / 60) % 60, ss = String(s % 60).padStart(2, "0");
   return h ? `${h}:${String(m).padStart(2, "0")}:${ss}` : `${m}:${ss}`;
 }
+
+// ---------- el plan, semana a semana (se calcula siempre a partir de E.plan) ----------
+const RITMO_BASE = { 4: 255, 5: 300, 6: 360, 7: 420 };
+const SEM = 7 * 864e5;
+const diaDe = s => (s instanceof Date ? s : fechaDe(s));
+// número de la semana (de lunes a lunes) en la que cae «hasta», contando desde la de «desde» como 1
+const semanasHasta = (desde, hasta) => Math.max(1, Math.round((lunesDe(diaDe(hasta)) - lunesDe(diaDe(desde))) / SEM) + 1);
+function fasesDe(total) {
+  if (total < 4) return Array(total).fill("puesta");
+  const puesta = total < 8 ? 1 : 2, resto = total - puesta, esp = Math.ceil(resto / 2);
+  return [...Array(resto - esp).fill("base"), ...Array(esp).fill("especifica"), ...Array(puesta).fill("puesta")];
+}
+const esDescarga = (n, fases) => n % 4 === 0 && fases[n - 1] !== "puesta";
+const TIPOS_DIA = ["series", "comprometida", "estaciones", "rodaje", "estaciones2"];
+const tiposDia = hx => TIPOS_DIA.slice(0, Math.min(5, Math.max(2, hx)));
+function semanaSimulacro(total) {
+  if (total < 8) return { medio: null, completo: null };
+  const completo = total - 3, f = fasesDe(total), cand = [];
+  f.forEach((x, i) => { if (x === "especifica" && i + 1 <= completo - 2) cand.push(i + 1); });
+  return { medio: cand.length ? cand[Math.floor(cand.length / 2)] : null, completo };
+}
+const MITAD_A = ["skierg", "empuje", "arrastre", "burpee"], MITAD_B = ["remo", "granjero", "zancadas", "wallball"];
+const estDe = id => HX_EST.find(e => e.id === id);
+// qué hacer si falta el material: ejercicio, objetivo y aviso
+const SIN = {
+  empuje: { id: "zancada_m", reps: "20 pasos", nota: "Sin trineo: zancadas con mancuernas en su lugar" },
+  arrastre: { id: "remo_polea", reps: "12", nota: "Sin trineo: remo en polea baja pesado en su lugar" },
+  skierg: { id: "jalon", reps: "15", nota: "Sin SkiErg: jalón rápido en polea en su lugar" },
+};
+function pesoTxt(plan, est) {
+  if (!est.pesos) return "";
+  const c = est.pesos[plan.cat === "pro" ? "pro" : "open"];
+  return plan.sexo === "h" || plan.sexo === "m" ? c[plan.sexo] : `hombres ${c.h} · mujeres ${c.m}`;
+}
+// una estación como item de sesión; frac: parte de la distancia de carrera
+function itemEst(plan, id, fase, series, frac, descanso, reps) {
+  const est = estDe(id), falta = (plan.material === "ninguno" && SIN[id]) || (plan.material === "uno" && (id === "empuje" || id === "arrastre") && SIN[id]);
+  if (falta) return { id: falta.id, series, reps: falta.reps, descanso, nota: falta.nota };
+  const cant = reps || (est.medida === "reps" ? Math.round(est.dist * frac) : Math.max(10, Math.round(est.dist * frac / 5) * 5));
+  const peso = pesoTxt(plan, est), nota = !peso ? "" : fase === "base" ? `Más ligero que en carrera (${peso})` : `Peso de carrera: ${peso}`;
+  return est.medida === "reps" ? { id: est.ex, series, reps: cant + " repeticiones", r: cant, descanso, nota } : { id: est.ex, series, reps: cant + " m", m: cant, descanso, nota };
+}
+const correr = (series, m, descanso, nota) => ({ id: "hx_correr", series, reps: m + " m", m, descanso, nota });
+const ETIQUETA = { series: "Carrera", comprometida: "Combinada", estaciones: "Estaciones", estaciones2: "Estaciones", rodaje: "Rodaje", simulacro: "Simulacro" };
+function sesionHyrox(plan, n, k, ritmoS) {
+  const total = semanasHasta(plan.creado, plan.fecha), fases = fasesDe(total), fase = fases[Math.min(n, total) - 1], sim = semanaSimulacro(total);
+  const ultima = n === total, mult = (esDescarga(n, fases) && n !== sim.completo && n !== sim.medio ? 0.7 : 1) * (ultima && total > 1 ? 0.6 : 1);
+  const S = x => Math.max(1, Math.round(x * mult)), r = ritmoS || RITMO_BASE[plan.ritmo] || 300;
+  let tipoDia = tiposDia(plan.hxDias)[k] || "series";
+  const ses = items => ({ id: `hx-${n}-${k}`, nombre: NOMBRE[tipoDia], tipoDia, etiqueta: ETIQUETA[tipoDia], fase, items });
+  const NOMBRE = { series: "Series de carrera", comprometida: "Carrera combinada", estaciones: "Estaciones", estaciones2: "Estaciones", rodaje: "Rodaje suave", simulacro: n === sim.completo ? "Simulacro completo" : "Medio simulacro" };
+  if (tipoDia === "series") {
+    const nS = S({ base: 4, especifica: 6, puesta: 3 }[fase]), obj = fase === "base" ? r + 10 : r;
+    const s = ses([correr(nS, 1000, fase === "base" ? 90 : 75, `Ritmo: ${fmtTiempo(obj)} / km`)]);
+    s.resumen = `${nS} × 1 km a ${fmtTiempo(obj)}`; return s;
+  }
+  if (tipoDia === "comprometida" && (n === sim.completo || n === sim.medio)) {
+    tipoDia = "simulacro";
+    const cuantas = n === sim.completo ? 8 : 4, items = [];
+    for (let i = 0; i < cuantas; i++) items.push(correr(1, 1000, 0, "Sin parar: cronometra cada parte"), itemEst(plan, HX_EST[i].id, "especifica", 1, 1, 0));
+    const s = ses(items); s.resumen = `${cuantas} × (1 km + estación), como en carrera`; return s;
+  }
+  if (tipoDia === "comprometida") {
+    const rondas = S({ base: 3, especifica: 4, puesta: 2 }[fase]), items = [];
+    for (let i = 0; i < rondas; i++) {
+      const est = HX_EST[(n - 1 + i) % 8];
+      items.push(correr(1, 1000, 0, "Directo a la estación, sin descanso"), itemEst(plan, est.id, fase, 1, fase === "base" ? 0.5 : 1, 90));
+    }
+    const s = ses(items); s.resumen = `${rondas} rondas: 1 km + estación`; return s;
+  }
+  if (tipoDia === "estaciones" || tipoDia === "estaciones2") {
+    const mitad = (n % 2 === 1) === (tipoDia === "estaciones") ? MITAD_A : MITAD_B, nS = S({ base: 3, especifica: 4, puesta: 2 }[fase]);
+    const s = ses(mitad.map(id => itemEst(plan, id, fase, nS, 0.25, 60, id === "wallball" ? 20 : 0)));
+    s.resumen = mitad.map(id => estDe(id).n).join(", "); return s;
+  }
+  const min = Math.max(15, Math.round({ base: 30, especifica: 45, puesta: 25 }[fase] * mult));
+  const s = ses([{ id: "hx_correr", series: 1, reps: min + " min", min, descanso: 0, nota: `Suave: ritmo ${fmtTiempo(r + 60)} / km` }]);
+  s.resumen = `${min} min suaves`; return s;
+}
+function planHyrox(plan, hoy, ritmoS) {
+  const total = semanasHasta(plan.creado, plan.fecha), fases = fasesDe(total), sim = semanaSimulacro(total);
+  const actual = Math.min(total, semanasHasta(plan.creado, hoy)), faltan = Math.max(0, Math.round((lunesDe(diaDe(plan.fecha)) - lunesDe(hoy)) / SEM));
+  const semanas = fases.map((fase, i) => {
+    const n = i + 1;
+    return { n, fase, descarga: esDescarga(n, fases) && n !== sim.completo && n !== sim.medio, sesiones: tiposDia(plan.hxDias).map((_, k) => sesionHyrox(plan, n, k, ritmoS)) };
+  });
+  return { total, actual, fases, semanas, faltan, pasada: fechaISO(hoy) > plan.fecha };
+}
+// reparte los días de la semana: Hyrox y fuerza alternados, sin dos de fuerza seguidos si se puede
+function repartir(hx, fz) {
+  const total = Math.min(6, hx + fz), dias = WEEK[total] || [1], esF = new Set();
+  for (let j = 1; j <= fz; j++) esF.add(Math.floor(j * total / (fz + 1)));
+  const c = { hyrox: 0, fuerza: 0 };
+  return dias.map((wd, i) => { const tipo = esF.has(i) ? "fuerza" : "hyrox"; return { wd, tipo, k: c[tipo]++ }; });
+}
+// segundos por km: media de las 3 últimas series de carrera apuntadas (de 400 m a 2 km), o lo que dijo al crear el plan
+function ritmoActual(E) {
+  const v = [];
+  for (const h of E.historial || []) for (const e of h.ejercicios || []) if (e.id === "hx_correr") for (const s of e.series || []) {
+    if (v.length >= 3) break;
+    const secs = typeof s.secs === "number" ? s.secs : null, m = typeof s.m === "number" ? s.m : null;
+    if (secs > 0 && m >= 400 && m <= 2000) { const k = secs * 1000 / m; if (k >= 150 && k <= 900) v.push(k); }
+  }
+  return v.length ? Math.round(v.reduce((a, b) => a + b, 0) / v.length) : RITMO_BASE[E.plan && E.plan.ritmo] || 300;
+}
