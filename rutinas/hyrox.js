@@ -134,3 +134,45 @@ function ritmoActual(E) {
   }
   return v.length ? Math.round(v.reduce((a, b) => a + b, 0) / v.length) : RITMO_BASE[E.plan && E.plan.ritmo] || 300;
 }
+
+// ---------- cambiar de plan y qué toca ----------
+function ponerHyrox(E, params, hoy) {
+  const era = esHyrox(E);
+  if (!era) E.guardadas = Object.assign({}, E.guardadas, { fuerza: JSON.parse(JSON.stringify({ dias: E.dias, perfil: E.perfil })) });
+  const fz = Math.max(0, Math.min(3, +params.fzDias || 0)), hx = Math.max(2, Math.min(5, +params.hxDias || 2));
+  const semana = repartir(hx, Math.min(fz, 6 - hx)), huecos = semana.filter(x => x.tipo === "fuerza");
+  if (!(era && E.dias.length === huecos.length)) {
+    if (!huecos.length) { E.dias = []; E.perfil = null; }
+    else {
+      const perfil = { lugar: "gym", objetivo: "fuerza", dias: huecos.length === 1 ? 3 : huecos.length, tiempo: 60, nivel: +params.nivel || 1 };
+      const gen = generar(perfil);
+      E.dias = huecos.length === 1 ? [gen[2]] : gen;
+      E.perfil = Object.assign(perfil, { dias: huecos.length });
+    }
+  }
+  E.dias.forEach((d, i) => { d.wd = huecos[i].wd; });
+  E.plan = Object.assign({}, params, { tipo: "hyrox", hxDias: hx, fzDias: huecos.length, creado: era && E.plan.creado ? E.plan.creado : fechaISO(hoy), semana, final: era ? E.plan.final || null : null });
+  return E.plan;
+}
+function ponerFuerza(E) {
+  const g = E.guardadas && E.guardadas.fuerza;
+  E.plan = { tipo: "fuerza" };
+  E.dias = g ? g.dias : []; E.perfil = g ? g.perfil : null;
+  if (E.guardadas) delete E.guardadas.fuerza;
+}
+// null (descanso) | { tipo: "fuerza", idx } | { tipo: "hyrox", sesion, n }
+function queToca(E, fecha) {
+  if (!esHyrox(E)) { const idx = diaDeHoy(E, fecha); return idx >= 0 ? { tipo: "fuerza", idx } : null; }
+  const P = E.plan, x = (P.semana || []).find(s => s.wd === new Date(fecha).getDay());
+  if (!x || fechaISO(fecha) > P.fecha) return null;
+  if (x.tipo === "fuerza") { const idx = E.dias.findIndex(d => d.wd === x.wd); return idx >= 0 ? { tipo: "fuerza", idx } : null; }
+  const n = Math.min(semanasHasta(P.creado, P.fecha), semanasHasta(P.creado, fecha));
+  return { tipo: "hyrox", n, sesion: sesionHyrox(P, n, x.k, ritmoActual(E)) };
+}
+function proximoToca(E, hoy) {
+  for (let k = 1; k <= 7; k++) {
+    const f = new Date(hoy); f.setHours(0, 0, 0, 0); f.setDate(f.getDate() + k);
+    const toca = queToca(E, f); if (toca) return { toca, fecha: f };
+  }
+  return null;
+}

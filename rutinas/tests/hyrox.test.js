@@ -136,3 +136,96 @@ test("ritmo actual", () => {
   ];
   assert.strictEqual(G.ritmoActual(E), 287); // las tres últimas válidas: 280, 290 y 500 m en 145 s (290)
 });
+
+// ---------- estado: fuerza o Hyrox ----------
+const { almacen } = require("./cargar.js");
+const PARAMS = (o = {}) => Object.assign({ tipo: "hyrox", fecha: "2027-03-06", cat: "open", sexo: "h", hxDias: 3, fzDias: 2, material: "ambos", ritmo: 5, nivel: 2 }, o);
+const HOY4 = new Date(2026, 11, 16, 10); // miércoles
+function conFuerza() {
+  const E = G.estadoVacio();
+  E.perfil = { lugar: "casa", objetivo: "forma", dias: 3, tiempo: 45, nivel: 1 };
+  E.dias = G.generar(E.perfil);
+  E.historial = [{ fecha: "2026-12-10", nombre: "X", inicio: 1, fin: 2, ejercicios: [] }];
+  return E;
+}
+
+test("fuerza a hyrox y vuelta", () => {
+  const E = conFuerza(), antes = plano({ dias: E.dias, perfil: E.perfil, historial: E.historial });
+  G.ponerHyrox(E, PARAMS(), HOY4);
+  assert.strictEqual(E.plan.tipo, "hyrox"); assert.strictEqual(E.plan.creado, "2026-12-16");
+  assert.strictEqual(E.dias.length, 2);
+  G.ponerFuerza(E);
+  assert.deepStrictEqual(plano(E.plan), { tipo: "fuerza" });
+  assert.deepStrictEqual(plano({ dias: E.dias, perfil: E.perfil, historial: E.historial }), antes);
+  const V = G.estadoVacio(); G.ponerHyrox(V, PARAMS(), HOY4); G.ponerFuerza(V);
+  assert.strictEqual(V.dias.length, 0); assert.strictEqual(V.perfil, null);
+});
+
+test("hyrox con 1, 2 y 3 días de fuerza", () => {
+  for (const fz of [0, 1, 2, 3]) {
+    const E = G.estadoVacio(); G.ponerHyrox(E, PARAMS({ fzDias: fz }), HOY4);
+    assert.strictEqual(E.dias.length, fz, "fz " + fz);
+    const huecos = E.plan.semana.filter(x => x.tipo === "fuerza");
+    assert.deepStrictEqual(plano(E.dias.map(d => d.wd)), plano(huecos.map(x => x.wd)));
+  }
+  const E = G.estadoVacio(); G.ponerHyrox(E, PARAMS({ fzDias: 1 }), HOY4);
+  assert.strictEqual(E.dias[0].nombre, "Cuerpo completo y cardio");
+});
+
+test("cambiar datos conserva los días de fuerza", () => {
+  const E = G.estadoVacio(); G.ponerHyrox(E, PARAMS(), HOY4);
+  E.dias[0].items[0].series = 9;
+  const mios = plano(E.dias.map(d => d.items));
+  G.ponerHyrox(E, PARAMS({ fecha: "2027-04-10", hxDias: 2 }), HOY4);
+  assert.deepStrictEqual(plano(E.dias.map(d => d.items)), mios);
+  assert.deepStrictEqual(plano(E.dias.map(d => d.wd)), plano(E.plan.semana.filter(x => x.tipo === "fuerza").map(x => x.wd)));
+  assert.strictEqual(E.plan.creado, "2026-12-16");
+  G.ponerHyrox(E, PARAMS({ fzDias: 1 }), HOY4);
+  assert.strictEqual(E.dias.length, 1);
+});
+
+test("estado viejo sin plan es fuerza", () => {
+  const S = almacen(); S.setItem("higea-rutina-v2", JSON.stringify({ v: 2, perfil: null, dias: [], sesion: null, historial: [], prefs: {} }));
+  const E = G.cargarEstado(S);
+  assert.deepStrictEqual(plano(E.plan), { tipo: "fuerza" }); assert.deepStrictEqual(plano(E.guardadas), {});
+});
+
+test("qué toca hoy en hyrox", () => {
+  const E = G.estadoVacio(); G.ponerHyrox(E, PARAMS(), HOY4); // L H · M F · X H · J F · V H
+  const lun = G.queToca(E, new Date(2026, 11, 14)), mar = G.queToca(E, new Date(2026, 11, 15)), dom = G.queToca(E, new Date(2026, 11, 20));
+  assert.strictEqual(lun.tipo, "hyrox"); assert.strictEqual(lun.sesion.id, "hx-1-0");
+  assert.strictEqual(mar.tipo, "fuerza"); assert.strictEqual(mar.idx, 0);
+  assert.strictEqual(dom, null);
+  const p = G.proximoToca(E, new Date(2026, 11, 20));
+  assert.strictEqual(p.toca.tipo, "hyrox"); assert.strictEqual(p.toca.sesion.id, "hx-2-0"); assert.strictEqual(p.fecha.getDate(), 21);
+  const F = conFuerza(); assert.deepStrictEqual(plano(G.queToca(F, new Date(2026, 11, 14))), { tipo: "fuerza", idx: 0 });
+});
+
+test("racha con meta hyrox", () => {
+  const E = G.estadoVacio(); G.ponerHyrox(E, PARAMS(), HOY4);
+  assert.strictEqual(G.metaSemanal(E), 5);
+  E.historial = ["2026-12-14", "2026-12-15", "2026-12-16", "2026-12-17"].map(f => ({ fecha: f, tipo: "hyrox", ejercicios: [] }));
+  assert.strictEqual(G.rachaSemanas(E, HOY4), 0);
+  E.historial.push({ fecha: "2026-12-18", tipo: "fuerza", ejercicios: [] });
+  assert.strictEqual(G.rachaSemanas(E, HOY4), 1);
+});
+
+test("puente con la dieta en hyrox", () => {
+  const E = G.estadoVacio(); G.ponerHyrox(E, PARAMS(), HOY4);
+  const S = almacen(); G.guardar(S, E);
+  const v1 = JSON.parse(S.getItem("ctd-rutina-v1"));
+  assert.deepStrictEqual(v1.weekdays, [1, 2, 3, 4, 5]);
+  assert.strictEqual(v1.names[0], "Hyrox"); assert.strictEqual(v1.names[1], E.dias[0].nombre);
+});
+
+test("sesión hyrox se apunta con tipo", () => {
+  const E = G.estadoVacio(); G.ponerHyrox(E, PARAMS(), HOY4);
+  const ses = G.sesionHyrox(E.plan, 1, 0, 300);
+  const S = G.iniciarDia(E, ses, 1000, { tipo: "hyrox" });
+  assert.strictEqual(S.tipo, "hyrox"); assert.strictEqual(S.diaId, "hx-1-0");
+  assert.strictEqual(S.ej[0].series.length, 4); assert.strictEqual(S.ej[0].series[0].m, 1000);
+  Object.assign(S.ej[0].series[0], { secs: 290, hecha: true });
+  const r = G.terminar(E, 600000);
+  assert.strictEqual(r.entrada.tipo, "hyrox"); assert.strictEqual(r.entrada.ejercicios[0].series[0].m, 1000);
+  assert.strictEqual(r.entrada.ejercicios[0].series[0].secs, 290);
+});

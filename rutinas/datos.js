@@ -73,7 +73,8 @@ const fechaISO = d => { const x = new Date(d); return x.getFullYear() + "-" + St
 let seqId = 0;
 const nuevoId = () => "d" + Date.now().toString(36) + (seqId++).toString(36);
 
-function estadoVacio() { return { v: 2, perfil: null, dias: [], sesion: null, historial: [], prefs: { sonido: true, vibrar: true, calentamiento: true } }; }
+function estadoVacio() { return { v: 2, perfil: null, dias: [], sesion: null, historial: [], prefs: { sonido: true, vibrar: true, calentamiento: true }, plan: { tipo: "fuerza" }, guardadas: {} }; }
+const esHyrox = E => !!(E && E.plan && E.plan.tipo === "hyrox");
 function tipo(ex) { return ex.u === "dist" ? "distancia" : ex.k === "hyrox" && ex.u === "reps" ? "repsT" : ex.eq === "cardio" ? "cardio" : ex.u === "time" ? "tiempo" : ["none", "chair", "pull", "dip"].includes(ex.eq) ? "libre" : "peso"; }
 // item de la versión anterior ({id, slot?, sets, reps, rest}) al formato nuevo
 const itemDeV1 = it => ({ id: it.id, slot: it.slot || (byId[it.id] ? byId[it.id].p[0] : ""), series: +it.sets || 1, reps: String(it.reps), descanso: +it.rest || 0 });
@@ -128,7 +129,12 @@ function guardar(storage, E) {
   // la dieta lee los días de entreno de la clave antigua
   let v1 = {};
   try { v1 = JSON.parse(storage.getItem(KEY1)) || {}; } catch (e) { v1 = {}; }
-  v1.weekdays = E.dias.map(d => d.wd); v1.names = E.dias.map(d => d.nombre);
+  if (esHyrox(E)) {
+    // días de Hyrox y de fuerza, por orden de la semana
+    const sem = [...(E.plan.semana || [])].sort((a, b) => a.wd - b.wd), vistos = new Set();
+    v1.weekdays = []; v1.names = [];
+    for (const x of sem) { if (vistos.has(x.wd)) continue; vistos.add(x.wd); const d = E.dias.find(d => d.wd === x.wd); v1.weekdays.push(x.wd); v1.names.push(x.tipo === "fuerza" ? (d ? d.nombre : "Fuerza") : "Hyrox"); }
+  } else { v1.weekdays = E.dias.map(d => d.wd); v1.names = E.dias.map(d => d.nombre); }
   try { storage.setItem(KEY1, JSON.stringify(v1)); } catch (e) {}
 }
 
@@ -181,14 +187,16 @@ function ultimaVez(historial, id) {
   for (const h of historial || []) for (const e of h.ejercicios || []) if (e.id === id && e.series && e.series.length) return e.series.map(s => ({ kg: s.kg ?? null, reps: s.reps ?? null, secs: s.secs ?? null, m: s.m ?? null, hecha: false }));
   return null;
 }
-function iniciar(E, diaIdx, ahora) {
-  const d = E.dias[diaIdx];
+function iniciar(E, diaIdx, ahora) { return iniciarDia(E, E.dias[diaIdx], ahora); }
+// empieza cualquier día { id, nombre, items }; extra se copia en la sesión (por ejemplo { tipo: "hyrox" })
+function iniciarDia(E, d, ahora, extra) {
   const ej = d.items.filter(it => byId[it.id]).map(it => {
     const prev = ultimaVez(E.historial, it.id), n = Math.max(1, +it.series || 1);
     const series = prev ? Array.from({ length: n }, (_, i) => Object.assign({}, prev[Math.min(i, prev.length - 1)])) : Array.from({ length: n }, serieVacia);
+    for (const s of series) { if (it.m) s.m = it.m; if (it.r && s.reps == null) s.reps = it.r; }
     return { id: it.id, item: Object.assign({}, it), series };
   });
-  E.sesion = { diaId: d.id, nombre: d.nombre, inicio: ahora, idx: 0, ej, descanso: null };
+  E.sesion = Object.assign({ diaId: d.id, nombre: d.nombre, inicio: ahora, idx: 0, ej, descanso: null }, extra || {});
   return E.sesion;
 }
 function marcar(S, e, s, ahora) {
@@ -221,6 +229,7 @@ function terminar(E, ahora) {
     if (ahoraM.valor !== null && antes !== null && ahoraM.valor > antes) records.push({ id: e.id, tipo: ahoraM.tipo, valor: ahoraM.valor });
   }
   const entrada = { fecha: fechaISO(S.inicio), nombre: S.nombre, diaId: S.diaId, inicio: S.inicio, fin: ahora, ejercicios };
+  if (S.tipo) entrada.tipo = S.tipo;
   E.historial.unshift(entrada);
   if (E.historial.length > 400) E.historial.length = 400;
   E.sesion = null;
@@ -284,8 +293,10 @@ function registrarMovilidad(E, ses, inicio, fin) {
   E.historial.unshift({ fecha: fechaISO(inicio), nombre: ses.n, tipo: "movilidad", movId: ses.id, inicio, fin, ejercicios: [] });
 }
 const lunesDe = d => { const x = new Date(d); x.setHours(0, 0, 0, 0); x.setDate(x.getDate() - ((x.getDay() + 6) % 7)); return x; };
+// entrenamientos por semana que pide el plan
+const metaSemanal = E => Math.max(1, esHyrox(E) ? (+E.plan.hxDias || 0) + (+E.plan.fzDias || 0) : E.dias.length);
 function rachaSemanas(E, hoy) {
-  const meta = Math.max(1, E.dias.length), cuenta = new Map();
+  const meta = metaSemanal(E), cuenta = new Map();
   for (const h of (E.historial || []).filter(esEntreno)) { const k = fechaISO(lunesDe(fechaDe(h.fecha))); cuenta.set(k, (cuenta.get(k) || 0) + 1); }
   let lun = lunesDe(hoy), n = 0;
   if ((cuenta.get(fechaISO(lun)) || 0) >= meta) n++;
