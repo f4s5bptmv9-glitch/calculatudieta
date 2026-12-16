@@ -460,14 +460,51 @@ const EX = [
  { id: "mov_rodillas", n: "Rodillas al pecho", g: "espalda", k: "movilidad", p: [], eq: "none", lv: 1, u: "time", lado: false, seg: 40, hi: ["pelvis", "thigh"], m: ["Lumbares", "Glúteos"],
    s: ["Túmbate boca arriba.", "Abraza las dos rodillas y llévalas al pecho.", "Deja la cabeza apoyada en el suelo.", "Balancéate un poco si te sienta bien."],
    e: ["Levantar la cabeza.", "Tirar con fuerza de las rodillas."], alt: "mov_figura4",
-   a: { anchor: "pelvis", cont: true, dur: 4.5, keys: [{ t: -90, th: 198, sh: 96, fo: 150, ua: 160, fa: 118 }, { t: -90, th: 208, sh: 102, fo: 150, ua: 166, fa: 124 }] } }
+   a: { anchor: "pelvis", cont: true, dur: 4.5, keys: [{ t: -90, th: 198, sh: 96, fo: 150, ua: 160, fa: 118 }, { t: -90, th: 208, sh: 102, fo: 150, ua: 166, fa: 124 }] } },
+ // ---------- Hyrox: las estaciones de la carrera (los que se desplazan se hacen en el sitio) ----------
+ { id: "hx_correr", n: "Correr", g: "cardio", k: "hyrox", p: [], eq: "none", lv: 1, u: "dist", hi: ["thigh", "shin"], m: ["Cardio", "Piernas"],
+   s: ["Corre erguido, con la mirada al frente y los hombros sueltos.", "Pisa debajo de la cadera, sin dar zancadas largas.", "Brazos doblados a 90 grados, moviéndose adelante y atrás.", "Mantén el ritmo que marca la sesión: no salgas más rápido."],
+   e: ["Salir demasiado rápido en las primeras series.", "Frenar con el talón muy por delante del cuerpo."], alt: "cinta",
+   a: { dur: 0.4, cont: 1, keys: [{ t: 8, thL: 38, shL: -25, thR: -25, shR: -80, foR: 40, uaL: -35, faL: 55, uaR: 35, faR: 110 }, { t: 8, thR: 38, shR: -25, thL: -25, shL: -80, foL: 40, uaR: -35, faR: 55, uaL: 35, faL: 110 }] } },
+ { id: "hx_skierg", n: "SkiErg", g: "espalda", k: "hyrox", p: [], eq: "skierg", lv: 1, u: "dist", hi: ["torso", "ua"], m: ["Dorsales", "Tríceps", "Abdomen", "Piernas"],
+   s: ["De pie frente a la máquina, coge las asas con los brazos estirados arriba.", "Tira hacia abajo con los brazos casi rectos mientras doblas la cadera y un poco las rodillas.", "Acaba con las manos junto a los muslos.", "Vuelve a subir estirándote y repite con ritmo."],
+   e: ["Tirar solo con los brazos, sin usar la cadera.", "Doblar mucho los codos."], alt: "jalon",
+   a: { dur: 0.75, cont: 1, prop: "skierg", keys: [{ t: 2, th: 2, sh: 0, ua: 160, fa: 165 }, { t: 48, th: 28, sh: -18, ua: 8, fa: 4 }] } },
+ { id: "hx_empuje", n: "Empuje de trineo", g: "pierna", k: "hyrox", p: [], eq: "sled", lv: 2, u: "dist", hi: ["thigh", "pelvis"], m: ["Cuádriceps", "Glúteos", "Gemelos", "Hombros"],
+   s: ["Agarra los postes del trineo con los brazos casi estirados.", "Inclina el cuerpo hacia delante, con la espalda recta.", "Empuja con pasos cortos y potentes, apoyando la punta del pie.", "No pares: si se para el trineo, cuesta mucho volver a arrancar."],
+   e: ["Ponerse demasiado erguido.", "Dar pasos largos que frenan el trineo."], alt: "zancada_m",
+   a: { dur: 0.55, cont: 1, prop: "sled", keys: [{ t: 52, thL: 72, shL: 8, thR: -12, shR: -45, foR: 30, ua: 100, fa: 92 }, { t: 52, thR: 72, shR: 8, thL: -12, shL: -45, foL: 30, ua: 100, fa: 92 }] } },
+ { id: "hx_arrastre", n: "Arrastre de trineo", g: "espalda", k: "hyrox", p: [], eq: "sled", lv: 2, u: "dist", hi: ["torso", "ua"], m: ["Espalda media", "Bíceps", "Antebrazos", "Glúteos"],
+   s: ["De pie frente al trineo, con las rodillas algo dobladas.", "Coge la cuerda delante con un brazo y tira hasta la cadera.", "Mientras, el otro brazo va a por la cuerda: tira mano sobre mano.", "Empuja el suelo con las piernas y deja la cuerda a un lado."],
+   e: ["Tirar solo con los brazos, con las piernas rectas.", "Encorvar la espalda."], alt: "remo_polea",
+   a: { dur: 0.6, cont: 1, prop: "sledPull", keys: [{ t: -8, th: 22, sh: -14, uaL: 75, faL: 78, uaR: -15, faR: 70 }, { t: -8, th: 22, sh: -14, uaR: 75, faR: 78, uaL: -15, faL: 70 }] } },
+ { id: "hx_burpee", n: "Burpee con salto largo", g: "cardio", k: "hyrox", p: [], eq: "none", lv: 2, u: "dist", hi: ["thigh", "torso"], m: ["Cardio", "Pecho", "Cuádriceps", "Hombros"],
+   s: ["Baja hasta apoyar el pecho en el suelo.", "Sube y lleva los pies cerca de las manos.", "Salta hacia delante con los dos pies a la vez, ayudándote de los brazos.", "Aterriza con las rodillas dobladas y repite."],
+   e: ["Saltos tan largos que te quedas sin aire.", "Caer con las rodillas rectas."], alt: "saltos",
+   a: { dur: 0.9, cont: 1, keys: [{ t: 86, th: -86, sh: -86, fo: -5, ua: [-60, 25], fa: 45 }, { t: 6, th: 4, sh: -6, ua: 150, fa: 160 }] } },
+ { id: "hx_remo", n: "Remo ergómetro", g: "espalda", k: "hyrox", p: [], eq: "rower", lv: 1, u: "dist", hi: ["thigh", "torso", "ua"], m: ["Espalda media", "Cuádriceps", "Glúteos", "Bíceps"],
+   s: ["Siéntate con los pies sujetos y coge el asa con los brazos estirados.", "Empuja primero con las piernas.", "Cuando las piernas están casi rectas, echa el cuerpo atrás y tira del asa al pecho.", "Vuelve en orden contrario: brazos, cuerpo y piernas."],
+   e: ["Tirar con los brazos antes de empujar con las piernas.", "Encorvar la espalda al ir hacia delante."], alt: "bici",
+   a: { anchor: "footL", floors: { pelvis: 0.4 }, only: ["pelvis"], dur: 1.1, cont: 1, prop: "rower", keys: [{ t: 22, th: 132, sh: 22, fo: 150, ua: 88, fa: 88 }, { t: -22, th: 86, sh: 80, fo: 170, ua: -40, fa: 80 }] } },
+ { id: "hx_granjero", n: "Paseo del granjero", g: "core", k: "hyrox", p: [], eq: "kb", lv: 1, u: "dist", hi: ["fa", "torso"], m: ["Antebrazos", "Core", "Espalda alta", "Piernas"],
+   s: ["Coge una pesa en cada mano doblando las piernas, con la espalda recta.", "Ponte de pie con los hombros atrás y abajo.", "Camina con pasos cortos y rápidos.", "Si tienes que soltar, apoya las pesas, respira y sigue."],
+   e: ["Encoger los hombros hacia las orejas.", "Inclinarse hacia un lado."], alt: "peso_muerto",
+   a: { dur: 0.6, cont: 1, prop: "kb2", keys: [{ t: 2, thL: 18, shL: -6, thR: -12, shR: -30, foR: 60, ua: 3, fa: 3 }, { t: 2, thR: 18, shR: -6, thL: -12, shL: -30, foL: 60, ua: 3, fa: 3 }] } },
+ { id: "hx_zancadas", n: "Zancadas con saco", g: "pierna", k: "hyrox", p: [], eq: "sandbag", lv: 2, u: "dist", hi: ["thigh", "pelvis"], m: ["Cuádriceps", "Glúteos", "Core"],
+   s: ["Pon el saco sobre los hombros, detrás del cuello.", "Da un paso largo y baja hasta que la rodilla de atrás toque el suelo.", "Sube empujando con la pierna de delante.", "Avanza con la otra pierna sin parar."],
+   e: ["No llegar a tocar el suelo con la rodilla.", "Inclinar el tronco hacia delante."], alt: "zancada_m",
+   a: { anchor: "footL", prop: "sandbag", keys: [{ t: 2, thL: 30, shL: -2, thR: -22, shR: -30, foR: 50, ua: [-30, 62], fa: [168, 32] }, { t: 4, thL: 88, shL: -4, thR: -14, shR: -82, foR: 8, ua: [-30, 62], fa: [168, 32] }] } },
+ { id: "hx_wallball", n: "Wall balls", g: "pierna", k: "hyrox", p: [], eq: "medball", lv: 2, u: "reps", hi: ["thigh", "ua"], m: ["Cuádriceps", "Glúteos", "Hombros", "Tríceps"],
+   s: ["Frente a la pared, sujeta el balón a la altura del pecho.", "Baja en sentadilla hasta tener los muslos paralelos al suelo.", "Sube con fuerza y lanza el balón a la diana.", "Recógelo y baja directamente a la siguiente sentadilla."],
+   e: ["No bajar lo suficiente.", "Lanzar solo con los brazos."], alt: "sentadilla_goblet",
+   a: { prop: "medball", keys: [{ t: 30, th: [95, 8], sh: [-28, 6], ua: [35, 14], fa: [168, -18] }, { t: 2, ua: [165, 8], fa: [172, -6] }] } },
 ];
 const byId = Object.fromEntries(EX.map(e => [e.id, e]));
 // tipo de ejercicio: los de fuerza no llevan k; movilidad (y más adelante otros) sí
 const tipoEj = ex => (ex && ex.k) || "fuerza";
 const TIPOS = { fuerza: "Fuerza", movilidad: "Movilidad", hyrox: "Hyrox" };
 const GROUPS = { pierna: "Pierna", gluteo: "Glúteo", pecho: "Pecho", espalda: "Espalda", hombro: "Hombro", brazos: "Brazos", core: "Core", cardio: "Cardio" };
-const EQ = { none: "Sin material", chair: "Silla", db: "Mancuernas", bar: "Barra", bench: "Banco", pull: "Barra de dominadas", cable: "Polea", machine: "Máquina", dip: "Paralelas", cardio: "Máquina de cardio", trx: "Cintas de suspensión", kb: "Pesa rusa", band: "Banda elástica", plate: "Disco" };
+const EQ = { none: "Sin material", chair: "Silla", db: "Mancuernas", bar: "Barra", bench: "Banco", pull: "Barra de dominadas", cable: "Polea", machine: "Máquina", dip: "Paralelas", cardio: "Máquina de cardio", trx: "Cintas de suspensión", kb: "Pesa rusa", band: "Banda elástica", plate: "Disco" , skierg: "SkiErg", sled: "Trineo", rower: "Remo ergómetro", sandbag: "Saco", medball: "Balón medicinal" };
 
 for (const id of ["zancada", "zancada_m", "bulgara"]) if (byId[id]) byId[id].a.only = ["footL"];
 const GRIP = { curl: "sup", curl_barra: "sup", curl_21: "sup", curl_z: "sup", drag_curl: "sup", curl_polea: "sup", curl_inclinado: "sup", curl_concentracion: "sup", spider_barra: "sup", spider_m: "sup", scott_barra: "sup", scott_m: "sup", curl_maquina: "sup", curl_polea_1: "sup", curl_polea_espalda: "sup", curl_polea_alta: "sup", curl_trx: "sup", curl_kb: "sup", zottman: "sup", triceps_polea_supino: "sup", curl_invertido: "pro", curl_invertido_m: "pro", curl_invertido_polea: "pro" };

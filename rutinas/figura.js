@@ -88,7 +88,7 @@ function propCanvas(gB, gF, v) {
 }
 
 // ---------- material, con las mismas medidas y posiciones que tenía la escena 3D ----------
-const PROP_TOKENS = new Set(["bar", "barBack", "barHip", "barShort", "db2", "db1", "dbR", "kb2", "plateHand", "band", "cable", "cable2", "padUA", "padChest", "plateHip", "bench", "benchCross", "chairFootR", "chairHands", "chairFeet", "chairHandsF", "pullbar", "seat", "back", "legpress", "pad", "padBack", "benchUnder", "handles", "parallels", "treadmill", "bike"]);
+const PROP_TOKENS = new Set(["bar", "barBack", "barHip", "barShort", "db2", "db1", "dbR", "kb2", "plateHand", "band", "cable", "cable2", "padUA", "padChest", "plateHip", "bench", "benchCross", "chairFootR", "chairHands", "chairFeet", "chairHandsF", "pullbar", "seat", "back", "legpress", "pad", "padBack", "benchUnder", "handles", "parallels", "treadmill", "bike", "skierg", "sled", "sledPull", "rower", "sandbag", "medball"]);
 function drawProps(gB, gF, ex, pts, v) {
   gB.innerHTML = ""; gF.innerHTML = "";
   const K = propCanvas(gB, gF, v), list = (ex.a.prop || "").split(" ").filter(Boolean);
@@ -148,6 +148,28 @@ function drawProps(gB, gF, ex, pts, v) {
       for (const S of ["L", "R"]) { const x = pts["hand" + S][0]; K.rod([x, y, z - 0.45], [x, y, z + 0.45], 0.044, METAL); for (const zz of [z - 0.4, z + 0.4]) K.rod([x, 0, zz], [x, y, zz], 0.05, METAL, gB); }
     }
     if (p === "treadmill") { K.box3([0, 0.06, -0.1], [0.375, 0.06, 0.85], PAD, undefined, gB); for (const x of [-0.33, 0.33]) K.box3([x, 0.6, 0.72], [0.025, 0.55, 0.025], METAL, undefined, gB); K.box3([0, 1.15, 0.72], [0.375, 0.11, 0.06], PLATE, undefined, gB); }
+    if (p === "skierg") {
+      K.box3([0, 0.02, 0.72], [0.32, 0.02, 0.28], METAL, undefined, gB); K.box3([0, 1.08, 0.86], [0.11, 1.06, 0.07], PLATE, undefined, gB);
+      K.cyl([0, 1.95, 0.8], Z, 0.09, 0.03, METAL, gB);
+      for (const S of ["L", "R"]) { const h = pts["hand" + S]; K.rod([0, 1.95, 0.79], h, 0.01, METAL, gB); K.rod([h[0], h[1] - 0.07, h[2]], [h[0], h[1] + 0.07, h[2]], 0.034, PAD); }
+    }
+    if (p === "sled" || p === "sledPull") {
+      const zs = p === "sled" ? Math.max(pts.handL[2], pts.handR[2]) + 0.5 : 1.3;
+      K.box3([0, 0.06, zs], [0.34, 0.04, 0.42], METAL, undefined, gB); K.box3([0, 0.17, zs], [0.26, 0.07, 0.3], PAD, undefined, gB);
+      K.cyl([0, 0.3, zs], Y, 0.2, 0.06, PLATE, gB);
+      if (p === "sled") for (const S of ["L", "R"]) { const h = pts["hand" + S]; K.rod([h[0], 0.12, zs - 0.38], [h[0], h[1], h[2] + 0.02], 0.04, METAL, gB); }
+      else for (const S of ["L", "R"]) K.rod([0, 0.12, zs - 0.4], pts["hand" + S], 0.022, BAND);
+    }
+    if (p === "rower") {
+      const fz = pts.ankleL[2], top = pts.pelvis[1] - 0.12;
+      K.box3([0, 0.14, fz - 0.75], [0.07, 0.04, 1.0], METAL, undefined, gB);
+      K.cyl([0, 0.38, fz + 0.38], X, 0.26, 0.1, PLATE, gB);
+      K.box3([0, 0.2, fz + 0.06], [0.16, 0.12, 0.03], METAL, [X, [0, Math.cos(0.5), -Math.sin(0.5)], [0, Math.sin(0.5), Math.cos(0.5)]], gB);
+      K.box3([0, top - 0.03, pts.pelvis[2]], [0.16, 0.03, 0.15], PAD, undefined, gB); K.rod([0, 0.18, pts.pelvis[2]], [0, top - 0.06, pts.pelvis[2]], 0.05, METAL, gB);
+      K.rod([0, 0.42, fz + 0.3], hm, 0.01, METAL, gB); K.rod([hm[0] - 0.22, hm[1], hm[2]], [hm[0] + 0.22, hm[1], hm[2]], 0.034, METAL);
+    }
+    if (p === "sandbag") K.box3(plus(plus(pts.neck, tf, -0.11), td, -0.02), [0.3, 0.09, 0.1], PLATE, [X, td, tf], gB);
+    if (p === "medball") { K.rod([0, 0, 0.8], [0, 3.0, 0.8], 0.03, PAD, gB); K.rod([0, 2.63, 0.78], [0, 2.87, 0.78], 0.05, BAND, gB); K.cyl([hm[0], hm[1], hm[2] + 0.1], X, 0.13, 0.12, PLATE); }
     if (p === "bike") {
       const top = pts.pelvis[1] - 0.12;
       K.cyl([0, 0.32, 0.62], X, 0.22, 0.03, PLATE, gB); K.box3([0, 0.025, 0.25], [0.25, 0.025, 0.55], METAL, undefined, gB);

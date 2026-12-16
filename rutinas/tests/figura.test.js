@@ -46,3 +46,15 @@ test("movilidad completa", () => {
     assert.ok(e.s.length >= 3 && e.e.length >= 1, e.id);
   }
 });
+
+test("hyrox completo", () => {
+  const H = G.EX.filter(e => e.k === "hyrox");
+  assert.strictEqual(H.length, 9);
+  for (const id of ["hx_correr", "hx_skierg", "hx_empuje", "hx_arrastre", "hx_burpee", "hx_remo", "hx_granjero", "hx_zancadas", "hx_wallball"]) assert.ok(byId[id] && byId[id].k === "hyrox", id);
+  for (const e of H) {
+    assert.ok(["dist", "reps"].includes(e.u), e.id); assert.strictEqual(e.p.length, 0, e.id);
+    assert.ok(byId[e.alt], e.id + " alt"); assert.ok(G.EQ[e.eq], e.id + " eq");
+    assert.ok(e.s.length >= 3 && e.e.length >= 1, e.id);
+  }
+  assert.strictEqual(byId.hx_wallball.u, "reps");
+});
