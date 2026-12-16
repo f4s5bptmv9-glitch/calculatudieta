@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Rutina de gimnasio o en casa gratis y cuaderno de entrenamiento | Higea</title>
-<meta name="claude:search" content="Cuaderno de entrenamiento en el móvil: rutina semanal, lo que toca hoy, series con peso y repeticiones, temporizador de descanso, sesiones de movilidad guiadas y progreso con récords. Incluye más de 100 ejercicios con una figura animada y mapa de músculos. Estilo limpio en verde petróleo con tarjetas.">
+<meta name="claude:search" content="Cuaderno de entrenamiento en el móvil: rutina semanal, lo que toca hoy, series con peso y repeticiones, temporizador de descanso, sesiones de movilidad guiadas, un plan para preparar un Hyrox y progreso con récords. Incluye más de 100 ejercicios con una figura animada y mapa de músculos. Estilo limpio en verde petróleo con tarjetas.">
 <link rel="icon" href="../icons/favicon.svg" type="image/svg+xml"><link rel="icon" href="../icons/favicon-32.png" sizes="32x32" type="image/png"><link rel="apple-touch-icon" href="../icons/apple-touch-icon.png"><meta name="theme-color" content="#0b4f4a">
-<meta name="description" content="Crea gratis tu rutina de gimnasio o para casa, apunta tus series, haz movilidad guiada y mira tu progreso. Más de 100 ejercicios con animación y los músculos que trabajan: máquinas, poleas, mancuernas y sin material.">
+<meta name="description" content="Crea gratis tu rutina de gimnasio o para casa, apunta tus series, haz movilidad guiada, prepara tu Hyrox y mira tu progreso. Más de 100 ejercicios con animación y los músculos que trabajan: máquinas, poleas, mancuernas y sin material.">
 <link rel="canonical" href="https://f4s5bptmv9-glitch.github.io/calculatudieta/rutinas/">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -130,6 +130,30 @@ dialog::backdrop{background:rgba(3,22,20,.6);backdrop-filter:blur(3px)}
 .mus span{font-size:13px;font-weight:700;border-radius:99px;padding:3px 10px;background:color-mix(in srgb,#1d5cff 13%,transparent);color:light-dark(#1d4ed8,#93b4ff)}
 .mus span.p{background:#1d5cff;color:#fff}
 .addto{margin-top:16px;background:var(--panel);border-radius:14px;padding:12px}
+/* hyrox */
+.link{background:none;border:0;padding:4px 0;min-height:0;color:var(--btn);font-weight:700;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.elige{display:grid;gap:12px;margin-top:14px}
+.elige button{display:block;text-align:left;padding:18px;border-radius:18px;min-height:88px}
+.elige b{display:block;font-size:18px}.elige small{display:block;color:var(--soft);font-size:14px;font-weight:400;margin-top:4px}
+input.fecha,input.tfin{font-size:16px;background:var(--bg);border:1.5px solid var(--line);border-radius:12px;padding:10px 12px;max-width:220px}
+.hxcab{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 14px;margin-top:14px}.hxcab b{font-size:26px;line-height:1.2}.hxcab span{color:var(--soft);font-weight:600}
+.fases{display:flex;gap:3px;margin-top:10px}.fases i{flex:1;height:12px;border-radius:4px;background:var(--line)}
+.fases i.base,.leyenda span.base{background:light-dark(#9fd8cf,#2c6b62)}.fases i.especifica,.leyenda span.especifica{background:light-dark(#0f766e,#2dd4bf)}.fases i.puesta,.leyenda span.puesta{background:light-dark(#f59e0b,#d97706)}
+.fases i.on{outline:2px solid var(--ink);outline-offset:1px}.fases i.ver{height:18px;margin-top:-3px}
+.leyenda{display:flex;flex-wrap:wrap;gap:4px 14px;margin-top:8px}.leyenda span{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.semnav{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:18px;max-width:520px}
+.hxsem{display:grid;gap:8px;margin-top:10px}
+.hxsem button{display:grid;grid-template-columns:86px auto minmax(0,1fr);grid-template-rows:auto auto;column-gap:10px;align-items:center;text-align:left;padding:12px 14px;border-radius:16px;font-weight:400;min-height:64px}
+.hxsem em{font-style:normal;font-weight:800;grid-row:span 2}.hxsem b{font-size:15px}.hxsem small{grid-column:3;color:var(--soft);font-size:13px}
+.tag{grid-row:span 2;font-size:12px;font-weight:800;border-radius:999px;padding:3px 9px;background:light-dark(#ccfbf1,#134e4a);color:light-dark(#0f766e,#5eead4);white-space:nowrap}
+.tag.fz{background:light-dark(#e0e7ff,#312e81);color:light-dark(#4338ca,#c7d2fe)}
+.nota{display:block;font-size:13px;color:light-dark(#0f766e,#5eead4);font-weight:600;margin-top:2px}
+.bloques{margin:12px 0 0;padding-left:22px;display:grid;gap:14px}.bloques>li>b{display:block}.bloques .calen{margin-top:6px}
+.set.hx{grid-template-columns:28px minmax(0,1fr) minmax(0,1fr) 48px 56px}
+.set .crono{min-height:50px;width:48px;padding:0;font-size:16px;border-radius:14px}.set .crono.on{background:var(--btn);color:var(--btnInk);border-color:var(--btn)}
+.hxest-t{background:var(--panel);border-radius:16px;padding:14px 16px;margin-top:10px}.hxest-t b{display:block;font-size:30px;line-height:1.15}.hxest-t small{display:block;color:var(--soft);font-size:13px;margin-top:2px}
+.hxest{display:grid;gap:6px;margin-top:8px}.hxest div{display:grid;grid-template-columns:minmax(0,150px) minmax(0,1fr) 84px;gap:10px;align-items:center;font-size:14px}
+.hxest i{height:10px;border-radius:5px;background:var(--line);overflow:hidden}.hxest u{display:block;height:100%;background:var(--btn);border-radius:5px}.hxest b{text-align:right;font-weight:700}
 /* movilidad */
 .mlist{display:grid;gap:10px;margin-top:14px}
 .mlist button{display:grid;grid-template-columns:72px minmax(0,1fr) auto;gap:12px;align-items:center;text-align:left;padding:10px;border-radius:16px;font-weight:400;min-height:76px}
@@ -242,7 +266,7 @@ legend{font-weight:700;font-size:15px;margin-bottom:8px;padding:0}
   <div class="in">
       <div class="brandrow up" style="--d:0"><a class="logo" href="../" aria-label="Higea, inicio"><svg class="lm" viewBox="40 30 320 260" aria-hidden="true"><path fill="currentColor" d="M96 52h88q-14 2-18 16v118q12-20 40-30 26-9 46-6 30 6 30 40v86q2 14 18 18h-82q16-4 18-18v-80q0-18-16-20-22-3-48 22-6 6-6 14v64q2 14 18 18h-88q16-4 18-18V68q-4-14-18-16z"/><g fill="none" stroke="var(--hero)" stroke-width="12"><path d="M60 262c60-4 110-60 160-92 40-26 76-26 96-44 18-16 22-34 16-56 22 22 22 52 4 72-22 24-58 26-96 44-52 26-92 74-180 76z"/></g><g fill="currentColor"><path d="M60 262c60-4 110-60 160-92 40-26 76-26 96-44 18-16 22-34 16-56 22 22 22 52 4 72-22 24-58 26-96 44-52 26-92 74-180 76z"/></g><circle fill="currentColor" cx="286" cy="72" r="18"/><path fill="#7ff0d8" d="M48 238C36 204 62 176 118 168 112 204 88 232 48 238Z"/><path fill="none" stroke="var(--hero)" stroke-width="4" stroke-linecap="round" d="M56 230C72 210 90 192 110 176"/></svg><span>HIGEA</span></a><nav class="tabs" aria-label="Secciones"><a href="../">Dieta</a><a href="./" aria-current="page">Rutinas</a></nav></div>
       <h1 class="up" style="--d:1">Tu cuaderno de entrenamiento</h1>
-      <p class="lead up" style="--d:2">Lo que te toca hoy, tus series apuntadas, movilidad guiada, tu progreso y más de 100 ejercicios con su animación. Todo se guarda en tu móvil.</p>
+      <p class="lead up" style="--d:2">Lo que te toca hoy, tus series apuntadas, movilidad guiada, un plan para preparar tu Hyrox, tu progreso y más de 100 ejercicios con su animación. Todo se guarda en tu móvil.</p>
   </div>
 </header>
 
@@ -280,12 +304,13 @@ legend{font-weight:700;font-size:15px;margin-bottom:8px;padding:0}
   <div id="dBody"></div>
 </dialog>
 <div class="rest" id="rest" hidden role="timer" aria-live="off"><span class="t" id="restT">0:00</span><span class="l" id="restL">Descanso</span><button type="button" id="restPlus">+15 s</button><button type="button" id="restSkip">Saltar</button></div>
-<script src="ejercicios.js?v=2"></script>
+<script src="ejercicios.js?v=3"></script>
 <script src="motor.js?v=1"></script>
-<script src="figura.js?v=2"></script>
-<script src="datos.js?v=2"></script>
+<script src="figura.js?v=3"></script>
+<script src="datos.js?v=3"></script>
 <script src="movilidad.js?v=1"></script>
-<script src="app.js?v=6"></script>
+<script src="hyrox.js?v=1"></script>
+<script src="app.js?v=7"></script>
 <div class="swh" id="swh" aria-hidden="true"><span>‹ Dieta</span></div>
 <style>
 .swh{position:fixed;top:50%;left:10px;z-index:60;transform:translateY(-50%) scale(.8);opacity:0;pointer-events:none;transition:opacity .15s,transform .15s}

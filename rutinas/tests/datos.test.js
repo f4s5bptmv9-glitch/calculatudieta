@@ -276,3 +276,25 @@ test("terminar guarda metros", () => {
   assert.strictEqual(r.entrada.ejercicios[0].series[0].m, 200);
   assert.strictEqual(G.serieVacia().m, null);
 });
+
+test("hyrox: sin sugerencias ni récords por máximo", () => {
+  const E = G.estadoVacio();
+  E.historial = [{ fecha: "2026-12-10", nombre: "A", tipo: "hyrox", ejercicios: [{ id: "hx_skierg", series: [{ secs: 250, m: 1000, hecha: true }] }] }];
+  assert.strictEqual(G.sugerencia(E, "hx_skierg"), null);
+  G.iniciarDia(E, { id: "x", nombre: "B", items: [{ id: "hx_skierg", series: 1, reps: "1000 m", m: 1000, descanso: 0 }] }, 1000, { tipo: "hyrox" });
+  Object.assign(E.sesion.ej[0].series[0], { secs: 300, hecha: true });
+  assert.strictEqual(G.terminar(E, 2000).resumen.records.length, 0);
+});
+
+test("sin descanso no hay aviso de descanso", () => {
+  const S = { ej: [{ item: { descanso: 0 }, series: [{ hecha: false }] }, { item: { descanso: 60 }, series: [{ hecha: false }] }], descanso: { fin: 5 } };
+  G.marcar(S, 0, 0, 1000); assert.strictEqual(S.descanso, null);
+  G.marcar(S, 1, 0, 1000); assert.strictEqual(S.descanso.fin, 61000);
+});
+
+test("hyrox no precarga el tiempo de la última vez", () => {
+  const E = G.estadoVacio();
+  E.historial = [{ fecha: "2026-12-10", nombre: "A", tipo: "hyrox", ejercicios: [{ id: "hx_correr", series: [{ secs: 290, m: 1000, hecha: true }] }] }];
+  const S = G.iniciarDia(E, { id: "x", nombre: "B", items: [{ id: "hx_correr", series: 2, reps: "1000 m", m: 1000, descanso: 90 }] }, 1000, { tipo: "hyrox" });
+  assert.deepStrictEqual(JSON.parse(JSON.stringify(S.ej[0].series.map(s => [s.secs, s.m]))), [[null, 1000], [null, 1000]]);
+});

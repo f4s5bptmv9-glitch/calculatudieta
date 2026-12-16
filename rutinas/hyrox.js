@@ -54,7 +54,7 @@ const MITAD_A = ["skierg", "empuje", "arrastre", "burpee"], MITAD_B = ["remo", "
 const estDe = id => HX_EST.find(e => e.id === id);
 // qué hacer si falta el material: ejercicio, objetivo y aviso
 const SIN = {
-  empuje: { id: "zancada_m", reps: "20 pasos", nota: "Sin trineo: zancadas con mancuernas en su lugar" },
+  empuje: { id: "zancada_m", reps: "20", nota: "Sin trineo: 20 pasos de zancadas con mancuernas en su lugar" },
   arrastre: { id: "remo_polea", reps: "12", nota: "Sin trineo: remo en polea baja pesado en su lugar" },
   skierg: { id: "jalon", reps: "15", nota: "Sin SkiErg: jalón rápido en polea en su lugar" },
 };

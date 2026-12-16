@@ -193,7 +193,8 @@ function iniciarDia(E, d, ahora, extra) {
   const ej = d.items.filter(it => byId[it.id]).map(it => {
     const prev = ultimaVez(E.historial, it.id), n = Math.max(1, +it.series || 1);
     const series = prev ? Array.from({ length: n }, (_, i) => Object.assign({}, prev[Math.min(i, prev.length - 1)])) : Array.from({ length: n }, serieVacia);
-    for (const s of series) { if (it.m) s.m = it.m; if (it.r && s.reps == null) s.reps = it.r; }
+    // en Hyrox el objetivo es la distancia o las repeticiones; el tiempo se apunta cada vez
+    for (const s of series) { if (it.m || it.r || it.min) s.secs = null; if (it.m) s.m = it.m; if (it.r) s.reps = it.r; }
     return { id: it.id, item: Object.assign({}, it), series };
   });
   E.sesion = Object.assign({ diaId: d.id, nombre: d.nombre, inicio: ahora, idx: 0, ej, descanso: null }, extra || {});
@@ -202,7 +203,7 @@ function iniciarDia(E, d, ahora, extra) {
 function marcar(S, e, s, ahora) {
   const se = S.ej[e] && S.ej[e].series[s]; if (!se) return;
   se.hecha = !se.hecha;
-  if (se.hecha) S.descanso = { fin: ahora + (+S.ej[e].item.descanso || 0) * 1000 };
+  if (se.hecha) S.descanso = +S.ej[e].item.descanso > 0 ? { fin: ahora + S.ej[e].item.descanso * 1000 } : null;
 }
 const restante = (S, ahora) => !S || !S.descanso ? 0 : Math.max(0, Math.ceil((S.descanso.fin - ahora) / 1000));
 function sumarDescanso(S, segs, ahora) { const base = S.descanso ? Math.max(S.descanso.fin, ahora) : ahora; S.descanso = { fin: base + segs * 1000 }; }
@@ -222,7 +223,7 @@ function terminar(E, ahora) {
   for (const e of ejercicios) {
     series += e.series.length;
     if (byId[e.id] && tipo(byId[e.id]) === "peso") for (const s of e.series) kg += (s.kg || 0) * (s.reps || 0);
-    if (!byId[e.id]) continue;
+    if (!byId[e.id] || tipoEj(byId[e.id]) === "hyrox") continue;
     const ahoraM = mejorDe(e.id, e.series);
     let antes = null;
     for (const h of E.historial) for (const x of h.ejercicios || []) if (x.id === e.id) { const v = mejorDe(e.id, x.series).valor; if (v !== null && (antes === null || v > antes)) antes = v; }
@@ -263,7 +264,7 @@ function record(historial, id) {
 }
 function sugerencia(E, id) {
   const ex = byId[id]; if (!ex) return null;
-  const t = tipo(ex); if (t === "cardio") return null;
+  const t = tipo(ex); if (t === "cardio" || t === "distancia" || t === "repsT") return null;
   let ult = null;
   for (const h of E.historial || []) { ult = (h.ejercicios || []).find(e => e.id === id); if (ult) break; }
   if (!ult || !ult.series || !ult.series.length) return null;
