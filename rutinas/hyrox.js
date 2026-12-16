@@ -176,3 +176,44 @@ function proximoToca(E, hoy) {
   }
   return null;
 }
+
+// ---------- tiempos y tiempo estimado ----------
+const segOk = s => s && s.hecha && typeof s.secs === "number" && s.secs > 0 && Number.isFinite(s.secs);
+// mejor tiempo de cada estación hecha entera (distancia o repeticiones de carrera)
+function mejoresEstaciones(historial) {
+  return HX_EST.map(est => {
+    let m = null;
+    for (const h of historial || []) for (const e of h.ejercicios || []) if (e.id === est.ex) for (const s of e.series || []) {
+      const hecho = est.medida === "reps" ? s.reps >= est.dist : s.m >= est.dist;
+      if (segOk(s) && hecho && (m === null || s.secs < m)) m = s.secs;
+    }
+    return { est, secs: m };
+  });
+}
+// ritmo medio por km en las series de carrera de cada sesión, de la más antigua a la más reciente
+function ritmosSeries(historial) {
+  const out = [];
+  for (const h of historial || []) {
+    const v = [];
+    for (const e of h.ejercicios || []) if (e.id === "hx_correr") for (const s of e.series || []) if (segOk(s) && s.m >= 400 && s.m <= 2000) v.push(s.secs * 1000 / s.m);
+    if (v.length) out.push({ fecha: h.fecha, secs: Math.round(v.reduce((a, b) => a + b, 0) / v.length) });
+  }
+  return out.reverse();
+}
+// segundos de referencia por estación según la experiencia (estimación, no datos oficiales)
+const HX_REF = {
+  1: { skierg: 300, empuje: 240, arrastre: 300, burpee: 330, remo: 300, granjero: 150, zancadas: 330, wallball: 420 },
+  2: { skierg: 270, empuje: 180, arrastre: 220, burpee: 270, remo: 270, granjero: 120, zancadas: 270, wallball: 330 },
+  3: { skierg: 240, empuje: 130, arrastre: 160, burpee: 210, remo: 240, granjero: 100, zancadas: 210, wallball: 270 },
+};
+function tiempoEstimado(E) {
+  for (const h of E.historial || []) {
+    const medio = h.nombre === "Medio simulacro";
+    if (h.tipo !== "hyrox" || !(medio || h.nombre === "Simulacro completo")) continue;
+    let t = 0;
+    for (const e of h.ejercicios || []) for (const s of e.series || []) if (segOk(s)) t += s.secs;
+    if (t > 0) return { secs: Math.round(t * (medio ? 2 : 1)), fuente: "simulacro", fecha: h.fecha, medio };
+  }
+  const ref = HX_REF[E.plan && E.plan.nivel] || HX_REF[2];
+  return { secs: Math.round(HX_TRAMOS * ritmoActual(E) * 1.08 + Object.values(ref).reduce((a, b) => a + b, 0) + HX_TRAMOS * 30), fuente: "inicial" };
+}

@@ -229,3 +229,48 @@ test("sesión hyrox se apunta con tipo", () => {
   assert.strictEqual(r.entrada.tipo, "hyrox"); assert.strictEqual(r.entrada.ejercicios[0].series[0].m, 1000);
   assert.strictEqual(r.entrada.ejercicios[0].series[0].secs, 290);
 });
+
+// ---------- tiempos ----------
+const S_ = (secs, extra = {}) => Object.assign({ secs, m: null, reps: null, hecha: true }, extra);
+test("mejores estaciones solo a distancia completa", () => {
+  const H = [
+    { tipo: "hyrox", fecha: "2026-12-20", ejercicios: [{ id: "hx_skierg", series: [S_(250, { m: 1000 }), S_(60, { m: 250 })] }, { id: "hx_wallball", series: [S_(300, { reps: 100 }), S_(50, { reps: 20 })] }] },
+    { tipo: "hyrox", fecha: "2026-12-10", ejercicios: [{ id: "hx_skierg", series: [S_(270, { m: 1000 }), S_(240, { m: 1000, hecha: false })] }] },
+  ];
+  const M = G.mejoresEstaciones(H);
+  assert.strictEqual(M.length, 8); assert.strictEqual(M[0].est.id, "skierg");
+  assert.strictEqual(M[0].secs, 250); assert.strictEqual(M[7].secs, 300); assert.strictEqual(M[1].secs, null);
+});
+
+test("ritmos por sesión", () => {
+  const H = [
+    { tipo: "hyrox", fecha: "2026-12-20", ejercicios: [{ id: "hx_correr", series: [S_(280, { m: 1000 }), S_(300, { m: 1000 })] }] },
+    { tipo: "movilidad", fecha: "2026-12-19", ejercicios: [] },
+    { tipo: "hyrox", fecha: "2026-12-10", ejercicios: [{ id: "hx_correr", series: [S_(160, { m: 500 })] }] },
+  ];
+  assert.deepStrictEqual(plano(G.ritmosSeries(H)), [{ fecha: "2026-12-10", secs: 320 }, { fecha: "2026-12-20", secs: 290 }]);
+});
+
+test("estimación inicial sin simulacros", () => {
+  const E = { plan: PLAN({ ritmo: 5, nivel: 2 }), historial: [] };
+  const t = G.tiempoEstimado(E);
+  assert.strictEqual(t.fuente, "inicial"); assert.ok(t.secs > 3600 && t.secs < 9000, String(t.secs));
+  assert.ok(G.tiempoEstimado({ plan: PLAN({ ritmo: 7, nivel: 1 }), historial: [] }).secs > t.secs);
+});
+
+test("estimación del último simulacro", () => {
+  const E = { plan: PLAN(), historial: [
+    { tipo: "hyrox", nombre: "Medio simulacro", fecha: "2027-01-20", ejercicios: [{ id: "hx_correr", series: [S_(2000)] }] },
+    { tipo: "hyrox", nombre: "Simulacro completo", fecha: "2027-01-10", ejercicios: [{ id: "hx_correr", series: [S_(3000)] }, { id: "hx_skierg", series: [S_(1500), S_(99, { hecha: false })] }] },
+  ] };
+  assert.deepStrictEqual(plano(G.tiempoEstimado(E)), { secs: 4000, fuente: "simulacro", fecha: "2027-01-20", medio: true });
+  E.historial.shift();
+  assert.deepStrictEqual(plano(G.tiempoEstimado(E)), { secs: 4500, fuente: "simulacro", fecha: "2027-01-10", medio: false });
+});
+
+test("datos rotos no dan NaN", () => {
+  const H = [{ tipo: "hyrox", nombre: "Simulacro completo", fecha: "2027-01-10" }, { tipo: "hyrox", fecha: "x", ejercicios: [{ id: "hx_correr", series: [S_(null, { m: null }), S_("4:30", { m: 1000 }), {}] }, { id: "hx_skierg" }] }];
+  const E = { plan: PLAN(), historial: H };
+  for (const v of [G.tiempoEstimado(E).secs, ...G.mejoresEstaciones(H).map(x => x.secs ?? 0), ...G.ritmosSeries(H).map(x => x.secs), G.ritmoActual(E)]) assert.ok(Number.isFinite(v), String(v));
+  assert.strictEqual(G.tiempoEstimado(E).fuente, "inicial");
+});
