@@ -107,8 +107,8 @@ test("precarga de la última vez", () => {
   const E = conDia();
   E.historial = [{ fecha: "2026-12-10", nombre: "Pecho", inicio: 0, fin: 1, ejercicios: [{ id: "press_banca", series: [{ kg: 60, reps: 8, secs: null, hecha: true }, { kg: 60, reps: 7, secs: null, hecha: true }] }] }];
   const S = G.iniciar(E, 0, 1000);
-  assert.deepStrictEqual(plano(S.ej[0].series), [{ kg: 60, reps: 8, secs: null, hecha: false }, { kg: 60, reps: 7, secs: null, hecha: false }]);
-  assert.deepStrictEqual(plano(S.ej[1].series), [0, 1, 2].map(() => ({ kg: null, reps: null, secs: null, hecha: false })));
+  assert.deepStrictEqual(plano(S.ej[0].series), [{ kg: 60, reps: 8, secs: null, m: null, hecha: false }, { kg: 60, reps: 7, secs: null, m: null, hecha: false }]);
+  assert.deepStrictEqual(plano(S.ej[1].series), [0, 1, 2].map(() => ({ kg: null, reps: null, secs: null, m: null, hecha: false })));
   assert.strictEqual(E.sesion, S); assert.strictEqual(S.inicio, 1000); assert.strictEqual(S.nombre, "Pecho");
 });
 test("descanso por reloj", () => {
@@ -259,4 +259,20 @@ test("la movilidad no cuenta como entreno", () => {
 test("historial antiguo sin tipo cuenta como fuerza", () => {
   const h = { fecha: "2026-12-14", nombre: "Pecho", ejercicios: [] };
   assert.strictEqual(G.esEntreno(h), true); assert.strictEqual(G.entrenosMes([h], HOY), 1);
+});
+
+test("tipo distancia y repsT", () => {
+  assert.strictEqual(G.tipo({ eq: "none", u: "dist", k: "hyrox" }), "distancia");
+  assert.strictEqual(G.tipo({ eq: "medball", u: "reps", k: "hyrox" }), "repsT");
+  assert.strictEqual(G.tipo({ eq: "none", u: "reps" }), "libre");
+});
+
+test("terminar guarda metros", () => {
+  const E = G.estadoVacio();
+  E.dias = [{ id: "d1", nombre: "A", wd: 1, items: [{ id: "sentadilla", series: 1, reps: "5", descanso: 60 }] }];
+  G.iniciar(E, 0, 1000);
+  Object.assign(E.sesion.ej[0].series[0], { kg: 50, reps: 5, m: 200, hecha: true });
+  const r = G.terminar(E, 2000);
+  assert.strictEqual(r.entrada.ejercicios[0].series[0].m, 200);
+  assert.strictEqual(G.serieVacia().m, null);
 });

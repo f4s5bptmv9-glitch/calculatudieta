@@ -74,7 +74,7 @@ let seqId = 0;
 const nuevoId = () => "d" + Date.now().toString(36) + (seqId++).toString(36);
 
 function estadoVacio() { return { v: 2, perfil: null, dias: [], sesion: null, historial: [], prefs: { sonido: true, vibrar: true, calentamiento: true } }; }
-function tipo(ex) { return ex.eq === "cardio" ? "cardio" : ex.u === "time" ? "tiempo" : ["none", "chair", "pull", "dip"].includes(ex.eq) ? "libre" : "peso"; }
+function tipo(ex) { return ex.u === "dist" ? "distancia" : ex.k === "hyrox" && ex.u === "reps" ? "repsT" : ex.eq === "cardio" ? "cardio" : ex.u === "time" ? "tiempo" : ["none", "chair", "pull", "dip"].includes(ex.eq) ? "libre" : "peso"; }
 // item de la versión anterior ({id, slot?, sets, reps, rest}) al formato nuevo
 const itemDeV1 = it => ({ id: it.id, slot: it.slot || (byId[it.id] ? byId[it.id].p[0] : ""), series: +it.sets || 1, reps: String(it.reps), descanso: +it.rest || 0 });
 
@@ -176,9 +176,9 @@ function num(t) {
   const n = parseFloat(s);
   return isFinite(n) ? n : null;
 }
-const serieVacia = () => ({ kg: null, reps: null, secs: null, hecha: false });
+const serieVacia = () => ({ kg: null, reps: null, secs: null, m: null, hecha: false });
 function ultimaVez(historial, id) {
-  for (const h of historial || []) for (const e of h.ejercicios || []) if (e.id === id && e.series && e.series.length) return e.series.map(s => ({ kg: s.kg ?? null, reps: s.reps ?? null, secs: s.secs ?? null, hecha: false }));
+  for (const h of historial || []) for (const e of h.ejercicios || []) if (e.id === id && e.series && e.series.length) return e.series.map(s => ({ kg: s.kg ?? null, reps: s.reps ?? null, secs: s.secs ?? null, m: s.m ?? null, hecha: false }));
   return null;
 }
 function iniciar(E, diaIdx, ahora) {
@@ -208,7 +208,7 @@ function mejorDe(id, series) {
 }
 function terminar(E, ahora) {
   const S = E.sesion;
-  const ejercicios = S.ej.map(e => ({ id: e.id, series: e.series.filter(s => s.hecha).map(s => ({ kg: s.kg, reps: s.reps, secs: s.secs, hecha: true })) })).filter(e => e.series.length);
+  const ejercicios = S.ej.map(e => ({ id: e.id, series: e.series.filter(s => s.hecha).map(s => ({ kg: s.kg, reps: s.reps, secs: s.secs, m: s.m ?? null, hecha: true })) })).filter(e => e.series.length);
   const records = [];
   let series = 0, kg = 0;
   for (const e of ejercicios) {
